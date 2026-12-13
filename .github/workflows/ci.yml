@@ -1,0 +1,32 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libncurses-dev
+      - name: crates
+        run: |
+          for c in pycompat captain-vector-rs dash-rs task-rs lane-rs setup-rs app; do
+            (cd rust/$c && cargo fmt --check && cargo clippy --all-targets --no-default-features -- -D warnings && cargo test --no-default-features)
+          done
+      - name: build
+        run: cd rust/app && cargo build --release
+      - name: replay
+        run: |
+          npm install -g rust-anything
+          rust-anything app replay . --build rust/app/target/release/weightless
