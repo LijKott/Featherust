@@ -100,16 +100,7 @@ pub type PyResult<T> = Result<T, PyExc>;
 /// `[Errno 2] No such file or directory: 'x'`.
 pub fn os_error(e: &std::io::Error, filename: Option<&str>) -> PyExc {
     let (code, text) = errno_text(e);
-    let kind = match code {
-        2 => "FileNotFoundError",
-        13 | 1 => "PermissionError",
-        21 => "IsADirectoryError",
-        20 => "NotADirectoryError",
-        17 => "FileExistsError",
-        110 => "TimeoutError",
-        111 => "ConnectionRefusedError",
-        _ => "OSError",
-    };
+    let kind = pycompat::oserr::exception_class(code);
     let msg = match (code, filename) {
         (0, _) => text,
         (_, Some(f)) => format!("[Errno {code}] {text}: {}", pycompat::str_repr(f)),

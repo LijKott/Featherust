@@ -747,12 +747,10 @@ pub fn exc_repr(e: &str) -> String {
                 .unwrap_or(msg);
             let inner = if let Some(rest) = reason.strip_prefix("[Errno ") {
                 let (code, text) = rest.split_once("] ").unwrap_or((rest, ""));
-                let cls = match code {
-                    "111" => "ConnectionRefusedError",
-                    "104" => "ConnectionResetError",
-                    "113" | "101" => "OSError",
-                    c if c.starts_with('-') => "gaierror",
-                    _ => "OSError",
+                let cls = match code.parse::<i32>() {
+                    _ if pycompat::oserr::gai_code(text).is_some() => "gaierror",
+                    Ok(n) => pycompat::oserr::exception_class(n),
+                    Err(_) => "OSError",
                 };
                 format!("{cls}({code}, {})", pycompat::str_repr(text))
             } else if reason == "timed out" {

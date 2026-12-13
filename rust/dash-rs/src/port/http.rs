@@ -275,28 +275,7 @@ fn host_port(hostport: &str, default: u16) -> Result<(String, u16), String> {
 }
 
 fn gai_error(e: &std::io::Error) -> String {
-    let text = e.to_string();
-    let reason = text
-        .strip_prefix("failed to lookup address information: ")
-        .unwrap_or(&text)
-        .to_string();
-    let code = match reason.as_str() {
-        "Name or service not known" => -2,
-        "Temporary failure in name resolution" => -3,
-        "Non-recoverable failure in name resolution" => -4,
-        "No address associated with hostname" => -5,
-        "ai_family not supported" => -6,
-        "Servname not supported for ai_socktype" => -8,
-        "Address family for hostname not supported" => -9,
-        "Memory allocation failure" => -10,
-        "System error" => -11,
-        _ => 0,
-    };
-    if code == 0 {
-        reason
-    } else {
-        format!("[Errno {code}] {reason}")
-    }
+    pycompat::oserr::gai_text(e)
 }
 
 fn timeout_duration(timeout: f64) -> Result<Option<Duration>, String> {

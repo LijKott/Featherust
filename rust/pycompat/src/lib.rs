@@ -7,6 +7,7 @@ pub mod argparse;
 pub mod difflib;
 pub mod fmt;
 pub mod json;
+pub mod oserr;
 pub mod shlex;
 pub mod textwrap;
 

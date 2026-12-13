@@ -3906,19 +3906,7 @@ fn gethostbyname(host: &str) -> Result<String, String> {
 }
 
 fn gai_text(e: &std::io::Error) -> String {
-    let text = e.to_string();
-    let gai = text
-        .strip_prefix("failed to lookup address information: ")
-        .unwrap_or(&text)
-        .to_string();
-    let n = match gai.as_str() {
-        "Name or service not known" => -2,
-        "Temporary failure in name resolution" => -3,
-        "Non-recoverable failure in name resolution" => -4,
-        "No address associated with hostname" => -5,
-        _ => return gai,
-    };
-    format!("[Errno {n}] {gai}")
+    pycompat::oserr::gai_text(e)
 }
 
 /// `socket.create_connection((host, port), timeout=5)`; Err is `str(OSError)`.

@@ -32,4 +32,4 @@ jobs:
         run: |
           npm install -g rust-anything
           rust/cases-git.sh unpack
-          rust-anything app replay . --build rust/app/target/release/weightless
+          python3 rust/ci-replay.py

@@ -236,22 +236,7 @@ pub fn isdir(p: &str) -> bool {
 
 /// The OSError subclass CPython raises for an errno.
 pub fn os_error_class(errno: i32) -> &'static str {
-    match errno {
-        1 | 13 => "PermissionError",
-        2 => "FileNotFoundError",
-        3 => "ProcessLookupError",
-        4 => "InterruptedError",
-        10 => "ChildProcessError",
-        11 | 114 | 115 => "BlockingIOError",
-        17 => "FileExistsError",
-        20 => "NotADirectoryError",
-        21 => "IsADirectoryError",
-        32 | 108 => "BrokenPipeError",
-        104 => "ConnectionResetError",
-        110 => "TimeoutError",
-        111 => "ConnectionRefusedError",
-        _ => "OSError",
-    }
+    pycompat::oserr::exception_class(errno)
 }
 
 /// `strerror(errno)` as Python prints it.

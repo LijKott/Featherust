@@ -181,15 +181,10 @@ fn io_reason(e: &std::io::Error) -> String {
     let gai = text
         .strip_prefix("failed to lookup address information: ")
         .unwrap_or(&text);
-    let n = match gai {
-        "Name or service not known" => -2,
-        "Temporary failure in name resolution" => -3,
-        "Non-recoverable failure in name resolution" => -4,
-        "No address associated with hostname" => -5,
-        "Address family for hostname not supported" => -9,
-        _ => return gai.to_string(),
-    };
-    format!("[Errno {n}] {gai}")
+    match pycompat::oserr::gai_code(gai) {
+        Some(n) => format!("[Errno {n}] {gai}"),
+        None => gai.to_string(),
+    }
 }
 
 pub struct Response {
