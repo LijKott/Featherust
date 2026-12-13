@@ -1382,6 +1382,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(target_os = "linux")] // errno 111 is ECONNREFUSED on Linux only
     fn exception_reprs() {
         assert_eq!(exc_repr("RuntimeError: boom"), "RuntimeError('boom')");
         assert_eq!(
