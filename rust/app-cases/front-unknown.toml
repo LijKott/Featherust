@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dahs"]
+status.code = 2
+fs.sandbox = true

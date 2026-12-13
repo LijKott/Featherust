@@ -1,0 +1,5 @@
+Featherust is a Rust port of weightless (https://github.com/msuiche/weightless)
+by Matt Suiche and contributors. The upstream repository has no top-level
+license file; its plugins declare the MIT license. Upstream is included as an
+unmodified git submodule under weightless/ and is not covered by this
+repository's license.

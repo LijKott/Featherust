@@ -1,0 +1,353 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "weightless/tools/captain-vector/captain_vector.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "captain-vector-rs",
+  "exports": [
+    {
+      "name": "glp_alphas",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 878,
+      "params": [
+        {
+          "name": "meta",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "layer_ids",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "alpha",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "inspect_gguf",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 1226,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "topk",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "5"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "format_inspect",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 1327,
+      "params": [
+        {
+          "name": "rep",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "export_safetensors",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 1381,
+      "params": [
+        {
+          "name": "gguf_path",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "out_path",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "audit_gguf",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 1468,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "expect_sha256",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "format_audit",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 1763,
+      "params": [
+        {
+          "name": "rep",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "find_draft_stack",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 163,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "render",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 199,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "capture",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 210,
+      "reason": "calls its parameter `tok`: a callable"
+    },
+    {
+      "name": "steer_hooks",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 256,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "generate",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 312,
+      "reason": "calls its parameter `tok`: a callable"
+    },
+    {
+      "name": "score",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 384,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "controls_verdict",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 395,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "verify",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 407,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "steer_lens",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 473,
+      "reason": "calls its parameter `tok`: a callable"
+    },
+    {
+      "name": "massive_ratio",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 500,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "dose",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 520,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "apply_mask",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 542,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "winsorize_rows",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 558,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "interpolate_dropped",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 575,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "est_dom",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 603,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "est_lda",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 608,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "est_logreg",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 624,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "cohen_d",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 641,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "validate_layer",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 650,
+      "reason": "calls its parameter `fn`: a callable"
+    },
+    {
+      "name": "write_gguf",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 715,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "validate_gguf",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 1023,
+      "reason": "calls its parameter `out`: a callable"
+    },
+    {
+      "name": "bake_lora",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 1955,
+      "reason": "calls its parameter `out`: a callable"
+    },
+    {
+      "name": "load_prompts",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2234,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "pick_device",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2250,
+      "reason": "reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "parse_span",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2275,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "recover_direction",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2280,
+      "reason": "calls its parameter `out_fn`: a callable"
+    },
+    {
+      "name": "token_lens",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2460,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "capture_positions",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2496,
+      "reason": "calls its parameter `tok`: a callable"
+    },
+    {
+      "name": "firing_profile",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2524,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "score_captures",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2556,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "alarm_line",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2572,
+      "reason": "out of scope (ADR-001): model derivation, stays in upstream"
+    },
+    {
+      "name": "main",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 2952,
+      "reason": "a command-line entry point: it stays in Python, and `app front-door` takes the command line over when the whole app moves"
+    },
+    {
+      "name": "Adapter",
+      "file": "weightless/tools/captain-vector/captain_vector.py",
+      "line": 79,
+      "reason": "class: `@staticmethod` method `rewrap`, `@staticmethod` method `unwrap`, public attribute `hidden`, public attribute `layers`, public class attribute `LAYER_PATHS`"
+    }
+  ],
+  "end_state": "scaffold"
+}

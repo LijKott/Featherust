@@ -1,0 +1,4 @@
+target/
+rust/.record.lock
+rust/.rust-anything/
+__pycache__/

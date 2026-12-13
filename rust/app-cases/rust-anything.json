@@ -1,0 +1,19 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "weightless",
+  "run": [
+    "python3",
+    "weightless/weightless.py"
+  ],
+  "timeout_secs": 60,
+  "effects": {
+    "http": true
+  },
+  "fresh": [
+    "rust/app-fixtures"
+  ],
+  "recorded": [
+    "front-help",
+    "front-unknown"
+  ]
+}
