@@ -9,7 +9,9 @@ out = subprocess.run(["rust-anything", "app", "replay", ".", "--build",
                       "rust/app/target/release/weightless", "--json"],
                      capture_output=True, text=True)
 rep = json.loads(out.stdout)
-failed = {f["name"] if isinstance(f, dict) else f for f in rep["failures"]}
+failed = {(f.get("case") or f.get("name") or f.get("id")) if isinstance(f, dict) else f for f in rep["failures"]}
+if None in failed:
+    print(json.dumps(rep["failures"][:2])[:2000])
 allowed = MACOS_OS_TEXT if sys.platform == "darwin" else set()
 print(f"{rep['passed']}/{rep['total']} passed; fallback {rep['fallback']['rate']}")
 bad = sorted(failed - allowed)
