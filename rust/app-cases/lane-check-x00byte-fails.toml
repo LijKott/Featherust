@@ -1,0 +1,8 @@
+bin.name = "weightless"
+args = ["lane", "check", "x00byte-dual-spark"]
+env.add.FAKE_CHECK_FAIL = "1"
+env.add.HOME = "home"
+env.add.PATH = "rust/app-fixtures/lane/bin:/usr/bin:/bin"
+status.code = 1
+fs.sandbox = true
+fs.base = "lane-check-x00byte-fails.in"

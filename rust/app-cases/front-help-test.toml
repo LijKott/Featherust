@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["help", "test"]
+status.code = 0
+fs.sandbox = true

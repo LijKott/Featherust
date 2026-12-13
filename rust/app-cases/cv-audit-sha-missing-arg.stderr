@@ -1,0 +1,2 @@
+usage: captain-vector audit [-h] [--json] [--expect-sha256 HEX] file
+captain-vector audit: error: argument --expect-sha256: expected one argument

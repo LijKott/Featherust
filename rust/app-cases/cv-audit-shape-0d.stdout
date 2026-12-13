@@ -1,0 +1,10 @@
+  shape-0d.gguf
+  sha256 b2124a1d7c82cb82a179f16f3f506c87f24c7cd51c24c5d0bf2cce08a0c599aa
+  848 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] tensor payloads do not overlap -- two tensors alias the same bytes
+  [FAIL] direction.1: shape -- ()
+  stats: norm_min=+1.0000, norm_max=+1.0000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (2 FAIL, 0 WARN)

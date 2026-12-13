@@ -1,0 +1,9 @@
+  spec-zero.gguf
+  sha256 0de8e73a3e66be3942844a04739c6c3813dfc6e1faec9556fe7ba94e44c58e4a
+  896 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] glp.spec_version -- 0
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

@@ -1,0 +1,14 @@
+== weightless serve ==
+DSV4 TP=2 serving — 2x DGX Spark, Anemll recipe
+assets: download model weights: deepseek-ai/DeepSeek-V4-Flash-0731
+assets: rsync model cache to worker 192.168.100.2 (fabric)
+assets: expose HF hub cache on head
+assets: pull Docker image on head: ghcr.io/anemll/dspark-vllm-gx10:0.1.1
+assets: expose HF hub cache on 192.168.100.2
+assets: pull Docker image on 192.168.100.2: ghcr.io/anemll/dspark-vllm-gx10:0.1.1
+deploy: prepare tester@lane.test:dspark-miaai/
+deploy: sync env + recipe files
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: boot the stack (start script syncs the worker itself)
+boot started

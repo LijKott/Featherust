@@ -1,0 +1,2 @@
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [docker ps --format '{{.Names}}']
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [ssh -o BatchMode=yes tester@192.168.100.2 'docker ps --format '"'"'{{.Names}}'"'"'']

@@ -1,0 +1,2 @@
+usage: weightless test [-h]
+weightless test: error: unrecognized arguments: --x

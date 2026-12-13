@@ -1,0 +1,9 @@
+  unexpected-tensor.gguf
+  sha256 f3d83af838e5203be1d217df9529a144fc3e4357cffe699d0f4e5cbc8066aed2
+  944 bytes, 2 direction tensors (3 total), 15 metadata keys
+  [FAIL] tensor inventory -- unexpected tensor 'token_embd.weight': a GLP file carries direction.N tensors and nothing else
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

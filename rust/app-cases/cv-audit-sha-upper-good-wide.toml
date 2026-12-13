@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["audit", "rust/app-fixtures/cv/good-wide.gguf", "--expect-sha256=7EE50085E8EC97F38DCB5C0DC2EBC610B77A7AFDE7583A49C609B95E99113D8B", "--json"]
+status.code = 0
+fs.sandbox = true

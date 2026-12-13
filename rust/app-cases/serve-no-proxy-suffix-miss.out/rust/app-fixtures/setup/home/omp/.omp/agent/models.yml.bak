@@ -1,0 +1,12 @@
+# omp models (setup fixture)
+providers:
+  other:
+    baseUrl: http://other.test:9000/v1
+    models:
+      - id: other-model
+  weightless:
+    baseUrl: http://lane.test:8888/v1
+    models:
+      - id: stale-model
+settings:
+  theme: dark

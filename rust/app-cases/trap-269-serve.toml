@@ -1,0 +1,15 @@
+bin.name = "weightless"
+args = ["serve", "-7", "--skip-wait"]
+env.add.DEMO = ""
+env.add.DEMO_MODE = ""
+env.add.HF_TOKEN = "hf_fixture_token"
+env.add.HOME = "rust/app-fixtures/setup/home/omp"
+env.add.NO_PROXY = ""
+env.add.PATH = "rust/app-fixtures/setup/bin:/usr/bin:/bin"
+env.add.USER = "tester"
+env.add.WEIGHTLESS_ROOT = "rust/app-fixtures/setup/root"
+env.add.WEIGHTLESS_SSH_KEY = ""
+env.add.no_proxy = ""
+status.code = 2
+fs.sandbox = true
+fs.base = "trap-269-serve.in"

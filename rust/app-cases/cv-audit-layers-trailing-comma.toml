@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["audit", "rust/app-fixtures/cv/layers-trailing-comma.gguf"]
+status.code = 0
+fs.sandbox = true

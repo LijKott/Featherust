@@ -1,0 +1,8 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+assets: skipped (--skip-assets)
+deploy: prepare tester@lane.test:dspark-deploy/
+deploy: sync serve script + env
+deploy: sync steering hotfix
+deploy: boot the container
+boot started

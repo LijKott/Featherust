@@ -1,0 +1,10 @@
+  audit-overlap.gguf
+  sha256 af4dced637c05a6d963d43e0c8e0e650808ec411f3c5f4645447d6b864845db8
+  888 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] tensor payloads do not overlap -- two tensors alias the same bytes
+  [WARN] unit directions -- norms span [0.7071, 1.0000]; the contract is unit vectors
+  stats: norm_min=+0.7071, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 1 WARN)

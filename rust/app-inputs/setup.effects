@@ -1,0 +1,1 @@
+GET /v1/models=200 @rust/app-fixtures/setup/models.json

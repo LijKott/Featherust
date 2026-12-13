@@ -1,0 +1,1 @@
+bench failed: lane exposes no finished-request counters (vllm:request_generation_tokens) — bench cannot isolate trials

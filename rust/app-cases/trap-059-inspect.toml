@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "rust/app-fixtures/cv/good-r3-hc.gguf", "--topk", "-7"]
+status.code = 0
+fs.sandbox = true

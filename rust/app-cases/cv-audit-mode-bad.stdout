@@ -1,0 +1,9 @@
+  mode-bad.gguf
+  sha256 e9fad6ae0e35cc024873e4f7a439da64b2c22f14b668ac7f7120a65d910945e5
+  928 bytes, 2 direction tensors (2 total), 16 metadata keys
+  [FAIL] glp.mode -- 'Project!': unrecognised, a conformant reader must refuse
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

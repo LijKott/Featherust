@@ -1,0 +1,3 @@
+== weightless serve ==
+GLM-5.3-Flash TP=2 serving — 2x DGX Spark, sm121-v8, 128K
+cannot list containers on 192.168.100.2 (exit 7)

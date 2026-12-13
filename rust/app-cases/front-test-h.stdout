@@ -1,0 +1,8 @@
+usage: weightless test [-h]
+
+Run endpoint smoke tests.
+
+options:
+  -h, --help  show this help message and exit
+
+Configure the endpoint with WEIGHTLESS_BASE_URL and WEIGHTLESS_MODEL.

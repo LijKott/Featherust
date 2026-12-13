@@ -1,0 +1,2 @@
+usage: captain-vector inspect [-h] [--json] [--topk N] file
+captain-vector inspect: error: unrecognized arguments: --bogus

@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "rust/app-fixtures/cv/huge-rank.gguf"]
+status.code = 1
+fs.sandbox = true

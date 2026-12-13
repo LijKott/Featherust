@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["export", "rust/app-fixtures/cv/shape-2d.gguf", "--out", "héllo wörld"]
+status.code = 1
+fs.sandbox = true

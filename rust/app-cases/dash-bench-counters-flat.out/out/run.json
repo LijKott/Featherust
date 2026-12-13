@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "target": "http://lane.test:8000/dash-a",
+  "lane": {
+    "model": "zai-org/GLM-4.5-Air-FP8",
+    "ctx": 131072,
+    "version": "0.11.2"
+  },
+  "started_at": [..],
+  "script_sha256": "f17c32ec3fb2ee97c1b77aeb382e2c7c5acc4c25d0d9a7521f58a761f24b1a9f",
+  "settings": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "wave": 2,
+    [..]
+  },
+  "cases": [],
+  "error": "RuntimeError('metrics did not record 1 finished request(s) within 5s')"
+}

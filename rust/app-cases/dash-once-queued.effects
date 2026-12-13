@@ -1,0 +1,4 @@
+http GET http://lane.test:8000/dash-queued/metrics
+http GET http://lane.test:8000/dash-queued/metrics
+http GET http://lane.test:8000/dash-queued/v1/models
+http GET http://lane.test:8000/dash-queued/version

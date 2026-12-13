@@ -1,0 +1,9 @@
+  layer-scales-bad.gguf
+  sha256 8575aed39aa3f0fe06106495d484ac1cd74c52a3ab0b907cddfca92bb28c42c7
+  928 bytes, 2 direction tensors (2 total), 16 metadata keys
+  [FAIL] alpha keys -- could not convert string to float: 'x'
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

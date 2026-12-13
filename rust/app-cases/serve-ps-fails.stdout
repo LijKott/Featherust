@@ -1,0 +1,3 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+cannot list containers on lane.test (exit 255)

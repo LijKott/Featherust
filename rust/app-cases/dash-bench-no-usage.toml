@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-nousage", "--bench", "--out", "r.json", "--temperature", "0.7"]
+status.code = 2
+fs.sandbox = true

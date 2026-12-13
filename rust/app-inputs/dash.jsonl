@@ -1,0 +1,71 @@
+{"name": "dash-help", "args": ["dash", "--help"]}
+{"name": "dash-help-short", "args": ["dash", "-h"]}
+{"name": "dash-bad-flag", "args": ["dash", "--bogus"]}
+{"name": "dash-no-abbrev", "args": ["dash", "--onc"]}
+{"name": "dash-interval-zero", "args": ["dash", "--interval", "0"]}
+{"name": "dash-interval-negative", "args": ["dash", "--interval", "-1"]}
+{"name": "dash-interval-inf", "args": ["dash", "--interval", "inf"]}
+{"name": "dash-interval-nan", "args": ["dash", "--interval", "nan"]}
+{"name": "dash-interval-text", "args": ["dash", "--interval", "fast"]}
+{"name": "dash-interval-missing", "args": ["dash", "--interval"]}
+{"name": "dash-timeout-zero", "args": ["dash", "--timeout", "0"]}
+{"name": "dash-window-infinite", "args": ["dash", "--window", "Infinity"]}
+{"name": "dash-idle-timeout-negative", "args": ["dash", "--bench", "--idle-timeout", "-5"]}
+{"name": "dash-request-timeout-zero", "args": ["dash", "--bench", "--request-timeout", "0e0"]}
+{"name": "dash-wave-zero", "args": ["dash", "--wave", "0"]}
+{"name": "dash-wave-text", "args": ["dash", "--wave", "six"]}
+{"name": "dash-temperature-negative", "args": ["dash", "--temperature", "-0.5"]}
+{"name": "dash-temperature-text", "args": ["dash", "--temperature", "warm"]}
+{"name": "dash-out-without-bench", "args": ["dash", "http://lane.test:8000/dash-a", "--out", "r.json"]}
+{"name": "dash-save-baseline-alone", "args": ["dash", "http://lane.test:8000/dash-a", "--save-baseline"]}
+{"name": "dash-url-ftp", "args": ["dash", "ftp://lane.test/x"]}
+{"name": "dash-url-query", "args": ["dash", "http://lane.test:8000/?x=1"]}
+{"name": "dash-url-fragment", "args": ["dash", "http://lane.test:8000/#top"]}
+{"name": "dash-url-no-scheme", "args": ["dash", "lane.test:8000"]}
+{"name": "dash-url-port-range", "args": ["dash", "http://lane.test:99999"]}
+{"name": "dash-url-port-text", "args": ["dash", "http://lane.test:abc"]}
+{"name": "dash-url-no-host", "args": ["dash", "http:///metrics"]}
+{"name": "dash-two-urls", "args": ["dash", "http://lane.test:8000", "http://lane.test:8000"]}
+{"name": "dash-once-text", "args": ["dash", "http://lane.test:8000/dash-a", "--once", "--interval", "0.001"]}
+{"name": "dash-once-v1-suffix", "args": ["dash", "http://lane.test:8000/dash-a/v1/", "--once", "--interval", "0.001"]}
+{"name": "dash-once-metrics-suffix", "args": ["dash", "http://lane.test:8000/dash-a/metrics", "--once", "--interval", "0.001"]}
+{"name": "dash-once-uppercase-scheme", "args": ["dash", "HTTP://LANE.test:8000/dash-a", "--once", "--interval", "0.001"]}
+{"name": "dash-once-json", "args": ["dash", "http://lane.test:8000/dash-a", "--once", "--json", "--interval", "0.001"]}
+{"name": "dash-json-implies-once", "args": ["dash", "http://lane.test:8000/dash-a/", "--json", "--interval", "0.001"]}
+{"name": "dash-once-busy", "args": ["dash", "http://lane.test:8000/dash-busy", "--once", "--window", "10", "--interval", "0.001"]}
+{"name": "dash-once-busy-json", "args": ["dash", "http://lane.test:8000/dash-busy", "--json", "--interval", "0.001"]}
+{"name": "dash-once-queued", "args": ["dash", "http://lane.test:8000/dash-queued", "--once", "--interval", "0.001"]}
+{"name": "dash-once-old-vllm", "args": ["dash", "http://lane.test:8000/dash-old", "--once", "--interval", "0.001"]}
+{"name": "dash-once-old-vllm-json", "args": ["dash", "http://lane.test:8000/dash-old", "--json", "--interval", "0.001"]}
+{"name": "dash-once-malformed", "args": ["dash", "http://lane.test:8000/dash-bad", "--once", "--interval", "0.001"]}
+{"name": "dash-once-malformed-json", "args": ["dash", "http://lane.test:8000/dash-bad", "--json", "--interval", "0.001"]}
+{"name": "dash-once-not-vllm", "args": ["dash", "http://lane.test:8000/dash-plain", "--once", "--interval", "0.001"]}
+{"name": "dash-once-http-500", "args": ["dash", "http://lane.test:8000/dash-down", "--once", "--interval", "0.001"]}
+{"name": "dash-once-http-404", "args": ["dash", "http://lane.test:8000/dash-gone", "--json", "--interval", "0.001"]}
+{"name": "dash-once-empty-body", "args": ["dash", "http://lane.test:8000/dash-empty", "--once", "--interval", "0.001"]}
+{"name": "dash-once-not-utf8", "args": ["dash", "http://lane.test:8000/dash-bin", "--once", "--interval", "0.001"]}
+{"name": "dash-once-https-tunnel", "args": ["dash", "https://lane.test:8443/dash-a", "--once", "--interval", "0.001"]}
+{"name": "dash-once-no-color", "args": ["dash", "http://lane.test:8000/dash-a", "--once", "--no-color", "--interval", "0.001"]}
+{"name": "dash-once-NO_COLOR", "args": ["dash", "http://lane.test:8000/dash-a", "--once", "--interval", "0.001"], "env": {"NO_COLOR": "1"}}
+{"name": "dash-once-refused", "args": ["dash", "http://127.0.0.1:9", "--once", "--interval", "0.001"], "env": {"no_proxy": "127.0.0.1", "NO_PROXY": "127.0.0.1"}}
+{"name": "dash-once-dns-failure", "args": ["dash", "http://lane.invalid:8000", "--once", "--interval", "0.001"], "env": {"no_proxy": ".invalid"}}
+{"name": "dash-once-no-proxy-star", "args": ["dash", "http://lane.invalid:8000", "--json", "--interval", "0.001"], "env": {"no_proxy": "*"}}
+{"name": "dash-once-save-baseline", "args": ["dash", "http://lane.test:8000/dash-a", "--once", "--save-baseline", "--interval", "0.001"], "env": {"WEIGHTLESS_DASH_BASELINES": "bases/dash.json"}}
+{"name": "dash-json-save-baseline-existing", "args": ["dash", "http://lane.test:8000/dash-a", "--json", "--save-baseline", "--interval", "0.001"], "env": {"WEIGHTLESS_DASH_BASELINES": "bases/dash.json"}, "files": {"bases/dash.json": "{\n  \"zai-org/GLM-4.5-Air-FP8|131072|0.11.2\": {\n    \"saved_at\": 1765325101.5,\n    \"source\": \"bench\",\n    \"decode_tps\": 71.25,\n    \"prefill_tps\": 5120.5,\n    \"accept_pct\": 66.0,\n    \"ms_per_step\": 11.75\n  },\n  \"other|1|x\": {\n    \"decode_tps\": 1.0\n  }\n}\n"}}
+{"name": "dash-once-save-baseline-home", "args": ["dash", "http://lane.test:8000/dash-a", "--once", "--save-baseline", "--interval", "0.001"], "env": {"HOME": "home"}}
+{"name": "dash-json-baseline-loaded", "args": ["dash", "http://lane.test:8000/dash-a", "--json", "--interval", "0.001"], "env": {"WEIGHTLESS_DASH_BASELINES": "bases/dash.json"}, "files": {"bases/dash.json": "{\n  \"zai-org/GLM-4.5-Air-FP8|131072|0.11.2\": {\n    \"saved_at\": 1765325101.5,\n    \"source\": \"bench\",\n    \"decode_tps\": 71.25,\n    \"prefill_tps\": 5120.5,\n    \"accept_pct\": 66.0,\n    \"ms_per_step\": 11.75\n  },\n  \"other|1|x\": {\n    \"decode_tps\": 1.0\n  }\n}\n"}}
+{"name": "dash-once-baseline-loaded", "args": ["dash", "http://lane.test:8000/dash-a", "--once", "--interval", "0.001"], "env": {"WEIGHTLESS_DASH_BASELINES": "bases/dash.json"}, "files": {"bases/dash.json": "{\n  \"zai-org/GLM-4.5-Air-FP8|131072|0.11.2\": {\n    \"saved_at\": 1765325101.5,\n    \"source\": \"bench\",\n    \"decode_tps\": 71.25,\n    \"prefill_tps\": 5120.5,\n    \"accept_pct\": 66.0,\n    \"ms_per_step\": 11.75\n  },\n  \"other|1|x\": {\n    \"decode_tps\": 1.0\n  }\n}\n"}}
+{"name": "dash-json-baseline-corrupt", "args": ["dash", "http://lane.test:8000/dash-a", "--json", "--interval", "0.001"], "env": {"WEIGHTLESS_DASH_BASELINES": "bases/dash.json"}, "files": {"bases/dash.json": "{not json"}}
+{"name": "dash-json-baseline-not-dict", "args": ["dash", "http://lane.test:8000/dash-a", "--json", "--interval", "0.001"], "env": {"WEIGHTLESS_DASH_BASELINES": "bases/dash.json"}, "files": {"bases/dash.json": "[1, 2]"}}
+{"name": "dash-save-baseline-no-model", "args": ["dash", "http://lane.test:8000/dash-nomodel", "--once", "--save-baseline", "--interval", "0.001"], "env": {"WEIGHTLESS_DASH_BASELINES": "bases/dash.json"}}
+{"name": "dash-save-baseline-dir-is-file", "args": ["dash", "http://lane.test:8000/dash-a", "--once", "--save-baseline", "--interval", "0.001"], "env": {"WEIGHTLESS_DASH_BASELINES": "afile/b.json"}, "files": {"afile": "x\n"}}
+{"name": "dash-bench-no-model", "args": ["dash", "http://lane.test:8000/dash-nomodel", "--bench"]}
+{"name": "dash-bench-out-exists", "args": ["dash", "http://lane.test:8000/dash-a", "--bench", "--out", "r.json"], "files": {"r.json": "{}\n"}}
+{"name": "dash-bench-busy", "args": ["dash", "http://lane.test:8000/dash-busy", "--bench", "--idle-timeout", "0.001"]}
+{"name": "dash-bench-busy-out", "args": ["dash", "http://lane.test:8000/dash-busy", "--bench", "--idle-timeout", "0.001", "--out", "run1.json"]}
+{"name": "dash-bench-no-isolation", "args": ["dash", "http://lane.test:8000/dash-noiso", "--bench", "--out", "r.json"]}
+{"name": "dash-bench-not-vllm", "args": ["dash", "http://lane.test:8000/dash-plainb", "--bench"]}
+{"name": "dash-bench-no-usage", "args": ["dash", "http://lane.test:8000/dash-nousage", "--bench", "--out", "r.json", "--temperature", "0.7"]}
+{"name": "dash-bench-chat-503", "args": ["dash", "http://lane.test:8000/dash-chat500", "--bench"]}
+{"name": "dash-bench-counters-flat", "args": ["dash", "http://lane.test:8000/dash-a", "--bench", "--out", "out/run.json", "--wave", "2"], "files": {"out/.keep": ""}}
+{"name": "dash-bench-counters-flat-save-baseline", "args": ["dash", "http://lane.test:8000/dash-a", "--bench", "--save-baseline"], "env": {"WEIGHTLESS_DASH_BASELINES": "bases/dash.json"}}

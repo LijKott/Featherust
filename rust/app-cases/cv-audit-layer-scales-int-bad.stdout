@@ -1,0 +1,9 @@
+  layer-scales-int-bad.gguf
+  sha256 a7f8fb298a776df0c3afc6c8b8c50ef0b420d6893d12f8771efa4ad175808e2b
+  928 bytes, 2 direction tensors (2 total), 16 metadata keys
+  [FAIL] alpha keys -- invalid literal for int() with base 10: 'one'
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

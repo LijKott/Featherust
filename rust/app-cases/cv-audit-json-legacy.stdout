@@ -1,0 +1,113 @@
+{
+  "file": "legacy.gguf",
+  "path": "rust/app-fixtures/cv/legacy.gguf",
+  "identity": {
+    "sha256": "690df97245cb9bf71930e57db1d937b951c3131c805af764cebbc3c2754df724",
+    "bytes": 288,
+    "tensors": 2,
+    "direction_tensors": 2,
+    "metadata_keys": 3
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "check": "tensor payloads do not overlap",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "no trailing bytes",
+      "detail": "288 bytes, all in the header, metadata and tensor payloads"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.2: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.2: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "uniform width",
+      "detail": "all directions 4 wide"
+    },
+    {
+      "level": "PASS",
+      "check": "direction tensors",
+      "detail": "2 steered layers"
+    },
+    {
+      "level": "WARN",
+      "check": "glp.mode",
+      "detail": "absent: a legacy additive llama.cpp control vector. The edit is still unconditional and input-independent (h <- h + a*d), but it is outside the GLP contract; the provenance gates below relax to warnings"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.spec_version",
+      "detail": "1"
+    },
+    {
+      "level": "PASS",
+      "check": "rank",
+      "detail": "1: one fixed direction per layer"
+    },
+    {
+      "level": "WARN",
+      "check": "general.base_model.0.name",
+      "detail": "absent (legacy file): pair this vector with a hash-verified base by hand"
+    },
+    {
+      "level": "WARN",
+      "check": "general.base_model.0.organization",
+      "detail": "absent (legacy file): pair this vector with a hash-verified base by hand"
+    },
+    {
+      "level": "WARN",
+      "check": "general.base_model.0.version",
+      "detail": "absent (legacy file): pair this vector with a hash-verified base by hand"
+    },
+    {
+      "level": "WARN",
+      "check": "general.base_model.0.repo_url",
+      "detail": "absent (legacy file): pair this vector with a hash-verified base by hand"
+    },
+    {
+      "level": "PASS",
+      "check": "unit directions",
+      "detail": "norms in [1.0000, 1.0000]"
+    },
+    {
+      "level": "PASS",
+      "check": "adjacent-layer alignment",
+      "detail": "cos(direction.L, direction.L+1) in [+0.500, +0.500], median +0.500: smooth across depth, the signature of a measured feature"
+    }
+  ],
+  "stats": {
+    "norm_min": 1.0,
+    "norm_max": 1.0,
+    "cos_prev_min": 0.5,
+    "cos_prev_median": 0.5
+  },
+  "verdict": {
+    "ok": true,
+    "fails": 0,
+    "warns": 5,
+    "statements": [
+      "every byte is accounted for: 2 direction tensors and 3 metadata keys over 288 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: none\u2026)",
+      "what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately"
+    ]
+  }
+}

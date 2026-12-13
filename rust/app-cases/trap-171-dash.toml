@@ -1,0 +1,6 @@
+bin.name = "weightless"
+args = ["dash", "héllo wörld", "--once", "--interval", "0.001"]
+env.add.WEIGHTLESS_DASH_BASELINES = "bases/dash.json"
+status.code = 2
+fs.sandbox = true
+fs.base = "trap-171-dash.in"

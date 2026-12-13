@@ -1,0 +1,16 @@
+[package]
+name = "pycompat"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Python 3.14 compatible helpers for Featherust: argparse, json.dumps/loads, float repr and format specs, difflib, shlex, textwrap"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
+rustix = { version = "1", default-features = false, features = ["std", "termios"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace]

@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["bake", "rust/app-fixtures/cv/good-r1.gguf", "--base", "x", "--out", "d", "--bogus"]
+status.code = 2
+fs.sandbox = true

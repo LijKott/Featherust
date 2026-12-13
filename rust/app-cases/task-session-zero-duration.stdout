@@ -1,0 +1,6 @@
+journals  ·  zero-duration.jsonl
+  elapsed ?   2 model calls
+  input    12 fresh   output 3
+  cache    0 read   0 written
+  context  15 tok (0% of 1.0M)
+

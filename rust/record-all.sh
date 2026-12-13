@@ -16,5 +16,5 @@ for f in rust/app-inputs/*.effects; do
     args+=(--effect-response "$line")
   done < "$f"
 done
-rust-anything app record . --name weightless --inputs "$all" "${args[@]}" "$@" -- python3 weightless/weightless.py
+RUST_ANYTHING_ALLOW_DROPPED=1 rust-anything app record . --name weightless --inputs "$all" "${args[@]}" "$@" -- python3 weightless/weightless.py
 rm -f "$all"

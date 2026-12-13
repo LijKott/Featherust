@@ -1,0 +1,40 @@
+{"name": "task-help", "args": ["task", "--help"]}
+{"name": "task-h", "args": ["task", "-h"]}
+{"name": "task-help-via-front", "args": ["help", "task"]}
+{"name": "task-bogus-flag", "args": ["task", "--bogus"]}
+{"name": "task-abbrev-refused", "args": ["task", "--al"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-all-explicit-value", "args": ["task", "--all=1"]}
+{"name": "task-two-sessions", "args": ["task", "a.jsonl", "b.jsonl"]}
+{"name": "task-session-basic", "args": ["task", "rust/app-fixtures/task/journals/basic.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-empty", "args": ["task", "rust/app-fixtures/task/journals/empty.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-float-usage", "args": ["task", "rust/app-fixtures/task/journals/float-usage.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-invalid-utf8", "args": ["task", "rust/app-fixtures/task/journals/invalid-utf8.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-long", "args": ["task", "rust/app-fixtures/task/journals/long.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-midnight", "args": ["task", "rust/app-fixtures/task/journals/midnight.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-negative-duration", "args": ["task", "rust/app-fixtures/task/journals/negative-duration.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-no-timestamps", "args": ["task", "rust/app-fixtures/task/journals/no-timestamps.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-no-usage", "args": ["task", "rust/app-fixtures/task/journals/no-usage.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-offsets", "args": ["task", "rust/app-fixtures/task/journals/offsets.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-partial-tail", "args": ["task", "rust/app-fixtures/task/journals/partial-tail.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-rounding", "args": ["task", "rust/app-fixtures/task/journals/rounding.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-single-call", "args": ["task", "rust/app-fixtures/task/journals/single-call.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-sub-second", "args": ["task", "rust/app-fixtures/task/journals/sub-second.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-zero-duration", "args": ["task", "rust/app-fixtures/task/journals/zero-duration.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-missing", "args": ["task", "rust/app-fixtures/task/journals/nope.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-directory", "args": ["task", "rust/app-fixtures/task/journals"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-bare-name", "args": ["task", "s.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}, "files": {"s.jsonl": "{\"type\":\"message\",\"id\":\"a1\",\"parentId\":null,\"timestamp\":\"2026-10-08T16:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok\"}],\"api\":\"openai-completions\",\"provider\":\"weightless\",\"model\":\"glm53-flash-tp4\",\"usage\":{\"input\":512,\"output\":64,\"cacheRead\":0,\"cacheWrite\":0,\"totalTokens\":576,\"cost\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0}},\"stopReason\":\"toolUse\"}}\n"}}
+{"name": "task-session-with-all", "args": ["task", "--all", "rust/app-fixtures/task/journals/basic.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-after-dashdash", "args": ["task", "--", "rust/app-fixtures/task/journals/long.jsonl"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-session-empty-string", "args": ["task", ""], "env": {"HOME": "rust/app-fixtures/task/homes/one"}}
+{"name": "task-default-one", "args": ["task"], "env": {"HOME": "rust/app-fixtures/task/homes/one"}}
+{"name": "task-all-one", "args": ["task", "--all"], "env": {"HOME": "rust/app-fixtures/task/homes/one"}}
+{"name": "task-default-multi", "args": ["task"], "env": {"HOME": "rust/app-fixtures/task/homes/multi"}}
+{"name": "task-all-multi", "args": ["task", "--all"], "env": {"HOME": "rust/app-fixtures/task/homes/multi"}}
+{"name": "task-default-nousage", "args": ["task"], "env": {"HOME": "rust/app-fixtures/task/homes/nousage"}}
+{"name": "task-all-nousage", "args": ["task", "--all"], "env": {"HOME": "rust/app-fixtures/task/homes/nousage"}}
+{"name": "task-default-nosessions", "args": ["task"], "env": {"HOME": "rust/app-fixtures/task/homes/nosessions"}}
+{"name": "task-all-nosessions", "args": ["task", "--all"], "env": {"HOME": "rust/app-fixtures/task/homes/nosessions"}}
+{"name": "task-default-absent", "args": ["task"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-all-absent", "args": ["task", "--all"], "env": {"HOME": "rust/app-fixtures/task/homes/absent"}}
+{"name": "task-all-mixed", "args": ["task", "--all"], "env": {"HOME": "rust/app-fixtures/task/homes/all-mixed"}}
+{"name": "task-home-trailing-slash", "args": ["task"], "env": {"HOME": "rust/app-fixtures/task/homes/one/"}}

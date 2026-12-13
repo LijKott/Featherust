@@ -1,0 +1,9 @@
+usage: setup.py serve [-h] [--skip-assets] [--skip-wait] [lane ...]
+
+positional arguments:
+  lane           lane index or name substring; omit to list lanes
+
+options:
+  -h, --help     show this help message and exit
+  --skip-assets  skip downloading deployment assets
+  --skip-wait    return without waiting for readiness

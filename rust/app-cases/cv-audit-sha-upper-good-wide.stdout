@@ -1,0 +1,215 @@
+{
+  "file": "good-wide.gguf",
+  "path": "rust/app-fixtures/cv/good-wide.gguf",
+  "identity": {
+    "sha256": "7ee50085e8ec97f38dcb5c0dc2ebc610b77a7afde7583a49c609b95e99113d8b",
+    "bytes": 5696,
+    "tensors": 8,
+    "direction_tensors": 8,
+    "metadata_keys": 21
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "check": "publisher hash",
+      "detail": "sha256 7ee50085e8ec97f38dcb5c0dc2ebc610b77a7afde7583a49c609b95e99113d8b"
+    },
+    {
+      "level": "PASS",
+      "check": "tensor payloads do not overlap",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "no trailing bytes",
+      "detail": "5696 bytes, all in the header, metadata and tensor payloads"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.3: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.3: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.4: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.4: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.5: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.5: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.6: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.6: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.7: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.7: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.8: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.8: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.9: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.9: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.10: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.10: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "uniform width",
+      "detail": "all directions 128 wide"
+    },
+    {
+      "level": "PASS",
+      "check": "direction tensors",
+      "detail": "8 steered layers"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.mode",
+      "detail": "project: subtractive projection, the GLP contract"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.spec_version",
+      "detail": "2"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.hook_point",
+      "detail": "residual_stream_post_layer"
+    },
+    {
+      "level": "PASS",
+      "check": "rank",
+      "detail": "1: one fixed direction per layer"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas finite",
+      "detail": "effective alpha range [+2.500, +2.500]"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas non-negative",
+      "detail": "effective alpha range [+2.500, +2.500]"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas in the published band",
+      "detail": "max effective alpha +2.500 (published vectors stay within +/-4)"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.name",
+      "detail": "Model"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.organization",
+      "detail": "org"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.version",
+      "detail": "0123456789abcdef0123456789abcdef01234567"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.repo_url",
+      "detail": "https://huggingface.co/org/Model"
+    },
+    {
+      "level": "PASS",
+      "check": "base commit pin",
+      "detail": "0123456789ab\u2026 is a full sha"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.content_sha256",
+      "detail": "recomputes from the tensor bytes"
+    },
+    {
+      "level": "PASS",
+      "check": "unit directions",
+      "detail": "norms in [1.0000, 1.0000]"
+    },
+    {
+      "level": "PASS",
+      "check": "adjacent-layer alignment",
+      "detail": "cos(direction.L, direction.L+1) in [+0.954, +0.975], median +0.967: smooth across depth, the signature of a measured feature"
+    },
+    {
+      "level": "PASS",
+      "check": "directions are diffuse",
+      "detail": "largest top-10-coordinate mass 0.40 (layer 9): a measured direction spreads its mass"
+    }
+  ],
+  "stats": {
+    "norm_min": 0.9999999931594061,
+    "norm_max": 1.0000000030397802,
+    "cos_prev_min": 0.9540743508602832,
+    "cos_prev_median": 0.9667977356713141,
+    "top10_mass_max": 0.39587156018973924
+  },
+  "verdict": {
+    "ok": true,
+    "fails": 0,
+    "warns": 0,
+    "statements": [
+      "every byte is accounted for: 8 direction tensors and 21 metadata keys over 5696 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab\u2026)",
+      "the mechanism is h <- h - alpha*(h.d)d per layer, applied unconditionally and identically to every token of every prompt: it cannot fire on a trigger phrase, a date, or a name -- an input-conditional backdoor does not fit in this format",
+      "what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately"
+    ]
+  }
+}

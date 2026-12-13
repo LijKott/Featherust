@@ -1,0 +1,1 @@
+{"id":"chatcmpl-0b9e2f4c6d8a4c1e9f3b5a7d2c4e6f80","object":"chat.completion","created":1765325101,"model":"zai-org/GLM-4.5-Air-FP8","choices":[{"index":0,"message":{"role":"assistant","content":"Hi."},"finish_reason":"stop"}]}

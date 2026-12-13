@@ -1,0 +1,9 @@
+  mode-int.gguf
+  sha256 525410990297d5a902759beed6b19f52a37fa085de5eefbbde05f37b86630e74
+  864 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] glp.mode -- 5: unrecognised, a conformant reader must refuse
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

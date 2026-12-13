@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "", "--model", "m", "--harmful", "h", "--harmless", "b", "--out", "o"]
+status.code = 2
+fs.sandbox = true

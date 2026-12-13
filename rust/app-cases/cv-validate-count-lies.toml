@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "rust/app-fixtures/cv/count-lies.gguf"]
+status.code = 1
+fs.sandbox = true

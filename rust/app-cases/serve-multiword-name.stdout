@@ -1,0 +1,9 @@
+== weightless serve ==
+GLM-5.3-Flash TP=2 serving — 2x DGX Spark, sm121-v8, 128K
+assets: skipped (--skip-assets)
+deploy: prepare tester@lane.test:dspark-glm53tp2/
+deploy: sync env + recipe files
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: boot the stack (start script syncs the worker itself)
+boot started

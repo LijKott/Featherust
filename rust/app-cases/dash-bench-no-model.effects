@@ -1,0 +1,2 @@
+http GET http://lane.test:8000/dash-nomodel/v1/models
+http GET http://lane.test:8000/dash-nomodel/version

@@ -1,0 +1,12 @@
+  nan-inf.gguf
+  sha256 0d9dddb13b8dc4ddcf257fc3b73fac7788954db79c578cb30308f61babf43b0b
+  944 bytes, 3 direction tensors (3 total), 15 metadata keys
+  [FAIL] direction.1: finite -- 2 NaN/Inf value(s): steering with it poisons every forward -- a denial of service, and a loud one
+  [FAIL] direction.2: finite -- 2 NaN/Inf value(s): steering with it poisons every forward -- a denial of service, and a loud one
+  [WARN] unit directions -- norms span [nan, nan]; the contract is unit vectors
+  [WARN] adjacent-layer alignment -- adjacent-layer cosine goes negative (+nan): the stack flips sign across depth -- atypical for a measured direction, worth a human look
+  stats: norm_min=+nan, norm_max=+nan, cos_prev_min=+nan, cos_prev_median=+nan
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (2 FAIL, 2 WARN)

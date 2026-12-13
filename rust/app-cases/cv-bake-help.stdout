@@ -1,0 +1,25 @@
+usage: captain-vector bake [-h] --base BASE --out DIR [--alpha ALPHA]
+                           [--modules SUF1,SUF2] [--revision SHA]
+                           file
+
+Bake a GLP control-vector GGUF into a rank-k PEFT/LoRA adapter against the
+pinned base checkpoint (k = the file's glp.rank; 1 for single-direction
+vectors). Troubleshooting/interop option (validate a direction lands, probe a
+merge) -- the runtime hotfixes remain the serving path. Requires torch +
+safetensors.
+
+positional arguments:
+  file                 control-vector GGUF
+
+options:
+  -h, --help           show this help message and exit
+  --base BASE          local snapshot dir or HF repo id; must resolve to the
+                       GGUF's pinned revision
+  --out DIR            output directory for the adapter
+  --alpha ALPHA        bake strength, replacing glp.alpha_default as the base
+                       alpha (per-direction and per-layer scales still apply
+                       on top); default is the GGUF's alpha_default
+  --modules SUF1,SUF2  comma-separated module suffixes; default auto-detects
+                       residual writers (o_proj/out_proj/down_proj) per layer
+  --revision SHA       ESCAPE HATCH: bake against this revision instead of the
+                       GGUF pin (loud warning; wrong W = garbage adapter)

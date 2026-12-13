@@ -1,0 +1,5 @@
+== weightless serve ==
+DSV4.1-Flash EXL3 (MiaAI stack)
+boot: cd ~/miaai-v41-exl3 && PATH=$HOME/.local/bin:$PATH ./start.sh
+waiting for DeepSeek-v4.1-Flash-EXL3 on http://lane.test:8888/v1 ...
+serving DeepSeek-v4.1-Flash-EXL3 on http://lane.test:8888/v1

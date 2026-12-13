@@ -1,0 +1,11 @@
+usage: setup.py [-h] [--plain] {serve} ...
+
+Interactive weightless setup and lane deployment.
+
+positional arguments:
+  {serve}
+    serve     switch to a saved lane
+
+options:
+  -h, --help  show this help message and exit
+  --plain     use text prompts instead of the TUI

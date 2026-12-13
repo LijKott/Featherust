@@ -1,9 +1,9 @@
 # App replay
 
-Build: `/home/lijkott/Documents/github/Featherust/rust/app/target/debug/weightless`
+Build: `rust/app/target/release/weightless`
 
-Passed: 1/1
+Passed: 1023/1023
 
-Fallback rate: 100.0% (1/1 cases answered by the original)
+Fallback rate: 0.0% (0/1023 cases answered by the original)
 
 Every case matches.

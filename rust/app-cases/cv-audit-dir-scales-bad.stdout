@@ -1,0 +1,9 @@
+  dir-scales-bad.gguf
+  sha256 bac2a49867dfd3a1fd1304e01870dbc1c4f3b826b6d08b182e0f0f349ad3b78e
+  928 bytes, 2 direction tensors (2 total), 16 metadata keys
+  [FAIL] alpha keys -- could not convert string to float: 'abc'
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

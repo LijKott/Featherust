@@ -1,0 +1,8 @@
+== weightless serve ==
+  0: DSV4 TP=2 serving — 2x DGX Spark, Anemll recipe
+  2: Qwen3.8-Flash-Next TP=2 serving — 2x DGX Spark, day-0 image
+  4: Inkling-Small TP=2 serving — 2x DGX Spark, day-0 vLLM v0.28.0
+  5: GLM-5.3-Flash TP=2 serving — 2x DGX Spark, sm121-v8, 128K
+  9: DSV4-Vision-Exp TP=2 serving — 2x DGX Spark, Anemll recipe
+  10: DSV4-Vision-Exp VL TP=2 serving — 2x DGX Spark, day-0 VL image (k2-topk512)
+'TP=2' is ambiguous

@@ -1,0 +1,38 @@
+  [PASS] glp.mode = 'project'
+  [PASS] glp.spec_version = 1
+  [PASS] glp.hook_point = 'residual_stream_post_layer'
+  [PASS] glp.derived_at = 'residual_stream_post_layer'
+  [PASS] glp.alpha_default present
+  [PASS] glp.rank present
+  [PASS] glp.orthonormal present
+  [PASS] glp.rank > 1 requires glp.spec_version 2
+  [PASS] glp.dir_scales requires glp.spec_version 2
+  [PASS] glp.layer_scales requires glp.spec_version 2
+  [PASS] general.base_model.0.name = Model
+  [PASS] general.base_model.0.organization = org
+  [PASS] general.base_model.0.version = 0123456789abcdef0123456789abcdef01234567
+  [PASS] general.base_model.0.repo_url = https://huggingface.co/org/Model
+  [PASS] commit pin is a full 40-hex sha (0123456789ab…)
+  [PASS] glp.method = dom
+  [PASS] glp.contrast = harmful-vs-harmless
+  [PASS] glp.created = 2026-09-04
+  [PASS] direction.٣: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.٣: dtype F32
+  [PASS] direction.٣: 1-D (shape (4,))
+  [PASS] direction.٣: n_embd 4 (uniform 4)
+  [PASS] direction.01: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.01: dtype F32
+  [PASS] direction.01: 1-D (shape (4,))
+  [PASS] direction.01: n_embd 4 (uniform 4)
+  [PASS] direction.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.1: dtype F32
+  [PASS] direction.1: 1-D (shape (4,))
+  [PASS] direction.1: n_embd 4 (uniform 4)
+  [PASS] 2 steered layers
+  [PASS] layer 1: directions 0..0 contiguous
+  [PASS] layer 3: directions 0..0 contiguous
+  [PASS] uniform direction count across layers
+  [PASS] tensor count matches glp.rank = 1
+  [PASS] glp.dir_scales / glp.layer_scales parse
+
+  unicode-digit-name.gguf: 0 FAIL, 0 WARN

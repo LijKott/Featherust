@@ -349,5 +349,6 @@
       "reason": "class: `@staticmethod` method `rewrap`, `@staticmethod` method `unwrap`, public attribute `hidden`, public attribute `layers`, public class attribute `LAYER_PATHS`"
     }
   ],
+  "messages": true,
   "end_state": "scaffold"
 }

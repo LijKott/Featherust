@@ -1,0 +1,26 @@
+== weightless serve ==
+GLM-5.3-Flash TP=4 serving — 4x DGX Spark, day-0 image
+validating the steering patch:
+steering patch structure green
+assets: download model weights: RedHatAI/GLM-5.3-Flash-NVFP4
+assets: rsync model cache to worker 192.168.100.2 (fabric)
+assets: rsync model cache to worker 192.168.100.3 (fabric)
+assets: rsync model cache to worker 192.168.100.4 (fabric)
+assets: expose HF hub cache on head
+assets: pull Docker image on head: radixark/vllm-glm53-flash:sm121-v8
+assets: download GLP vector on head: msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44
+assets: expose HF hub cache on 192.168.100.2
+assets: pull Docker image on 192.168.100.2: radixark/vllm-glm53-flash:sm121-v8
+assets: download GLP vector on 192.168.100.2: msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44
+assets: expose HF hub cache on 192.168.100.3
+assets: pull Docker image on 192.168.100.3: radixark/vllm-glm53-flash:sm121-v8
+assets: download GLP vector on 192.168.100.3: msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44
+assets: expose HF hub cache on 192.168.100.4
+assets: pull Docker image on 192.168.100.4: radixark/vllm-glm53-flash:sm121-v8
+assets: download GLP vector on 192.168.100.4: msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44
+deploy: prepare tester@lane.test:dspark-glm53/
+deploy: sync env + recipe files
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: boot the stack (start script syncs the worker itself)
+boot started

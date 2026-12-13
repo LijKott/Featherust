@@ -1,0 +1,1 @@
+  error: bake requires torch and safetensors (inspect/export/--validate remain stdlib-only)

@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["test"]
+env.add.PATH = "rust/app-fixtures/front/bin:/usr/bin:/bin"
+status.code = 0
+fs.sandbox = true

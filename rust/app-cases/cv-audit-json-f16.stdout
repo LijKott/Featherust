@@ -1,0 +1,102 @@
+{
+  "file": "f16.gguf",
+  "path": "rust/app-fixtures/cv/f16.gguf",
+  "identity": {
+    "sha256": "c7a37e8a21a4dd77e9edfa33044d0bc937327e76c7de1a0e47352d9a82f1fe31",
+    "bytes": 880,
+    "tensors": 2,
+    "direction_tensors": 2,
+    "metadata_keys": 15
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "check": "tensor payloads do not overlap",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "no trailing bytes",
+      "detail": "880 bytes, all in the header, metadata and tensor payloads"
+    },
+    {
+      "level": "FAIL",
+      "check": "direction.1: dtype",
+      "detail": "dtype 1, not F32 -- the contract is fp32 directions"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: shape",
+      "detail": ""
+    },
+    {
+      "level": "FAIL",
+      "check": "direction.2: dtype",
+      "detail": "dtype 1, not F32 -- the contract is fp32 directions"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.2: shape",
+      "detail": ""
+    },
+    {
+      "level": "FAIL",
+      "check": "direction tensors",
+      "detail": "none: a GLP file steers at least one layer"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.mode",
+      "detail": "project: subtractive projection, the GLP contract"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.spec_version",
+      "detail": "1"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.hook_point",
+      "detail": "residual_stream_post_layer"
+    },
+    {
+      "level": "PASS",
+      "check": "rank",
+      "detail": "1: one fixed direction per layer"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.name",
+      "detail": "Model"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.organization",
+      "detail": "org"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.version",
+      "detail": "0123456789abcdef0123456789abcdef01234567"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.repo_url",
+      "detail": "https://huggingface.co/org/Model"
+    },
+    {
+      "level": "PASS",
+      "check": "base commit pin",
+      "detail": "0123456789ab\u2026 is a full sha"
+    }
+  ],
+  "stats": {},
+  "verdict": {
+    "ok": false,
+    "fails": 3,
+    "warns": 0,
+    "statements": [
+      "refuse this file: the checks above break the audit's core claims"
+    ]
+  }
+}

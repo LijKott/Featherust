@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "x.gguf", "-h"]
+status.code = 0
+fs.sandbox = true

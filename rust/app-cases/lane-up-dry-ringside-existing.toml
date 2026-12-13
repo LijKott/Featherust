@@ -1,0 +1,7 @@
+bin.name = "weightless"
+args = ["lane", "up", "ringside-glm53", "--dry-run"]
+env.add.HOME = "home"
+env.add.PATH = "rust/app-fixtures/lane/bin:/usr/bin:/bin"
+status.code = 0
+fs.sandbox = true
+fs.base = "lane-up-dry-ringside-existing.in"

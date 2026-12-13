@@ -404,8 +404,8 @@ fn run_inner(
     argv: Bound<'_, PyAny>,
     cwd: Option<Bound<'_, PyAny>>,
     env: Option<Bound<'_, PyAny>>,
-    check: bool,
-    capture: bool,
+    check: Option<bool>,
+    capture: Option<bool>,
 ) -> Result<Py<PyAny>, String> {
     let argv: serde_json::Value = crate::pyconv::FromPy::from_py(&argv)?;
     let cwd: Option<serde_json::Value> = match &cwd {
@@ -452,8 +452,8 @@ fn run_py(
     argv: Bound<'_, PyAny>,
     cwd: Option<Bound<'_, PyAny>>,
     env: Option<Bound<'_, PyAny>>,
-    check: bool,
-    capture: bool,
+    check: Option<bool>,
+    capture: Option<bool>,
 ) -> PyResult<Py<PyAny>> {
     run_inner(py, argv, cwd, env, check, capture).map_err(crate::error)
 }

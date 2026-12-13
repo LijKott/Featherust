@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["audit", "héllo wörld", "--expect-sha256", "4694b74298c615fe89630ad766509bf097d0bc1d96d8ddffb3c02fba7e6b7a97"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,9 @@
+  width-mismatch.gguf
+  sha256 acb0d6b9d15e85f12cf0564eaf95b1dbf8fb8ae5649bbd750f22b31e170e63a9
+  888 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] uniform width -- widths differ: [2, 4]
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.7000, cos_prev_median=+0.7000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

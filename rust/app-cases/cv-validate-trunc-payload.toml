@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "rust/app-fixtures/cv/trunc-payload.gguf"]
+status.code = 1
+fs.sandbox = true

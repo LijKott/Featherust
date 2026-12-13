@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "rust/app-fixtures/cv/dose-no-resid.gguf"]
+status.code = 0
+fs.sandbox = true

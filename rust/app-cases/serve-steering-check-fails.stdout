@@ -1,0 +1,5 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+validating the steering patch:
+[FAIL] per-layer assignment outside the loop
+steering validation failed — not switching

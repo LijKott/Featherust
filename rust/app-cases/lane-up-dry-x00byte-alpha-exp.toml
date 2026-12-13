@@ -1,0 +1,6 @@
+bin.name = "weightless"
+args = ["lane", "up", "x00byte-dual-spark", "--dry-run", "--alpha=1e-5"]
+env.add.HOME = "home"
+env.add.PATH = "rust/app-fixtures/lane/bin:/usr/bin:/bin"
+status.code = 0
+fs.sandbox = true

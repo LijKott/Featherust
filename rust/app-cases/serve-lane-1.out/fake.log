@@ -1,0 +1,11 @@
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [docker ps --format '{{.Names}}']
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [mkdir -p ~/.cache/weightless && touch ~/.cache/weightless/lane-switch.lock]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [ss -tln | grep -q ':8078 ' && echo BUSY || true]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [IFS= read -r HF_TOKEN; export HF_TOKEN; if [ ! -x "$HOME/.cache/weightless-hf/bin/hf" ]; then python3 -m venv "$HOME/.cache/weightless-hf" && "$HOME/.cache/weightless-hf/bin/pip" install huggingface_hub || exit 1; fi; HF_HUB_OFFLINE=1 "$HOME/.cache/weightless-hf/bin/hf" download unsloth/Qwen3.8-27B-NVFP4 --cache-dir /home/tester/.cache/huggingface || { echo "cache incomplete — fetching online"; unset HF_HUB_OFFLINE TRANSFORMERS_OFFLINE; "$HOME/.cache/weightless-hf/bin/hf" download unsloth/Qwen3.8-27B-NVFP4 --cache-dir /home/tester/.cache/huggingface; }]
+  stdin hex:68665f666978747572655f746f6b656e
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [docker pull ghcr.io/drowzeys/keys-vllm-027-gb10-qwen38:mtp3-20260813]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [revision=$(cat /home/tester/.cache/huggingface/models--unsloth--Qwen3.8-27B-NVFP4/refs/main) && mkdir -p /home/tester/models-local-qwen38/Qwen3.8-27B-NVFP4 && rsync -aL --partial --progress /home/tester/.cache/huggingface/models--unsloth--Qwen3.8-27B-NVFP4/snapshots/"$revision"/ /home/tester/models-local-qwen38/Qwen3.8-27B-NVFP4/]
+ssh [tester@lane.test] [mkdir -p dspark-deploy/lanes/qwen dspark-deploy/patches]
+scp [[CWD]/rust/app-fixtures/setup/root/lanes/qwen/serve-qwen38.sh] [[CWD]/rust/app-fixtures/setup/root/lanes/qwen/.env.qwen] [tester@lane.test:dspark-deploy/lanes/qwen/]
+scp [[CWD]/rust/app-fixtures/setup/root/patches/hotfix-qwen38-steering-projective.py] [tester@lane.test:dspark-deploy/patches/]
+ssh [tester@lane.test] [bash dspark-deploy/lanes/qwen/serve-qwen38.sh]

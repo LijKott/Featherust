@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["export", "rust/app-fixtures/cv/kv-types.gguf", "--out", "kv-types.safetensors"]
+status.code = 0
+fs.sandbox = true

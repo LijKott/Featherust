@@ -1,0 +1,9 @@
+  good-r1.gguf
+  sha256 4694b74298c615fe89630ad766509bf097d0bc1d96d8ddffb3c02fba7e6b7a97
+  1024 bytes, 2 direction tensors (2 total), 17 metadata keys
+  [FAIL] publisher hash -- sha256 4694b74298c615fe89630ad766509bf097d0bc1d96d8ddffb3c02fba7e6b7a97 != publisher-announced deadbeef
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

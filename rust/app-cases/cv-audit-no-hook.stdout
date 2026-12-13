@@ -1,0 +1,10 @@
+  no-hook.gguf
+  sha256 9af2e2c61813bc98ae3cfc287adeef526fc390dd478981fade0dd9c5b5ad9187
+  832 bytes, 2 direction tensors (2 total), 14 metadata keys
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  every byte is accounted for: 2 direction tensors and 14 metadata keys over 832 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab…)
+  the mechanism is h <- h - alpha*(h.d)d per layer, applied unconditionally and identically to every token of every prompt: it cannot fire on a trigger phrase, a date, or a name -- an input-conditional backdoor does not fit in this format
+  what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately
+
+  verdict: AUDITABLE (0 FAIL, 0 WARN)

@@ -1,0 +1,3 @@
+FAILED (128): git clone --depth 50 --branch glp-specv3-steerfix https://github.com/msuiche/spark-ds41f home/.cache/weightless-lanes/spark-ds41f
+fatal: unable to access 'https://github.com/': Could not resolve host: github.com
+

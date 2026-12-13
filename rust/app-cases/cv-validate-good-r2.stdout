@@ -1,0 +1,53 @@
+  [PASS] glp.mode = 'project'
+  [PASS] glp.spec_version = 2
+  [PASS] glp.hook_point = 'residual_stream_post_layer'
+  [PASS] glp.derived_at = 'residual_stream_post_layer'
+  [PASS] glp.alpha_default present
+  [PASS] glp.rank present
+  [PASS] glp.orthonormal present
+  [note] glp.rank = 2: subspace projection -- readers that implement rank 1 only must refuse this file
+  [PASS] glp.orthonormal = true (required for rank > 1: per-direction alphas only commute on an orthonormal basis)
+  [PASS] general.base_model.0.name = Model
+  [PASS] general.base_model.0.organization = org
+  [PASS] general.base_model.0.version = 0123456789abcdef0123456789abcdef01234567
+  [PASS] general.base_model.0.repo_url = https://huggingface.co/org/Model
+  [PASS] commit pin is a full 40-hex sha (0123456789ab…)
+  [PASS] glp.method = dom
+  [PASS] glp.contrast = harmful-vs-harmless
+  [PASS] glp.created = 2026-09-04
+  [PASS] direction.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.1: dtype F32
+  [PASS] direction.1: 1-D (shape (8,))
+  [PASS] direction.1: n_embd 8 (uniform 8)
+  [PASS] direction.1.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.1.1: dtype F32
+  [PASS] direction.1.1: 1-D (shape (8,))
+  [PASS] direction.1.1: n_embd 8 (uniform 8)
+  [PASS] direction.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.2: dtype F32
+  [PASS] direction.2: 1-D (shape (8,))
+  [PASS] direction.2: n_embd 8 (uniform 8)
+  [PASS] direction.2.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.2.1: dtype F32
+  [PASS] direction.2.1: 1-D (shape (8,))
+  [PASS] direction.2.1: n_embd 8 (uniform 8)
+  [PASS] direction.3: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.3: dtype F32
+  [PASS] direction.3: 1-D (shape (8,))
+  [PASS] direction.3: n_embd 8 (uniform 8)
+  [PASS] direction.3.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.3.1: dtype F32
+  [PASS] direction.3.1: 1-D (shape (8,))
+  [PASS] direction.3.1: n_embd 8 (uniform 8)
+  [PASS] 3 steered layers
+  [PASS] layer 1: directions 0..1 contiguous
+  [PASS] layer 2: directions 0..1 contiguous
+  [PASS] layer 3: directions 0..1 contiguous
+  [PASS] uniform direction count across layers
+  [PASS] tensor count matches glp.rank = 2
+  [PASS] orthonormal basis (max |cos| 1.24e-08, layer 2 cos(d0,d1))
+  [PASS] glp.dir_scales / glp.layer_scales parse
+  [PASS] glp.layer_ids_zero_based matches tensor names
+  [PASS] glp.content_sha256 recomputes from tensor bytes
+
+  good-r2.gguf: 0 FAIL, 0 WARN

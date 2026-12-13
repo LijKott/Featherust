@@ -1,0 +1,10 @@
+  shape-2d.gguf
+  sha256 71e8e9478a585dc8fd60fe316323ace4097db1d73e8b74810bb65e024baaee86
+  912 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] direction.1: shape -- (4, 2)
+  [FAIL] direction.1: payload -- payload shorter than the shape
+  stats: norm_min=+1.0000, norm_max=+1.0000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (2 FAIL, 0 WARN)

@@ -1,0 +1,7 @@
+# hermes config (setup fixture)
+model:
+    default: "old-model"
+    provider: custom
+    extra: keep
+agent:
+  max_turns: 12

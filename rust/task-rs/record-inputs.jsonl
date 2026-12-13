@@ -1,0 +1,108 @@
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/basic.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/empty.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/float-usage.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/invalid-utf8.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/long.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/midnight.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/negative-duration.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/no-timestamps.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/no-usage.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/offsets.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/partial-tail.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/rounding.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/single-call.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/sub-second.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/zero-duration.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/one/.omp/agent/sessions/--home-op-work-weightless--/0199c3f2-7b1e-7a10-9e1f-3c2d4b5a6e01.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/top-level.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/.trash/0199c400-old.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/.0199c400-hidden.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/0199c400-1111-7a10-9e1f-000000000001.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/notes.json"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/sub/deeper.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/all-mixed/.omp/agent/sessions/--home-op-work-a--/0199c500-aaaa-7a10-9e1f-000000000001.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/all-mixed/.omp/agent/sessions/--home-op-work-b--/0199c500-cccc-7a10-9e1f-000000000003.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/all-mixed/.omp/agent/sessions/--home-op-work-b--/0199c500-bbbb-7a10-9e1f-000000000002.jsonl"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals"]}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/nope.jsonl"]}
+{"fn": "scan", "args": [""]}
+{"fn": "scan", "args": ["a\u0000b"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00Z"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00.412Z"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00+05:30"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00-04:00"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00"]}
+{"fn": "parse_ts", "args": ["2026-10-08 12:01:00-04:00"]}
+{"fn": "parse_ts", "args": ["20261008T160230Z"]}
+{"fn": "parse_ts", "args": ["2026-W41-4T16:03:00.123456789+0000"]}
+{"fn": "parse_ts", "args": ["2026-W53"]}
+{"fn": "parse_ts", "args": ["2026W417"]}
+{"fn": "parse_ts", "args": ["2026-10-08"]}
+{"fn": "parse_ts", "args": ["2026-10-08T"]}
+{"fn": "parse_ts", "args": ["2026-10-08T1"]}
+{"fn": "parse_ts", "args": ["2026-10-08T24:00:00Z"]}
+{"fn": "parse_ts", "args": ["2026-10-08T24:00:01"]}
+{"fn": "parse_ts", "args": ["2026-02-29T00:00:00"]}
+{"fn": "parse_ts", "args": ["2024-02-29T00:00:00"]}
+{"fn": "parse_ts", "args": ["2026-13-01"]}
+{"fn": "parse_ts", "args": ["0000-01-01"]}
+{"fn": "parse_ts", "args": ["9999-12-31T23:59:59.999999Z"]}
+{"fn": "parse_ts", "args": ["2026-10-08é16:00:00"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00+24:00"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00+01:00:30.5"]}
+{"fn": "parse_ts", "args": ["2026-10-08T160000123"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:60"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:60:00"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16,5"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00.Z"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00ZZ"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00Z+01"]}
+{"fn": "parse_ts", "args": ["2026-W00"]}
+{"fn": "parse_ts", "args": ["2026-W41-8"]}
+{"fn": "parse_ts", "args": ["2020-W53-7"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00+0530"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00-0000"]}
+{"fn": "parse_ts", "args": ["not a time"]}
+{"fn": "parse_ts", "args": [""]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00.5+00:00"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16"]}
+{"fn": "parse_ts", "args": ["2026-10-08T1600"]}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00 "]}
+{"fn": "parse_ts", "args": ["2026-10-08t16:00:00z"]}
+{"fn": "human", "args": [0]}
+{"fn": "human", "args": [1]}
+{"fn": "human", "args": [999]}
+{"fn": "human", "args": [999.5]}
+{"fn": "human", "args": [1000]}
+{"fn": "human", "args": [1049]}
+{"fn": "human", "args": [1050]}
+{"fn": "human", "args": [1000000.0]}
+{"fn": "human", "args": [999949]}
+{"fn": "human", "args": [999950]}
+{"fn": "human", "args": [1000000000.0]}
+{"fn": "human", "args": [2500000000.0]}
+{"fn": "human", "args": [-1500]}
+{"fn": "human", "args": [0.5]}
+{"fn": "human", "args": [1.5]}
+{"fn": "human", "args": [2.5]}
+{"fn": "human", "args": [1e+300]}
+{"fn": "human", "args": [123456789012]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": null, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": null, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:00:00+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-07T16:00:00+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-12T18:00:01.5+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00"}, "last": {"$datetime": "2026-10-08T17:00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00"}, "last": {"$datetime": "2026-10-08T17:00:00+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 1500000000.0, "output": 999.5, "cache_read": 236774, "cache_write": 8192, "ctx": 1310720, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 0, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": "x", "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": "5", "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": null, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": 1, "last": 3, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": 0.5, "last": 2.0, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": true, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}
+{"fn": "fmt_row", "args": [{"first": null}]}
+{"fn": "fmt_row", "args": [{}]}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T18:00:00+02:00"}, "last": {"$datetime": "2026-10-08T16:00:00+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}]}

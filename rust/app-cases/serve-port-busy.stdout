@@ -1,0 +1,3 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+port 8078 is still bound on lane.test by something this tool does not know — free it and retry

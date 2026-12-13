@@ -1,0 +1,6 @@
+bin.name = "weightless"
+args = ["dash", "http://127.0.0.1:9", "--once", "--interval", "0.001"]
+env.add.NO_PROXY = "127.0.0.1"
+env.add.no_proxy = "127.0.0.1"
+status.code = 1
+fs.sandbox = true

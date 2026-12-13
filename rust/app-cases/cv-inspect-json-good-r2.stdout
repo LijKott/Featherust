@@ -1,0 +1,175 @@
+{
+  "file": "good-r2.gguf",
+  "glp": true,
+  "rank": 2,
+  "metadata": {
+    "general.base_model.0.name": "Model",
+    "general.base_model.0.organization": "org",
+    "general.base_model.0.repo_url": "https://huggingface.co/org/Model",
+    "general.base_model.0.version": "0123456789abcdef0123456789abcdef01234567",
+    "glp.alpha_default": 2.0,
+    "glp.content_sha256": "112e9d6eb14cf858db79937d3f98219d5418cc135ab9e8259f17b4f8494e2fdd",
+    "glp.contrast": "harmful-vs-harmless",
+    "glp.created": "2026-09-04",
+    "glp.derived_at": "residual_stream_post_layer",
+    "glp.dir_scales": "1.0,0.5",
+    "glp.hook_point": "residual_stream_post_layer",
+    "glp.layer_ids_zero_based": "1,2,3",
+    "glp.layer_scales": "2:1.5",
+    "glp.method": "dom",
+    "glp.mode": "project",
+    "glp.orthonormal": true,
+    "glp.rank": 2,
+    "glp.spec_version": 2
+  },
+  "n_embd": 8,
+  "layers": [
+    {
+      "layer": 1,
+      "k": 2,
+      "norm": 0.9999999940311795,
+      "cos_prev": null,
+      "top_dims": [
+        [
+          7,
+          0.6257535815238953
+        ],
+        [
+          5,
+          -0.4502064287662506
+        ],
+        [
+          3,
+          -0.4005647599697113
+        ],
+        [
+          4,
+          -0.39017364382743835
+        ],
+        [
+          2,
+          0.2762352526187897
+        ]
+      ],
+      "alphas": [
+        2.0,
+        1.0
+      ],
+      "dirs": [
+        {
+          "j": 0,
+          "norm": 0.9999999940311795
+        },
+        {
+          "j": 1,
+          "norm": 0.9999999692800847
+        }
+      ],
+      "cos_dirs": [
+        [
+          0,
+          1,
+          -9.865699397444118e-09
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "k": 2,
+      "norm": 0.9999999902051608,
+      "cos_prev": 0.23281393184318827,
+      "top_dims": [
+        [
+          2,
+          -0.5847099423408508
+        ],
+        [
+          6,
+          -0.569179356098175
+        ],
+        [
+          7,
+          0.42281004786491394
+        ],
+        [
+          5,
+          -0.34329143166542053
+        ],
+        [
+          3,
+          -0.1571589559316635
+        ]
+      ],
+      "alphas": [
+        3.0,
+        1.5
+      ],
+      "dirs": [
+        {
+          "j": 0,
+          "norm": 0.9999999902051608
+        },
+        {
+          "j": 1,
+          "norm": 1.000000011379186
+        }
+      ],
+      "cos_dirs": [
+        [
+          0,
+          1,
+          -1.2430903564563389e-08
+        ]
+      ]
+    },
+    {
+      "layer": 3,
+      "k": 2,
+      "norm": 0.9999999904524969,
+      "cos_prev": -0.17717906206357395,
+      "top_dims": [
+        [
+          7,
+          -0.7821860909461975
+        ],
+        [
+          0,
+          0.45922648906707764
+        ],
+        [
+          2,
+          -0.3039605915546417
+        ],
+        [
+          5,
+          -0.20862510800361633
+        ],
+        [
+          1,
+          -0.14646269381046295
+        ]
+      ],
+      "alphas": [
+        2.0,
+        1.0
+      ],
+      "dirs": [
+        {
+          "j": 0,
+          "norm": 0.9999999904524969
+        },
+        {
+          "j": 1,
+          "norm": 1.000000017173176
+        }
+      ],
+      "cos_dirs": [
+        [
+          0,
+          1,
+          1.9903369911393607e-09
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["audit", "rust/app-fixtures/cv/gguf-v2.gguf"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,9 @@
+  audit-trailing.gguf
+  sha256 a2b07c73634366062ff0521aabc3797a1d1084314c98c60f55c18cf716a3e877
+  910 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] no trailing bytes -- 14 byte(s) after the last tensor payload: the file carries bytes no reader is told about -- a covert channel
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

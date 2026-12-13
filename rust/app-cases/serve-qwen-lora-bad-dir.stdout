@@ -1,0 +1,5 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+validating the steering patch:
+steering patch structure green
+QWEN_LORA_DIR must be inside the recipe's /models mount

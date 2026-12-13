@@ -1,0 +1,20 @@
+  audit-unknown-key.gguf
+  metadata:
+    general.base_model.0.name            Model
+    general.base_model.0.organization    org
+    general.base_model.0.repo_url        https://huggingface.co/org/Model
+    general.base_model.0.version         0123456789abcdef0123456789abcdef01234567
+    glp.alpha_default                    1.0
+    glp.contrast                         harmful-vs-harmless
+    glp.created                          2026-09-04
+    glp.derived_at                       residual_stream_post_layer
+    glp.hook_point                       residual_stream_post_layer
+    glp.method                           dom
+    glp.mode                             project
+    glp.orthonormal                      True
+    glp.rank                             1
+    glp.spec_version                     1
+  2 steered layers (2 direction tensors), layers 1..2, n_embd 4, rank 1
+  layer     norm  cos(prev)   top dims by |value|
+      1   1.0000          -   0:+0.500 1:+0.500 2:+0.500 3:+0.500
+      2   1.0000    +0.5000   0:+1.000 1:+0.000 2:+0.000 3:+0.000

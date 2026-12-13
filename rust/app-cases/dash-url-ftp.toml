@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "ftp://lane.test/x"]
+status.code = 2
+fs.sandbox = true

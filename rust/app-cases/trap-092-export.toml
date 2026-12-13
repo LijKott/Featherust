@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["export", "héllo wörld", "--out", "no/such/dir/x.safetensors"]
+status.code = 1
+fs.sandbox = true

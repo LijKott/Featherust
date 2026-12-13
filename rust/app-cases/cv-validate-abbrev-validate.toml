@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "--va", "rust/app-fixtures/cv/good-r2.gguf"]
+status.code = 2
+fs.sandbox = true

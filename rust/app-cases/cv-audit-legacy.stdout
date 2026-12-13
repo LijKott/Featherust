@@ -1,0 +1,14 @@
+  legacy.gguf
+  sha256 690df97245cb9bf71930e57db1d937b951c3131c805af764cebbc3c2754df724
+  288 bytes, 2 direction tensors (2 total), 3 metadata keys
+  [WARN] glp.mode -- absent: a legacy additive llama.cpp control vector. The edit is still unconditional and input-independent (h <- h + a*d), but it is outside the GLP contract; the provenance gates below relax to warnings
+  [WARN] general.base_model.0.name -- absent (legacy file): pair this vector with a hash-verified base by hand
+  [WARN] general.base_model.0.organization -- absent (legacy file): pair this vector with a hash-verified base by hand
+  [WARN] general.base_model.0.version -- absent (legacy file): pair this vector with a hash-verified base by hand
+  [WARN] general.base_model.0.repo_url -- absent (legacy file): pair this vector with a hash-verified base by hand
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  every byte is accounted for: 2 direction tensors and 3 metadata keys over 288 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: none…)
+  what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately
+
+  verdict: AUDITABLE (0 FAIL, 5 WARN)

@@ -1,0 +1,10 @@
+  alpha-inf.gguf
+  sha256 f798a87b07f08ad589a2cf120f474ee4e7fb47fc9aa8b40e6b7a913055a4692e
+  896 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] alphas finite -- effective alpha range [+inf, +inf]
+  [WARN] alphas in the published band -- max effective alpha +inf exceeds the published band (+/-4): the projection reflects and amplifies; check the model card
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 1 WARN)

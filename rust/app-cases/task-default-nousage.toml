@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["task"]
+env.add.HOME = "rust/app-fixtures/task/homes/nousage"
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,9 @@
+  only-foreign-tensors.gguf
+  sha256 2c793bb01e741280bed988c7e9c45cc61fa15cb5386310a9dd3790ad4798067b
+  816 bytes, 0 direction tensors (1 total), 15 metadata keys
+  [FAIL] tensor inventory -- unexpected tensor 'blk.0.weight': a GLP file carries direction.N tensors and nothing else
+  [FAIL] direction tensors -- none: a GLP file steers at least one layer
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (2 FAIL, 0 WARN)

@@ -1,0 +1,7 @@
+# HELP http_requests_total Total HTTP requests.
+# TYPE http_requests_total counter
+http_requests_total{code="200",method="get"} 1027.0
+http_requests_total{code="500",method="get"} 3.0
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 41.0

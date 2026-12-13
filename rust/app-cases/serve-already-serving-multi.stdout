@@ -1,0 +1,7 @@
+== weightless serve ==
+DSV4 TP=2 serving — 2x DGX Spark, Anemll recipe
+lane 0 is already serving deepseek-v4-flash-dspark on http://lane.test:8888/v1 — refreshing client configs
+configured provider 'weightless' in rust/app-fixtures/setup/home/omp/.omp/agent/models.yml (all local lanes)
+configured hermes (model deepseek-v4-flash-dspark) in rust/app-fixtures/setup/home/omp/.hermes/config.yaml
+hermes on lane.test set to deepseek-v4-flash-dspark (1,048,576 ctx)
+lane watchdog armed on lane.test

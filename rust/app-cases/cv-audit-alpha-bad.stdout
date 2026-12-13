@@ -1,0 +1,9 @@
+  alpha-bad.gguf
+  sha256 b0fc15ecd176167cebe2ae4ee76438be963fbcb4e543cf88ca183576a4f6711b
+  896 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] alpha keys -- could not convert string to float: 'strong'
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

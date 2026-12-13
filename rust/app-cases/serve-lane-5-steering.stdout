@@ -1,0 +1,16 @@
+== weightless serve ==
+GLM-5.3-Flash TP=2 serving — 2x DGX Spark, sm121-v8, 128K
+validating the steering patch:
+steering patch structure green
+assets: download model weights: RedHatAI/GLM-5.3-Flash-NVFP4
+assets: rsync model cache to worker 192.168.100.2 (fabric)
+assets: pull Docker image on head: ghcr.io/tonyd2wild/vllm-glm53-flash:sm121-v8
+assets: download GLP vector on head: msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44
+assets: pull Docker image on 192.168.100.2: ghcr.io/tonyd2wild/vllm-glm53-flash:sm121-v8
+assets: download GLP vector on 192.168.100.2: msuiche/GLM-5.3-Flash-abliterated-cyber-GLP-44
+deploy: prepare tester@lane.test:dspark-glm53tp2/
+deploy: sync env + recipe files
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: boot the stack (start script syncs the worker itself)
+boot started

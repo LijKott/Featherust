@@ -1,0 +1,11 @@
+== weightless serve ==
+DSV4-Vision-Exp TP=2 serving — 2x DGX Spark, Anemll recipe
+assets: rsync local model dir to worker 192.168.100.2 (fabric)
+assets: pull Docker image on head: ghcr.io/anemll/dspark-vllm-gx10:0.1.1
+assets: pull Docker image on 192.168.100.2: ghcr.io/anemll/dspark-vllm-gx10:0.1.1
+deploy: prepare tester@lane.test:dspark-visionexp/
+deploy: sync env + recipe files
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: boot the stack (start script syncs the worker itself)
+boot started

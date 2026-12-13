@@ -1,0 +1,2 @@
+{"type":"message","message":{"role":"assistant","usage":{"input":3,"output":4,"totalTokens":7}}}
+{"type":"message","message":{"role":"assistant","usage":{"input":1500,"output":2}}}

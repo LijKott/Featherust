@@ -1,0 +1,8 @@
+== weightless serve ==
+Muse-Glimmer-30B NVFP4 TP=1 — single DGX Spark
+assets: download model weights: nvidia/Muse-Glimmer-30B-NVFP4
+assets: pull Docker image on head: vllm/vllm-openai:v0.28.0
+deploy: prepare tester@lane.test:museglimmer/ (repo-shaped: recipe)
+deploy: sync serve script + env
+deploy: boot the container
+boot started

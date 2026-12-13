@@ -1,0 +1,11 @@
+== weightless serve ==
+Muse-Glimmer-30B NVFP4 TP=1 — single DGX Spark
+assets: skipped (--skip-assets)
+deploy: prepare tester@lane.test:museglimmer/ (repo-shaped: recipe)
+deploy: sync serve script + env
+deploy: boot the container
+waiting for muse-glimmer-nvfp4 on http://lane.test:8084/v1 ...
+serving muse-glimmer-nvfp4 on http://lane.test:8084/v1
+configured provider 'weightless' in rust/app-fixtures/setup/home/omp/.omp/agent/models.yml (all local lanes)
+configured hermes (model muse-glimmer-nvfp4) in rust/app-fixtures/setup/home/omp/.hermes/config.yaml
+lane watchdog armed on lane.test

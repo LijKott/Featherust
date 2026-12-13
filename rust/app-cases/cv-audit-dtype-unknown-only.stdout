@@ -1,0 +1,10 @@
+  dtype-unknown-only.gguf
+  sha256 b57c15f2292fcacdabda117f3b876ccfc7c74a6d804fbb210e94598f430aaa7b
+  834 bytes, 1 direction tensors (1 total), 15 metadata keys
+  [note] byte accounting -- skipped: 1 tensor(s) have a dtype this reader does not decode (they FAIL the dtype check below)
+  [FAIL] direction.1: dtype -- dtype 8, not F32 -- the contract is fp32 directions
+  [FAIL] direction tensors -- none: a GLP file steers at least one layer
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (2 FAIL, 0 WARN)

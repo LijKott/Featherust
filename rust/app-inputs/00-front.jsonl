@@ -1,2 +1,23 @@
-{"name":"front-help","args":["--help"]}
-{"name":"front-unknown","args":["dahs"]}
+{"name": "front-help", "args": ["--help"]}
+{"name": "front-unknown", "args": ["dahs"]}
+{"name": "front-no-args", "args": []}
+{"name": "front-h", "args": ["-h"]}
+{"name": "front-help-word", "args": ["help"]}
+{"name": "front-help-unknown-cmd", "args": ["help", "nope"]}
+{"name": "front-unknown-no-suggestion", "args": ["zzzz"]}
+{"name": "front-unknown-lan", "args": ["lan"]}
+{"name": "front-unknown-tesst", "args": ["tesst"]}
+{"name": "front-unknown-valdate", "args": ["valdate"]}
+{"name": "front-unknown-option", "args": ["--version"]}
+{"name": "front-unknown-quote", "args": ["it's"]}
+{"name": "front-validate-help", "args": ["validate", "--help"]}
+{"name": "front-validate-h-after-file", "args": ["validate", "x.gguf", "-h"]}
+{"name": "front-help-validate", "args": ["help", "validate"]}
+{"name": "front-test-help", "args": ["test", "--help"]}
+{"name": "front-test-h", "args": ["test", "-h"]}
+{"name": "front-help-test", "args": ["help", "test"]}
+{"name": "front-test-bad-flag", "args": ["test", "--x"]}
+{"name": "front-test-extra-arg", "args": ["test", "extra"]}
+{"name": "front-test-exec", "args": ["test"], "env": {"PATH": "rust/app-fixtures/front/bin:/usr/bin:/bin"}}
+{"name": "front-test-exec-missing-bash", "args": ["test"], "env": {"PATH": "rust/app-fixtures/front/pyonly"}}
+{"name": "front-test-exec-not-executable", "args": ["test"], "env": {"PATH": "rust/app-fixtures/front/noexec:rust/app-fixtures/front/pyonly"}}

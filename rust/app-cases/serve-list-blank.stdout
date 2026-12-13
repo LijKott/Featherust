@@ -1,0 +1,14 @@
+== weightless serve ==
+  0: DSV4 TP=2 serving — 2x DGX Spark, Anemll recipe
+  1: Qwen TP=1 serving — single DGX Spark
+  2: Qwen3.8-Flash-Next TP=2 serving — 2x DGX Spark, day-0 image
+  3: GLM-5.3-Flash TP=4 serving — 4x DGX Spark, day-0 image
+  4: Inkling-Small TP=2 serving — 2x DGX Spark, day-0 vLLM v0.28.0
+  5: GLM-5.3-Flash TP=2 serving — 2x DGX Spark, sm121-v8, 128K
+  6: Nemotron-3.5-Lightning TP=1 — single DGX Spark, NVFP4
+  7: Muse-Glimmer-30B NVFP4 TP=1 — single DGX Spark
+  8: [BLOCKED as wizard lane] DSV4.1-Flash — serve via `serve dsv41-exl3` (MiaAI EXL3 stack)
+  9: DSV4-Vision-Exp TP=2 serving — 2x DGX Spark, Anemll recipe
+  10: DSV4-Vision-Exp VL TP=2 serving — 2x DGX Spark, day-0 VL image (k2-topk512)
+  ext: DSV4.1-Flash EXL3 (MiaAI stack)
+usage: setup.py serve <lane index or name substring>

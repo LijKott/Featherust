@@ -1,0 +1,6 @@
+journals  ·  single-call.jsonl
+  elapsed ?   1 model calls
+  input    512 fresh   output 64
+  cache    0 read   0 written
+  context  576 tok (0% of 1.0M)
+

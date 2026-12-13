@@ -32,3 +32,9 @@ Decision: commands that reach the network or the rig are recorded with rust-anyt
 ## ADR-007: Targets and checkpoints
 Status: accepted (2026-12-12)
 Decision: Linux and macOS, stable Rust, edition 2024. No stop between units: the user asked for the port to run to the end; the report comes after the lift.
+
+## ADR-008: Accept two dropped trap inputs
+Status: accepted by the user (2026-12-12)
+Context: two generated trap inputs (trap-121-dash, trap-131-dash) start dash's live view without a terminal; the original never exits there, so neither run can be recorded.
+Decision: record with RUST_ANYTHING_ALLOW_DROPPED=1 (rust/record-all.sh sets it). Every other case is kept.
+Consequences: the non-tty live view is checked by hand only (pty comparison, see the dash report in MAP.md).

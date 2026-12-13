@@ -1,0 +1,20 @@
+{
+  "file": "h\u00e9llo w\u00f6rld",
+  "path": "h\u00e9llo w\u00f6rld",
+  "checks": [
+    {
+      "level": "FAIL",
+      "check": "parse",
+      "detail": "[Errno 2] No such file or directory: 'h\u00e9llo w\u00f6rld'"
+    }
+  ],
+  "stats": {},
+  "verdict": {
+    "ok": false,
+    "fails": 1,
+    "warns": 0,
+    "statements": [
+      "the file does not parse as a bounds-checked GGUF v3; refuse it"
+    ]
+  }
+}

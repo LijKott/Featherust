@@ -1,0 +1,2 @@
+http GET http://lane.test:8080/v1/models
+http GET http://lane.test:8080/v1/models

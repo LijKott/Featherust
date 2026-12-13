@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.invalid:8000", "--once", "--interval", "0.001"]
+env.add.no_proxy = ".invalid"
+status.code = 1
+fs.sandbox = true

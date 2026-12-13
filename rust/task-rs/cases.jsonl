@@ -1,0 +1,564 @@
+{"fn": "human", "args": [9007199254740992.0], "ok": "9007199.3B", "post": true}
+{"fn": "human", "args": [2.0], "ok": "2", "post": true}
+{"fn": "human", "args": [0.5], "ok": "0", "post": true}
+{"fn": "human", "args": [10], "ok": "10", "post": true}
+{"fn": "human", "args": [42.0], "ok": "42", "post": true}
+{"fn": "human", "args": [0.0], "ok": "0", "post": true}
+{"fn": "human", "args": [{"$num": "-Infinity"}], "ok": "-infB", "post": true}
+{"fn": "human", "args": [-2.5], "ok": "-2", "post": true}
+{"fn": "human", "args": [1000000.0], "ok": "1.0M", "post": true}
+{"fn": "human", "args": [1.0], "ok": "1", "post": true}
+{"fn": "human", "args": [{"$num": "Infinity"}], "ok": "infB", "post": true}
+{"fn": "human", "args": [3], "ok": "3", "post": true}
+{"fn": "human", "args": [1000.0], "ok": "1.0k", "post": true}
+{"fn": "human", "args": [-1.0], "ok": "-1", "post": true}
+{"fn": "human", "args": [{"$num": "NaN"}], "ok": "nan", "post": true}
+{"fn": "human", "args": [100], "ok": "100", "post": true}
+{"fn": "human", "args": [2147483648.0], "ok": "2.1B", "post": true}
+{"fn": "human", "args": [{"$num": "-0"}], "ok": "-0", "post": true}
+{"fn": "human", "args": [-7.5], "ok": "-8", "post": true}
+{"fn": "human", "args": [0.1], "ok": "0", "post": true}
+{"fn": "human", "args": [0.30000000000000004], "ok": "0", "post": true}
+{"fn": "human", "args": [1e+21], "ok": "1000000000000.0B", "post": true}
+{"fn": "human", "args": [1e-07], "ok": "0", "post": true}
+{"fn": "human", "args": [5e-324], "ok": "0", "post": true}
+{"fn": "human", "args": [1.7976931348623157e+308], "ok": "179769313486231564793826746329356487460061771816610493194377291867566634083253736182911671780280864445928163680987122391750825462330354250895282439122322875506826024599142533926918074193061745122574500020189880363468340637347674643851875759782894318316386198487970256787451014597457079993094755057664.0B", "post": true}
+{"fn": "parse_ts", "args": ["😀"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["trailing."], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsona😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  "], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["Hello World"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["﻿bom"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello world"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abc"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [".leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["line1\nline2hello world"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["İstanbul"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["tab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a😀b😀ctab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["trailing.hello"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["line1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ab"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a.b.c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["src/a/b.tsHELLO"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["Hello Worldünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a..b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abstraße"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a:b:c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["src/a/b.tsünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["key_name-1"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["é"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  é"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello world.leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["src/a/b.tsé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [".leadingHELLO"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["straßeab"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [":"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a..b日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsonline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["key_name-1日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  HELLO"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["😀src/a/b.ts"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["key_name-1ünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.json😀"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a:b:ctrailing."], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["src/a/b.ts"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["straße"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a.leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["HELLO"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["key_name-1İstanbul"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["aHello World"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["helloa..b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [".leadingns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["HELLOemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a..b./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["Hello World日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["é./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hellohello world"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ns:key.patha"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["key_name-1hello"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsonns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["src/a/b.tsab"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキストtab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsonHELLO"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ns:key.path.leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [""], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a:b:cHello World"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["line1\nline2HELLO"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["{name} has {count} items:"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキスト日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["aa..b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["emoji 👍🏽 mix.leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ab./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [":a.b.c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsonhello"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["key_name-1a"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["Hello Worlda.b.c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキスト﻿bom"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ns:key.pathline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["Hello Worldemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ns:key.path:"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["emoji 👍🏽 mixa..b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ΣΊΣΥΦΟΣtrailing."], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ünïcödéstraße"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a😀b😀ca..b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["straßesrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abtrailing."], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ΣΊΣΥΦΟΣhello"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["HELLO  padded  "], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  .leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["﻿bom.leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello worlda😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["İstanbulemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ΣΊΣΥΦΟΣé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["key_name-1ab"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["éab"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキストkey_name-1"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  Hello World"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello worldtab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["{name} has {count} itemsünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello  padded  "], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abchello world"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello worldns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["emoji 👍🏽 mix:"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a..bstraße"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["straße./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["aa😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ns:key.path{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello world{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello worldstraße"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a😀b😀csrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ΣΊΣΥΦΟΣline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  :"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello worldΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["src/a/b.ts﻿bom"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ns:key.pathab"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [".leadinga.b.c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["﻿boma"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["İstanbulstraße"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["aba.b.c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [".leadinga..b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a😀b😀ca.b.c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  😀"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["éa.b.c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["  padded  a..b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["😀hello"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a.b.ca..b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["﻿bomns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a:"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ab.leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a:b:c.leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abHELLO"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキストa.b.c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a.b.chello"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [".leadingline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["İstanbulkey_name-1"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["straße😀"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a😀b😀cemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsonabc"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["straßeemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["İstanbula"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["Hello World  padded  "], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["straßea😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキストline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["Hello Worldhello"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["line1\nline2ünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ünïcödéa"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abcİstanbul"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a😀b😀cns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["{name} has {count} itemsé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["éns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキストns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキストünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abtab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["HELLOns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abcline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ans:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["line1\nline2tab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["emoji 👍🏽 mixline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a..ba"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["helloabc"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a:b:cΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a..babc"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["emoji 👍🏽 mixkey_name-1"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["Hello Worldline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["tab\tseparateda😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["straße﻿bom"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["trailing.line1\nline2"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["HELLO./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [":ünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語のテキストemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [".leadingab"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": [".leading日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a..bns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["emoji 👍🏽 mixstraße"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["hello worldé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["İstanbulHello World"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsonİstanbul"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["abcünïcödé"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["İstanbul.leading"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a.b.cHELLO"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["helloΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["tab\tseparatedns:key.path"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["./x/**/*.jsoné"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["héllo wörld"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["👍🏽 thumbs"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["日本語"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["ılık ırmak"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["👨‍👩‍👧 family"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a😀b"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a²b x½ y①"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["aⅠb Ⅻ"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["a𐐀b 𝐀bc"], "ok": null, "post": true}
+{"fn": "parse_ts", "args": ["कि ٣٤"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ns:key.path"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straßetab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "scan", "args": ["tab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ab"], "ok": null, "post": true}
+{"fn": "scan", "args": ["{name} has {count} items"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a:b:c.leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["abc"], "ok": null, "post": true}
+{"fn": "scan", "args": ["HELLO"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello world"], "ok": null, "post": true}
+{"fn": "scan", "args": ["  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": ["line1\nline2"], "ok": null, "post": true}
+{"fn": "scan", "args": [".leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["é"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ns:key.path.leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straße"], "ok": null, "post": true}
+{"fn": "scan", "args": [""], "ok": null, "post": true}
+{"fn": "scan", "args": ["a"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ns:key.path日本語のテキスト"], "ok": null, "post": true}
+{"fn": "scan", "args": ["./x/**/*.json"], "ok": null, "post": true}
+{"fn": "scan", "args": ["trailing."], "ok": null, "post": true}
+{"fn": "scan", "args": ["日本語のテキスト"], "ok": null, "post": true}
+{"fn": "scan", "args": ["emoji 👍🏽 mix.leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a:b:c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a..b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["key_name-1"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ünïcödéab"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.ts"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.tsünïcödé"], "ok": null, "post": true}
+{"fn": "scan", "args": [".leadingünïcödé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["Hello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["İstanbulİstanbul"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hellotrailing."], "ok": null, "post": true}
+{"fn": "scan", "args": ["a.b.c./x/**/*.json"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ünïcödé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["﻿bom"], "ok": null, "post": true}
+{"fn": "scan", "args": ["abc{name} has {count} items"], "ok": null, "post": true}
+{"fn": "scan", "args": ["tab\tseparatedhello"], "ok": null, "post": true}
+{"fn": "scan", "args": ["日本語のテキストa😀b😀c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["Hello World😀"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello{name} has {count} items"], "ok": null, "post": true}
+{"fn": "scan", "args": ["key_name-1  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": ["Hello Worldemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ns:key.path  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": ["ünïcödéhello world"], "ok": null, "post": true}
+{"fn": "scan", "args": ["İstanbul"], "ok": null, "post": true}
+{"fn": "scan", "args": ["atab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a..bHello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["abc  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": ["😀"], "ok": null, "post": true}
+{"fn": "scan", "args": ["emoji 👍🏽 mixünïcödé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello😀"], "ok": null, "post": true}
+{"fn": "scan", "args": ["İstanbula"], "ok": null, "post": true}
+{"fn": "scan", "args": ["日本語のテキスト日本語のテキスト"], "ok": null, "post": true}
+{"fn": "scan", "args": ["HELLOemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a.b.c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hellostraße"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.tsstraße"], "ok": null, "post": true}
+{"fn": "scan", "args": ["{name} has {count} items:"], "ok": null, "post": true}
+{"fn": "scan", "args": ["key_name-1a..b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": [":"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": ["key_name-1{name} has {count} items"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ns:key.pathabc"], "ok": null, "post": true}
+{"fn": "scan", "args": ["tab\tseparated:"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straßehello"], "ok": null, "post": true}
+{"fn": "scan", "args": ["HELLO﻿bom"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a:b:ca😀b😀c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a..bİstanbul"], "ok": null, "post": true}
+{"fn": "scan", "args": ["abcabc"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.tsa:b:c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["  padded  ab"], "ok": null, "post": true}
+{"fn": "scan", "args": ["😀a:b:c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["./x/**/*.jsonİstanbul"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀c  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": ["ünïcödéa..b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straße😀"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.tstab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["éa"], "ok": null, "post": true}
+{"fn": "scan", "args": ["﻿bomhello world"], "ok": null, "post": true}
+{"fn": "scan", "args": ["helloé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a.b.c.leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straßestraße"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a﻿bom"], "ok": null, "post": true}
+{"fn": "scan", "args": ["😀a"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a.b.ctab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["éünïcödé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["tab\tseparateda😀b😀c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["tab\tseparateda:b:c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["trailing.{name} has {count} items"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a:b:chello world"], "ok": null, "post": true}
+{"fn": "scan", "args": ["key_name-1a"], "ok": null, "post": true}
+{"fn": "scan", "args": ["HELLOkey_name-1"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a..btab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["İstanbula..b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello worldkey_name-1"], "ok": null, "post": true}
+{"fn": "scan", "args": ["key_name-1tab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["Hello Worldhello world"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello worldünïcödé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello world:"], "ok": null, "post": true}
+{"fn": "scan", "args": ["aba:b:c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["line1\nline2line1\nline2"], "ok": null, "post": true}
+{"fn": "scan", "args": ["abckey_name-1"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀cHello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["  padded  a"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.tsa.b.c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀c./x/**/*.json"], "ok": null, "post": true}
+{"fn": "scan", "args": ["﻿bom日本語のテキスト"], "ok": null, "post": true}
+{"fn": "scan", "args": ["日本語のテキストtrailing."], "ok": null, "post": true}
+{"fn": "scan", "args": ["emoji 👍🏽 mixa..b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["日本語のテキストemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "scan", "args": ["./x/**/*.json  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": ["emoji 👍🏽 mixns:key.path"], "ok": null, "post": true}
+{"fn": "scan", "args": ["line1\nline2a😀b😀c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["tab\tseparatedsrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "scan", "args": ["{name} has {count} itemsİstanbul"], "ok": null, "post": true}
+{"fn": "scan", "args": ["﻿bomHello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["﻿bom./x/**/*.json"], "ok": null, "post": true}
+{"fn": "scan", "args": ["aHello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀chello world"], "ok": null, "post": true}
+{"fn": "scan", "args": ["trailing.a.b.c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["trailing..leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hellosrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "scan", "args": ["😀hello"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello worldab"], "ok": null, "post": true}
+{"fn": "scan", "args": ["😀Hello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.tsHELLO"], "ok": null, "post": true}
+{"fn": "scan", "args": ["trailing.Hello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["😀ünïcödé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["line1\nline2日本語のテキスト"], "ok": null, "post": true}
+{"fn": "scan", "args": ["İstanbul.leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ΣΊΣΥΦΟΣline1\nline2"], "ok": null, "post": true}
+{"fn": "scan", "args": ["é{name} has {count} items"], "ok": null, "post": true}
+{"fn": "scan", "args": [":ab"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ns:key.pathkey_name-1"], "ok": null, "post": true}
+{"fn": "scan", "args": [":ns:key.path"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.ts.leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["abhello"], "ok": null, "post": true}
+{"fn": "scan", "args": ["étab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ünïcödétrailing."], "ok": null, "post": true}
+{"fn": "scan", "args": ["ab:"], "ok": null, "post": true}
+{"fn": "scan", "args": ["line1\nline2😀"], "ok": null, "post": true}
+{"fn": "scan", "args": [":emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "scan", "args": ["{name} has {count} itemssrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a.b.ca..b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["﻿bom😀"], "ok": null, "post": true}
+{"fn": "scan", "args": ["abcns:key.path"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ab./x/**/*.json"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straßeİstanbul"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a..b:"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a:b:cemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "scan", "args": ["{name} has {count} items  padded  "], "ok": null, "post": true}
+{"fn": "scan", "args": ["key_name-1ab"], "ok": null, "post": true}
+{"fn": "scan", "args": ["abcé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["astraße"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ünïcödéa:b:c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["::"], "ok": null, "post": true}
+{"fn": "scan", "args": ["  padded  İstanbul"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straße.leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello.leading"], "ok": null, "post": true}
+{"fn": "scan", "args": ["asrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a日本語のテキスト"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a.b.c日本語のテキスト"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straßea"], "ok": null, "post": true}
+{"fn": "scan", "args": ["﻿bom:"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a.b.c:"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a:b:c日本語のテキスト"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀cé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ans:key.path"], "ok": null, "post": true}
+{"fn": "scan", "args": ["HELLOtab\tseparated"], "ok": null, "post": true}
+{"fn": "scan", "args": ["src/a/b.tsİstanbul"], "ok": null, "post": true}
+{"fn": "scan", "args": ["aabc"], "ok": null, "post": true}
+{"fn": "scan", "args": ["HELLOünïcödé"], "ok": null, "post": true}
+{"fn": "scan", "args": ["straßea:b:c"], "ok": null, "post": true}
+{"fn": "scan", "args": ["éΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀cemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "scan", "args": ["éa..b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀c{name} has {count} items"], "ok": null, "post": true}
+{"fn": "scan", "args": ["hello worldhello"], "ok": null, "post": true}
+{"fn": "scan", "args": ["  padded  é"], "ok": null, "post": true}
+{"fn": "scan", "args": ["Hello WorldHELLO"], "ok": null, "post": true}
+{"fn": "scan", "args": ["{name} has {count} itemsemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a..bline1\nline2"], "ok": null, "post": true}
+{"fn": "scan", "args": ["﻿bomtrailing."], "ok": null, "post": true}
+{"fn": "scan", "args": ["HELLOab"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀csrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀cab"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ns:key.pathHello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["trailing.ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "scan", "args": [".leadingHello World"], "ok": null, "post": true}
+{"fn": "scan", "args": ["😀./x/**/*.json"], "ok": null, "post": true}
+{"fn": "scan", "args": ["Hello Worldline1\nline2"], "ok": null, "post": true}
+{"fn": "scan", "args": ["atrailing."], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b😀ctrailing."], "ok": null, "post": true}
+{"fn": "scan", "args": [":a"], "ok": null, "post": true}
+{"fn": "scan", "args": ["héllo wörld"], "ok": null, "post": true}
+{"fn": "scan", "args": ["👍🏽 thumbs"], "ok": null, "post": true}
+{"fn": "scan", "args": ["日本語"], "ok": null, "post": true}
+{"fn": "scan", "args": ["ılık ırmak"], "ok": null, "post": true}
+{"fn": "scan", "args": ["👨‍👩‍👧 family"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a😀b"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a²b x½ y①"], "ok": null, "post": true}
+{"fn": "scan", "args": ["aⅠb Ⅻ"], "ok": null, "post": true}
+{"fn": "scan", "args": ["a𐐀b 𝐀bc"], "ok": null, "post": true}
+{"fn": "scan", "args": ["कि ٣٤"], "ok": null, "post": true}
+{"fn": "fmt_row", "args": [null], "error": "TypeError: 'NoneType' object is not subscriptable", "post": true}
+{"fn": "fmt_row", "args": [{"a": {"b": "c"}}], "error": "KeyError: 'first'", "post": true}
+{"fn": "fmt_row", "args": [0], "error": "TypeError: 'int' object is not subscriptable", "post": true}
+{"fn": "fmt_row", "args": [[]], "error": "TypeError: list indices must be integers or slices, not str", "post": true}
+{"fn": "fmt_row", "args": [true], "error": "TypeError: 'bool' object is not subscriptable", "post": true}
+{"fn": "fmt_row", "args": [{}], "error": "KeyError: 'first'", "post": true}
+{"fn": "fmt_row", "args": ["x"], "error": "TypeError: string indices must be integers, not 'str'", "post": true}
+{"fn": "fmt_row", "args": [{"a": "b"}], "error": "KeyError: 'first'", "post": true}
+{"fn": "fmt_row", "args": [["a", 1]], "error": "TypeError: list indices must be integers or slices, not str", "post": true}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/basic.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/basic.jsonl", "first": {"$datetime": "2026-10-08T16:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1797122708.79752}, "post": true,"from":{"source":"inputs","line":1,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/empty.jsonl"], "ok": null, "post": true,"from":{"source":"inputs","line":2,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/float-usage.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/float-usage.jsonl", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:00:10+00:00"}, "calls": 2, "input": 1499.75, "output": 950.49, "cache_read": 1000000000.5, "cache_write": 2.5, "ctx": 1572864, "mtime": 1797122708.798835}, "post": true,"from":{"source":"inputs","line":3,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/invalid-utf8.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/invalid-utf8.jsonl", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:07:00+00:00"}, "calls": 2, "input": 30, "output": 6, "cache_read": 0, "cache_write": 0, "ctx": 36, "mtime": 1797122708.7991288}, "post": true,"from":{"source":"inputs","line":4,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/long.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/long.jsonl", "first": {"$datetime": "2026-10-06T08:15:30.250000+00:00"}, "last": {"$datetime": "2026-10-08T11:20:45.500000+00:00"}, "calls": 3, "input": 2000900, "output": 50999, "cache_read": 3734567890, "cache_write": 1000000, "ctx": 1099999, "mtime": 1797122708.7982748}, "post": true,"from":{"source":"inputs","line":5,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/midnight.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/midnight.jsonl", "first": {"$datetime": "2026-10-09T00:00:00+00:00"}, "last": {"$datetime": "2026-10-09T00:00:01+00:00"}, "calls": 2, "input": 2, "output": 2, "cache_read": 0, "cache_write": 0, "ctx": 4, "mtime": 1797122708.7990165}, "post": true,"from":{"source":"inputs","line":6,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/negative-duration.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/negative-duration.jsonl", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T15:58:29.250000+00:00"}, "calls": 2, "input": 12, "output": 3, "cache_read": 0, "cache_write": 0, "ctx": 15, "mtime": 1797122708.7986305}, "post": true,"from":{"source":"inputs","line":7,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/no-timestamps.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/no-timestamps.jsonl", "first": null, "last": null, "calls": 2, "input": 1503, "output": 6, "cache_read": 0, "cache_write": 0, "ctx": 7, "mtime": 1797122708.7987716}, "post": true,"from":{"source":"inputs","line":8,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/no-usage.jsonl"], "ok": null, "post": true,"from":{"source":"inputs","line":9,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/offsets.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/offsets.jsonl", "first": {"$datetime": "2026-10-08T18:00:00+02:00"}, "last": {"$datetime": "2026-10-08T16:03:00.123456+00:00"}, "calls": 4, "input": 100, "output": 10, "cache_read": 0, "cache_write": 0, "ctx": 110, "mtime": 1797122708.798374}, "post": true,"from":{"source":"inputs","line":10,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/partial-tail.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/partial-tail.jsonl", "first": {"$datetime": "2026-10-08T09:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-08T09:10:51.900000+00:00"}, "calls": 4, "input": 9186, "output": 1302, "cache_read": 66382, "cache_write": 4096, "ctx": 20702, "mtime": 1797122708.7979434}, "post": true,"from":{"source":"inputs","line":11,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/rounding.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/rounding.jsonl", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:00:01+00:00"}, "calls": 2, "input": 1050, "output": 1250, "cache_read": 2500, "cache_write": 999949, "ctx": 15729, "mtime": 1797122708.798945}, "post": true,"from":{"source":"inputs","line":12,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/single-call.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/single-call.jsonl", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:00:00+00:00"}, "calls": 1, "input": 512, "output": 64, "cache_read": 0, "cache_write": 0, "ctx": 576, "mtime": 1797122708.7985659}, "post": true,"from":{"source":"inputs","line":13,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/sub-second.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/sub-second.jsonl", "first": {"$datetime": "2026-10-08T16:00:00.250000+00:00"}, "last": {"$datetime": "2026-10-08T16:00:00.750000+00:00"}, "calls": 2, "input": 12, "output": 3, "cache_read": 0, "cache_write": 0, "ctx": 15, "mtime": 1797122708.7987027}, "post": true,"from":{"source":"inputs","line":14,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/zero-duration.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/zero-duration.jsonl", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:00:00+00:00"}, "calls": 2, "input": 12, "output": 3, "cache_read": 0, "cache_write": 0, "ctx": 15, "mtime": 1797122708.798492}, "post": true,"from":{"source":"inputs","line":15,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/one/.omp/agent/sessions/--home-op-work-weightless--/0199c3f2-7b1e-7a10-9e1f-3c2d4b5a6e01.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/one/.omp/agent/sessions/--home-op-work-weightless--/0199c3f2-7b1e-7a10-9e1f-3c2d4b5a6e01.jsonl", "first": {"$datetime": "2026-10-08T16:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-08T16:16:25.900000+00:00"}, "calls": 6, "input": 18165, "output": 2535, "cache_read": 99725, "cache_write": 4096, "ctx": 22635, "mtime": 1797122708.79945}, "post": true,"from":{"source":"inputs","line":16,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/top-level.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/top-level.jsonl", "first": {"$datetime": "2026-10-01T09:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-01T09:04:17.900000+00:00"}, "calls": 2, "input": 3131, "output": 457, "cache_read": 33399, "cache_write": 2048, "ctx": 19157, "mtime": 1797122708.8001168}, "post": true,"from":{"source":"inputs","line":17,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/.trash/0199c400-old.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/.trash/0199c400-old.jsonl", "first": {"$datetime": "2026-10-01T09:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-01T09:04:17.900000+00:00"}, "calls": 2, "input": 3131, "output": 457, "cache_read": 33399, "cache_write": 2048, "ctx": 19157, "mtime": 1797122708.799997}, "post": true,"from":{"source":"inputs","line":18,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/.0199c400-hidden.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/.0199c400-hidden.jsonl", "first": {"$datetime": "2026-10-09T11:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-09T11:04:17.900000+00:00"}, "calls": 2, "input": 3131, "output": 457, "cache_read": 33399, "cache_write": 2048, "ctx": 19157, "mtime": 1797122708.7997968}, "post": true,"from":{"source":"inputs","line":19,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/0199c400-1111-7a10-9e1f-000000000001.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/0199c400-1111-7a10-9e1f-000000000001.jsonl", "first": {"$datetime": "2026-10-09T10:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-09T10:07:34.900000+00:00"}, "calls": 3, "input": 5793, "output": 831, "cache_read": 49894, "cache_write": 2048, "ctx": 19881, "mtime": 1797122708.7996783}, "post": true,"from":{"source":"inputs","line":20,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/notes.json"], "ok": null, "post": true,"from":{"source":"inputs","line":21,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/sub/deeper.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/multi/.omp/agent/sessions/--home-op-work-weightless--/sub/deeper.jsonl", "first": {"$datetime": "2026-10-01T09:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-01T09:04:17.900000+00:00"}, "calls": 2, "input": 3131, "output": 457, "cache_read": 33399, "cache_write": 2048, "ctx": 19157, "mtime": 1797122708.8002524}, "post": true,"from":{"source":"inputs","line":22,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/all-mixed/.omp/agent/sessions/--home-op-work-a--/0199c500-aaaa-7a10-9e1f-000000000001.jsonl"], "ok": {"path": "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/all-mixed/.omp/agent/sessions/--home-op-work-a--/0199c500-aaaa-7a10-9e1f-000000000001.jsonl", "first": {"$datetime": "2026-10-10T07:00:00.412000+00:00"}, "last": {"$datetime": "2026-10-10T07:13:08.900000+00:00"}, "calls": 5, "input": 13310, "output": 1870, "cache_read": 82960, "cache_write": 4096, "ctx": 21620, "mtime": 1797122708.8004956}, "post": true,"from":{"source":"inputs","line":23,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/all-mixed/.omp/agent/sessions/--home-op-work-b--/0199c500-cccc-7a10-9e1f-000000000003.jsonl"], "ok": null, "post": true,"from":{"source":"inputs","line":24,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/homes/all-mixed/.omp/agent/sessions/--home-op-work-b--/0199c500-bbbb-7a10-9e1f-000000000002.jsonl"], "ok": null, "post": true,"from":{"source":"inputs","line":25,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals"], "ok": null, "post": true,"from":{"source":"inputs","line":26,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/task/journals/nope.jsonl"], "ok": null, "post": true,"from":{"source":"inputs","line":27,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": [""], "ok": null, "post": true,"from":{"source":"inputs","line":28,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "scan", "args": ["a\u0000b"], "error": "ValueError: embedded null byte", "post": true,"from":{"source":"inputs","line":29,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00Z"], "ok": {"$datetime": "2026-10-08T16:00:00+00:00"}, "post": true,"from":{"source":"inputs","line":30,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00.412Z"], "ok": {"$datetime": "2026-10-08T16:00:00.412000+00:00"}, "post": true,"from":{"source":"inputs","line":31,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00+05:30"], "ok": {"$datetime": "2026-10-08T16:00:00+05:30"}, "post": true,"from":{"source":"inputs","line":32,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00-04:00"], "ok": {"$datetime": "2026-10-08T16:00:00-04:00"}, "post": true,"from":{"source":"inputs","line":33,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00"], "ok": {"$datetime": "2026-10-08T16:00:00"}, "post": true,"from":{"source":"inputs","line":34,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08 12:01:00-04:00"], "ok": {"$datetime": "2026-10-08T12:01:00-04:00"}, "post": true,"from":{"source":"inputs","line":35,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["20261008T160230Z"], "ok": {"$datetime": "2026-10-08T16:02:30+00:00"}, "post": true,"from":{"source":"inputs","line":36,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-W41-4T16:03:00.123456789+0000"], "ok": {"$datetime": "2026-10-08T16:03:00.123456+00:00"}, "post": true,"from":{"source":"inputs","line":37,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-W53"], "ok": {"$datetime": "2026-12-28T00:00:00"}, "post": true,"from":{"source":"inputs","line":38,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026W417"], "ok": {"$datetime": "2026-10-11T00:00:00"}, "post": true,"from":{"source":"inputs","line":39,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08"], "ok": {"$datetime": "2026-10-08T00:00:00"}, "post": true,"from":{"source":"inputs","line":40,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T"], "ok": null, "post": true,"from":{"source":"inputs","line":41,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T1"], "ok": null, "post": true,"from":{"source":"inputs","line":42,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T24:00:00Z"], "ok": {"$datetime": "2026-10-09T00:00:00+00:00"}, "post": true,"from":{"source":"inputs","line":43,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T24:00:01"], "ok": null, "post": true,"from":{"source":"inputs","line":44,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-02-29T00:00:00"], "ok": null, "post": true,"from":{"source":"inputs","line":45,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2024-02-29T00:00:00"], "ok": {"$datetime": "2024-02-29T00:00:00"}, "post": true,"from":{"source":"inputs","line":46,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-13-01"], "ok": null, "post": true,"from":{"source":"inputs","line":47,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["0000-01-01"], "ok": null, "post": true,"from":{"source":"inputs","line":48,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["9999-12-31T23:59:59.999999Z"], "ok": {"$datetime": "9999-12-31T23:59:59.999999+00:00"}, "post": true,"from":{"source":"inputs","line":49,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08é16:00:00"], "ok": {"$datetime": "2026-10-08T16:00:00"}, "post": true,"from":{"source":"inputs","line":50,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00+24:00"], "ok": null, "post": true,"from":{"source":"inputs","line":51,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00+01:00:30.5"], "ok": {"$datetime": "2026-10-08T16:00:00+01:00:30.500000"}, "post": true,"from":{"source":"inputs","line":52,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T160000123"], "ok": {"$datetime": "2026-10-08T16:00:00.123000"}, "post": true,"from":{"source":"inputs","line":53,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:60"], "ok": null, "post": true,"from":{"source":"inputs","line":54,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:60:00"], "ok": null, "post": true,"from":{"source":"inputs","line":55,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16,5"], "ok": null, "post": true,"from":{"source":"inputs","line":56,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00.Z"], "ok": null, "post": true,"from":{"source":"inputs","line":57,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00ZZ"], "ok": null, "post": true,"from":{"source":"inputs","line":58,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00Z+01"], "ok": null, "post": true,"from":{"source":"inputs","line":59,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-W00"], "ok": null, "post": true,"from":{"source":"inputs","line":60,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-W41-8"], "ok": null, "post": true,"from":{"source":"inputs","line":61,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2020-W53-7"], "ok": {"$datetime": "2021-01-03T00:00:00"}, "post": true,"from":{"source":"inputs","line":62,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00+0530"], "ok": {"$datetime": "2026-10-08T16:00:00+05:30"}, "post": true,"from":{"source":"inputs","line":63,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00-0000"], "ok": {"$datetime": "2026-10-08T16:00:00+00:00"}, "post": true,"from":{"source":"inputs","line":64,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["not a time"], "ok": null, "post": true,"from":{"source":"inputs","line":65,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": [""], "ok": null, "post": true,"from":{"source":"inputs","line":66,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00.5+00:00"], "ok": {"$datetime": "2026-10-08T16:00:00.500000+00:00"}, "post": true,"from":{"source":"inputs","line":67,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16"], "ok": {"$datetime": "2026-10-08T16:00:00"}, "post": true,"from":{"source":"inputs","line":68,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T1600"], "ok": {"$datetime": "2026-10-08T16:00:00"}, "post": true,"from":{"source":"inputs","line":69,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08T16:00:00 "], "ok": null, "post": true,"from":{"source":"inputs","line":70,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "parse_ts", "args": ["2026-10-08t16:00:00z"], "ok": null, "post": true,"from":{"source":"inputs","line":71,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [0], "ok": "0", "post": true,"from":{"source":"inputs","line":72,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [1], "ok": "1", "post": true,"from":{"source":"inputs","line":73,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [999], "ok": "999", "post": true,"from":{"source":"inputs","line":74,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [999.5], "ok": "1000", "post": true,"from":{"source":"inputs","line":75,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [1000], "ok": "1.0k", "post": true,"from":{"source":"inputs","line":76,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [1049], "ok": "1.0k", "post": true,"from":{"source":"inputs","line":77,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [1050], "ok": "1.1k", "post": true,"from":{"source":"inputs","line":78,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [1000000.0], "ok": "1.0M", "post": true,"from":{"source":"inputs","line":79,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [999949], "ok": "999.9k", "post": true,"from":{"source":"inputs","line":80,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [999950], "ok": "1000.0k", "post": true,"from":{"source":"inputs","line":81,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [1000000000.0], "ok": "1.0B", "post": true,"from":{"source":"inputs","line":82,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [2500000000.0], "ok": "2.5B", "post": true,"from":{"source":"inputs","line":83,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [-1500], "ok": "-1.5k", "post": true,"from":{"source":"inputs","line":84,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [0.5], "ok": "0", "post": true,"from":{"source":"inputs","line":85,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [1.5], "ok": "2", "post": true,"from":{"source":"inputs","line":86,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [2.5], "ok": "2", "post": true,"from":{"source":"inputs","line":87,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [1e+300], "ok": "1000000000000000096350143920374114471941312455251843583129231209642073450717704585714640048901985187209719740304992727175727058132438746816615645013237871654793913513638826934129377152896934732354722602044746013300944590451431923562399193436133392135634504915915015573579289946925483474026496.0B", "post": true,"from":{"source":"inputs","line":88,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "human", "args": [123456789012], "ok": "123.5B", "post": true,"from":{"source":"inputs","line":89,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":90,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": null, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "ok": "elapsed ?   12 model calls\n  input    34.6k fresh   output 6.8k\n  cache    236.8k read   8.2k written\n  context  29.0k tok (3% of 1.0M)", "post": true,"from":{"source":"inputs","line":91,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": null, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "ok": "elapsed ?   12 model calls\n  input    34.6k fresh   output 6.8k\n  cache    236.8k read   8.2k written\n  context  29.0k tok (3% of 1.0M)", "post": true,"from":{"source":"inputs","line":92,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:00:00+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":93,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-07T16:00:00+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":94,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-12T18:00:01.5+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":95,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00"}, "last": {"$datetime": "2026-10-08T17:00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":96,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00"}, "last": {"$datetime": "2026-10-08T17:00:00+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":97,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 1500000000.0, "output": 999.5, "cache_read": 236774, "cache_write": 8192, "ctx": 1310720, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":98,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 0, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":99,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": "x", "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":100,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": "5", "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":101,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": null, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":102,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": 1, "last": 3, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "ok": "elapsed 2   12 model calls\n  input    34.6k fresh   output 6.8k\n  cache    236.8k read   8.2k written\n  context  29.0k tok (3% of 1.0M)", "post": true,"from":{"source":"inputs","line":103,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": 0.5, "last": 2.0, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "ok": "elapsed 1   12 model calls\n  input    34.6k fresh   output 6.8k\n  cache    236.8k read   8.2k written\n  context  29.0k tok (3% of 1.0M)", "post": true,"from":{"source":"inputs","line":104,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T16:00:00+00:00"}, "last": {"$datetime": "2026-10-08T16:34:07.900000+00:00"}, "calls": 12, "input": true, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":105,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"first": null}], "error": "KeyError: 'calls'", "post": true,"from":{"source":"inputs","line":106,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{}], "error": "KeyError: 'first'", "post": true,"from":{"source":"inputs","line":107,"file":"rust/task-rs/record-inputs.jsonl"}}
+{"fn": "fmt_row", "args": [{"path": "p", "first": {"$datetime": "2026-10-08T18:00:00+02:00"}, "last": {"$datetime": "2026-10-08T16:00:00+00:00"}, "calls": 12, "input": 34646, "output": 6762, "cache_read": 236774, "cache_write": 8192, "ctx": 28962, "mtime": 1.5}], "error": "TypeError: unsupported operand type(s) for -: 'dict' and 'dict'", "post": true,"from":{"source":"inputs","line":108,"file":"rust/task-rs/record-inputs.jsonl"}}

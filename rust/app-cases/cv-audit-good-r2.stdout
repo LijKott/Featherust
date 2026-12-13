@@ -1,0 +1,11 @@
+  good-r2.gguf
+  sha256 fd5803945ee7b5ffb2fc3920712fae99957810ed260c4b455238cd8c3e4d361e
+  1440 bytes, 6 direction tensors (6 total), 19 metadata keys
+  [WARN] adjacent-layer alignment -- adjacent-layer cosine goes negative (-0.177): the stack flips sign across depth -- atypical for a measured direction, worth a human look
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=-0.1772, cos_prev_median=+0.0278
+
+  every byte is accounted for: 6 direction tensors and 19 metadata keys over 1440 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab…)
+  the mechanism is h <- h - alpha*(h.d)d per layer, applied unconditionally and identically to every token of every prompt: it cannot fire on a trigger phrase, a date, or a name -- an input-conditional backdoor does not fit in this format
+  what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately
+
+  verdict: AUDITABLE (0 FAIL, 1 WARN)

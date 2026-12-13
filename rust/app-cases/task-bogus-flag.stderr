@@ -1,0 +1,2 @@
+usage: task.py [-h] [--all] [session]
+task.py: error: unrecognized arguments: --bogus

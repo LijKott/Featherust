@@ -1,0 +1,6 @@
+  huge-string.gguf
+  [FAIL] parse -- truncated GGUF: string payload needs 9223372036854775808 byte(s) at offset 32, file is 35 bytes
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

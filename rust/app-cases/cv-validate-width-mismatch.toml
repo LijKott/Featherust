@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "rust/app-fixtures/cv/width-mismatch.gguf"]
+status.code = 1
+fs.sandbox = true

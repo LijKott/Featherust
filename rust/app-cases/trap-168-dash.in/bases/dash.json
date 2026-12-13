@@ -1,0 +1,13 @@
+{
+  "zai-org/GLM-4.5-Air-FP8|131072|0.11.2": {
+    "saved_at": 1765325101.5,
+    "source": "bench",
+    "decode_tps": 71.25,
+    "prefill_tps": 5120.5,
+    "accept_pct": 66.0,
+    "ms_per_step": 11.75
+  },
+  "other|1|x": {
+    "decode_tps": 1.0
+  }
+}

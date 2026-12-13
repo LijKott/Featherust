@@ -1,0 +1,6 @@
+bin.name = "weightless"
+args = ["lane", "héllo wörld", "spark-ds41f", "--ref", "glp-specv3-steerfix-2"]
+env.add.HOME = "home"
+env.add.PATH = "rust/app-fixtures/lane/bin:/usr/bin:/bin"
+status.code = 2
+fs.sandbox = true

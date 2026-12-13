@@ -1,0 +1,78 @@
+{
+  "file": "alpha-nan.gguf",
+  "glp": true,
+  "rank": 1,
+  "metadata": {
+    "general.base_model.0.name": "Model",
+    "general.base_model.0.organization": "org",
+    "general.base_model.0.repo_url": "https://huggingface.co/org/Model",
+    "general.base_model.0.version": "0123456789abcdef0123456789abcdef01234567",
+    "glp.alpha_default": NaN,
+    "glp.contrast": "harmful-vs-harmless",
+    "glp.created": "2026-09-04",
+    "glp.derived_at": "residual_stream_post_layer",
+    "glp.hook_point": "residual_stream_post_layer",
+    "glp.method": "dom",
+    "glp.mode": "project",
+    "glp.orthonormal": true,
+    "glp.rank": 1,
+    "glp.spec_version": 1
+  },
+  "n_embd": 4,
+  "layers": [
+    {
+      "layer": 1,
+      "k": 1,
+      "norm": 1.0,
+      "cos_prev": null,
+      "top_dims": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          2,
+          0.5
+        ],
+        [
+          3,
+          0.5
+        ]
+      ],
+      "alphas": [
+        NaN
+      ]
+    },
+    {
+      "layer": 2,
+      "k": 1,
+      "norm": 1.0,
+      "cos_prev": 0.49999999999949996,
+      "top_dims": [
+        [
+          0,
+          1.0
+        ],
+        [
+          1,
+          0.0
+        ],
+        [
+          2,
+          0.0
+        ],
+        [
+          3,
+          0.0
+        ]
+      ],
+      "alphas": [
+        NaN
+      ]
+    }
+  ]
+}

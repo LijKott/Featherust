@@ -1,0 +1,10 @@
+{"object": "list", "data": [
+  {"id": "qwen38-nvfp4", "object": "model", "max_model_len": 131072},
+  {"id": "DeepSeek-v4.1-Flash-EXL3", "object": "model"},
+  {"id": "deepseek-v4-flash-dspark", "object": "model", "max_model_len": 1048576},
+  {"id": "glm53-flash", "object": "model"},
+  {"id": "inkling-small-nvfp4", "object": "model", "max_model_len": 0},
+  {"id": "muse-glimmer-nvfp4", "object": "model", "max_model_len": 65536.0},
+  {"id": "qwen38-flash-next-nvfp4", "object": "model", "max_model_len": 262144},
+  {"id": "deepseek-v4-flash-vision-vl-dspark", "object": "model", "max_model_len": 131072}
+]}

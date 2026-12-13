@@ -1,0 +1,20 @@
+{
+  "file": "not-gguf.gguf",
+  "path": "rust/app-fixtures/cv/not-gguf.gguf",
+  "checks": [
+    {
+      "level": "FAIL",
+      "check": "parse",
+      "detail": "not a GGUF file"
+    }
+  ],
+  "stats": {},
+  "verdict": {
+    "ok": false,
+    "fails": 1,
+    "warns": 0,
+    "statements": [
+      "the file does not parse as a bounds-checked GGUF v3; refuse it"
+    ]
+  }
+}

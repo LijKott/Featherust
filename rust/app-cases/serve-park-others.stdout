@@ -1,0 +1,11 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+park: park deepseek-v4-flash-dspark on lane.test
+park: park glm53tp2-head on lane.test
+park: park qwen38fn-head on lane.test
+assets: skipped (--skip-assets)
+deploy: prepare tester@lane.test:dspark-deploy/
+deploy: sync serve script + env
+deploy: sync steering hotfix
+deploy: boot the container
+boot started

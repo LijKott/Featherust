@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "rust/app-fixtures/cv/audit-empty-width.gguf"]
+status.code = 0
+fs.sandbox = true

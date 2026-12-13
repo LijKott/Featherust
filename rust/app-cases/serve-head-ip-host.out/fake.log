@@ -1,0 +1,7 @@
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@192.168.100.1] [docker ps --format '{{.Names}}']
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@192.168.100.1] [mkdir -p ~/.cache/weightless && touch ~/.cache/weightless/lane-switch.lock]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@192.168.100.1] [ss -tln | grep -q ':8083 ' && echo BUSY || true]
+ssh [tester@192.168.100.1] [mkdir -p nemotron35-glp/lanes/nemotron35 nemotron35-glp/patches]
+scp [[CWD]/rust/app-fixtures/setup/root/lanes/nemotron35/serve-nemotron35.sh] [[CWD]/rust/app-fixtures/setup/root/lanes/nemotron35/.env.nemotron35] [tester@192.168.100.1:nemotron35-glp/lanes/nemotron35/]
+scp [[CWD]/rust/app-fixtures/setup/root/patches/hotfix-nemotron35-steering-projective.py] [tester@192.168.100.1:nemotron35-glp/patches/]
+ssh [tester@192.168.100.1] [bash nemotron35-glp/lanes/nemotron35/serve-nemotron35.sh]

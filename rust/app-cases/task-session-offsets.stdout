@@ -1,0 +1,6 @@
+journals  ·  offsets.jsonl
+  elapsed 0:03:00   4 model calls
+  input    100 fresh   output 10
+  cache    0 read   0 written
+  context  110 tok (0% of 1.0M)
+

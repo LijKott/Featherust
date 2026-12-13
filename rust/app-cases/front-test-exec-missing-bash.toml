@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["test"]
+env.add.PATH = "rust/app-fixtures/front/pyonly"
+status.code = 127
+fs.sandbox = true

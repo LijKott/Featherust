@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["bake", "nope.gguf", "--base", "x", "--out", "d"]
+status.code = 1
+fs.sandbox = true

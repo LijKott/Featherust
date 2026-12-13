@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "rust/app-fixtures/cv/rank2-not-ortho.gguf"]
+status.code = 0
+fs.sandbox = true

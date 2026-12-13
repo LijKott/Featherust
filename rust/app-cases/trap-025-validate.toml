@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "ılık ırmak"]
+status.code = 1
+fs.sandbox = true

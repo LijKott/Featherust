@@ -1,0 +1,10 @@
+  f16-special.gguf
+  sha256 ac41001cf57d2cc1acd0cb4570442b041aa7c332b687586107cdcc1e0e828d24
+  880 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] direction.1: dtype -- dtype 1, not F32 -- the contract is fp32 directions
+  [FAIL] direction.2: dtype -- dtype 1, not F32 -- the contract is fp32 directions
+  [FAIL] direction tensors -- none: a GLP file steers at least one layer
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (3 FAIL, 0 WARN)

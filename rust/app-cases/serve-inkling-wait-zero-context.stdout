@@ -1,0 +1,15 @@
+== weightless serve ==
+Inkling-Small TP=2 serving — 2x DGX Spark, day-0 vLLM v0.28.0
+assets: skipped (--skip-assets)
+deploy: prepare tester@lane.test:dspark-inkling/
+deploy: sync env + recipe files
+deploy: sync env + recipe files (files/)
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: sync Inkling patches to worker
+deploy: boot the stack (start script syncs the worker itself)
+waiting for inkling-small-nvfp4 on http://lane.test:8082/v1 ...
+serving inkling-small-nvfp4 on http://lane.test:8082/v1
+configured provider 'weightless' in rust/app-fixtures/setup/home/omp/.omp/agent/models.yml (all local lanes)
+configured hermes (model inkling-small-nvfp4) in rust/app-fixtures/setup/home/omp/.hermes/config.yaml
+lane watchdog armed on lane.test

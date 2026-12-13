@@ -1,0 +1,9 @@
+usage: weightless validate [-h] FILE.gguf
+
+GLP spec check on a control-vector GGUF (exit 1 on FAIL)
+
+positional arguments:
+  FILE.gguf   control-vector GGUF to validate
+
+options:
+  -h, --help  show this help message and exit

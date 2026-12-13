@@ -1,0 +1,13 @@
+  huge.gguf
+  sha256 c76c5a7a10c35481ec16338d1765b7a640ab03f4b1cee9e4c9dc3a7dd6a9a374
+  896 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [WARN] alphas in the published band -- max effective alpha +300000000549775575777803994281145270272.000 exceeds the published band (+/-4): the projection reflects and amplifies; check the model card
+  [WARN] unit directions -- norms span [60000002138196075520727841250954182656.0000, 424264069489428556164925635501802651648.0000]; the contract is unit vectors
+  [WARN] adjacent-layer alignment -- adjacent-layer cosine goes negative (-0.030): the stack flips sign across depth -- atypical for a measured direction, worth a human look
+  stats: norm_min=+60000002138196075520727841250954182656.0000, norm_max=+424264069489428556164925635501802651648.0000, cos_prev_min=-0.0300, cos_prev_median=-0.0300
+
+  every byte is accounted for: 2 direction tensors and 15 metadata keys over 896 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab…)
+  the mechanism is h <- h - alpha*(h.d)d per layer, applied unconditionally and identically to every token of every prompt: it cannot fire on a trigger phrase, a date, or a name -- an input-conditional backdoor does not fit in this format
+  what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately
+
+  verdict: AUDITABLE (0 FAIL, 3 WARN)

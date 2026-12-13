@@ -1,0 +1,25 @@
+[package]
+name = "setup-rs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Rust port of `weightless/setup.py` (setup wizard and `serve`)"
+
+[lib]
+name = "setup_rs"
+
+[dependencies]
+pycompat = { path = "../pycompat" }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+regex = "1"
+indexmap = "2"
+base64 = "0.22"
+md-5 = "0.10"
+rustix = { version = "1", default-features = false, features = ["std", "process", "fs"] }
+ncurses = { version = "5.101", features = ["wide"] }
+ctrlc = "3"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace]

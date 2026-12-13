@@ -1,0 +1,2 @@
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [mkdir -p ~/.cache/weightless && touch ~/.cache/weightless/lane-switch.lock]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [ss -tln | grep -q ':8078 ' && echo BUSY || true]

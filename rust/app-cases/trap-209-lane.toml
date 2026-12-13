@@ -1,0 +1,7 @@
+bin.name = "weightless"
+args = ["lane", "héllo wörld", "spark-ds41f", "--dry-run", "--ref", "c6e14b10"]
+env.add.HOME = "home"
+env.add.PATH = "rust/app-fixtures/lane/bin:/usr/bin:/bin"
+status.code = 2
+fs.sandbox = true
+fs.base = "trap-209-lane.in"

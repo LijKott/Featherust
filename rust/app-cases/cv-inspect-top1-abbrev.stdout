@@ -1,0 +1,37 @@
+  good-r2.gguf
+  metadata:
+    general.base_model.0.name            Model
+    general.base_model.0.organization    org
+    general.base_model.0.repo_url        https://huggingface.co/org/Model
+    general.base_model.0.version         0123456789abcdef0123456789abcdef01234567
+    glp.alpha_default                    2.0
+    glp.content_sha256                   112e9d6eb14cf858db79937d3f98219d5418cc135ab9e8259f17b4f8494e2fdd
+    glp.contrast                         harmful-vs-harmless
+    glp.created                          2026-09-04
+    glp.derived_at                       residual_stream_post_layer
+    glp.dir_scales                       1.0,0.5
+    glp.hook_point                       residual_stream_post_layer
+    glp.layer_ids_zero_based             1,2,3
+    glp.layer_scales                     2:1.5
+    glp.method                           dom
+    glp.mode                             project
+    glp.orthonormal                      True
+    glp.rank                             2
+    glp.spec_version                     2
+  3 steered layers (6 direction tensors), layers 1..3, n_embd 8, rank 2
+  layer     norm  cos(prev)   top dims by |value|
+      1   1.0000          -   7:+0.626
+      2   1.0000    +0.2328   2:-0.585
+      3   1.0000    -0.1772   7:-0.782
+  rank 2 subspace: h <- h - sum_j alpha_j (h.d_j) d_j
+  layer   j     norm   alpha
+      1   0   1.0000   +2.000
+      1   1   1.0000   +1.000
+      2   0   1.0000   +3.000
+      2   1   1.0000   +1.500
+      3   0   1.0000   +2.000
+      3   1   1.0000   +1.000
+  pairwise cosines within each layer:
+      1  cos(d0,d1) -0.0000
+      2  cos(d0,d1) -0.0000
+      3  cos(d0,d1) +0.0000

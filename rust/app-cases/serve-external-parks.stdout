@@ -1,0 +1,6 @@
+== weightless serve ==
+DSV4.1-Flash EXL3 (MiaAI stack)
+park: deepseek-v4-flash-dspark
+park: qwen38-serve
+boot: cd ~/miaai-v41-exl3 && PATH=$HOME/.local/bin:$PATH ./start.sh
+boot started

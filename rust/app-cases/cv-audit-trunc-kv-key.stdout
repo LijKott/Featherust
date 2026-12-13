@@ -1,0 +1,6 @@
+  trunc-kv-key.gguf
+  [FAIL] parse -- truncated GGUF: string payload needs 20 byte(s) at offset 32, file is 40 bytes
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

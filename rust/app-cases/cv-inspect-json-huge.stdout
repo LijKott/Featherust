@@ -1,0 +1,78 @@
+{
+  "file": "huge.gguf",
+  "glp": true,
+  "rank": 1,
+  "metadata": {
+    "general.base_model.0.name": "Model",
+    "general.base_model.0.organization": "org",
+    "general.base_model.0.repo_url": "https://huggingface.co/org/Model",
+    "general.base_model.0.version": "0123456789abcdef0123456789abcdef01234567",
+    "glp.alpha_default": 3.0000000054977558e+38,
+    "glp.contrast": "harmful-vs-harmless",
+    "glp.created": "2026-09-04",
+    "glp.derived_at": "residual_stream_post_layer",
+    "glp.hook_point": "residual_stream_post_layer",
+    "glp.method": "dom",
+    "glp.mode": "project",
+    "glp.orthonormal": true,
+    "glp.rank": 1,
+    "glp.spec_version": 1
+  },
+  "n_embd": 4,
+  "layers": [
+    {
+      "layer": 1,
+      "k": 1,
+      "norm": 4.2426406948942856e+38,
+      "cos_prev": null,
+      "top_dims": [
+        [
+          0,
+          3.0000000054977558e+38
+        ],
+        [
+          1,
+          -3.0000000054977558e+38
+        ],
+        [
+          2,
+          1.401298464324817e-45
+        ],
+        [
+          3,
+          0.0
+        ]
+      ],
+      "alphas": [
+        3.0000000054977558e+38
+      ]
+    },
+    {
+      "layer": 2,
+      "k": 1,
+      "norm": 6.000000213819608e+37,
+      "cos_prev": -1.1785016050429786e-78,
+      "top_dims": [
+        [
+          2,
+          6.000000213819608e+37
+        ],
+        [
+          3,
+          1.0
+        ],
+        [
+          1,
+          9.99994610111476e-41
+        ],
+        [
+          0,
+          -0.0
+        ]
+      ],
+      "alphas": [
+        3.0000000054977558e+38
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "file": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 family",
+  "path": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 family",
+  "checks": [
+    {
+      "level": "FAIL",
+      "check": "parse",
+      "detail": "[Errno 2] No such file or directory: '\ud83d\udc68\\u200d\ud83d\udc69\\u200d\ud83d\udc67 family'"
+    }
+  ],
+  "stats": {},
+  "verdict": {
+    "ok": false,
+    "fails": 1,
+    "warns": 0,
+    "statements": [
+      "the file does not parse as a bounds-checked GGUF v3; refuse it"
+    ]
+  }
+}

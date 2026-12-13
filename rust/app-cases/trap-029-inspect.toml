@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "👨‍👩‍👧 family"]
+status.code = 1
+fs.sandbox = true

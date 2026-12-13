@@ -14,6 +14,12 @@ pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }
 serde = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 mimalloc = { version = "0.1", features = ["local_dynamic_tls"] }
+pycompat = { path = "../pycompat" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+sha2 = "0.10"
+rustix = { version = "1", default-features = false, features = ["std", "termios", "event", "time"] }
+ctrlc = "3"
+unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
 
 [features]
 default = ["python-module", "global-allocator"]

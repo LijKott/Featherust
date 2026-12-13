@@ -1,0 +1,10 @@
+  q4-dtype.gguf
+  sha256 b1be014986597ee104318cc410a896678a8ad9dc0ab8809c6227da104e34a4e2
+  898 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [note] byte accounting -- skipped: 1 tensor(s) have a dtype this reader does not decode (they FAIL the dtype check below)
+  [FAIL] direction.2: dtype -- dtype 2, not F32 -- the contract is fp32 directions
+  stats: norm_min=+1.0000, norm_max=+1.0000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

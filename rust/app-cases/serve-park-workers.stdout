@@ -1,0 +1,12 @@
+== weightless serve ==
+DSV4 TP=2 serving — 2x DGX Spark, Anemll recipe
+park: park glm53-head on lane.test
+park: park glm53-worker on 192.168.100.2
+park: park inkling-sm121-w on 192.168.100.2
+assets: skipped (--skip-assets)
+deploy: prepare tester@lane.test:dspark-miaai/
+deploy: sync env + recipe files
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: boot the stack (start script syncs the worker itself)
+boot started

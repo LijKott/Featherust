@@ -1,0 +1,16 @@
+# weightless lane models (--model):
+#   inkling-small-nvfp4
+#   deepseek-v4-flash-dspark
+#   deepseek-v4-flash-vision-exp-dspark
+#   deepseek-v4.1-flash
+#   glm53-flash-tp4
+#   glm-5.3
+#   qwen38-flash-next-nvfp4
+#   qwen38-nvfp4
+#   muse-glimmer-nvfp4
+model:
+  default: "qwen38-nvfp4"
+  provider: custom
+  base_url: "http://localhost:8078/v1"
+  context_length: 131072
+  max_tokens: 16384

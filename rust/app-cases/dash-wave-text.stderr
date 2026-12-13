@@ -1,0 +1,7 @@
+usage: dash.py [-h] [--once] [--json] [--interval INTERVAL] [--window WINDOW]
+               [--timeout TIMEOUT] [--no-color] [--bench] [--wave N]
+               [--temperature TEMPERATURE] [--out FILE] [--save-baseline]
+               [--idle-timeout IDLE_TIMEOUT]
+               [--request-timeout REQUEST_TIMEOUT]
+               [url]
+dash.py: error: argument --wave: invalid int value: 'six'

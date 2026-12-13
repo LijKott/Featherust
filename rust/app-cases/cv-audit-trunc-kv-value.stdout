@@ -1,0 +1,6 @@
+  trunc-kv-value.gguf
+  [FAIL] parse -- truncated GGUF: string length needs 8 byte(s) at offset 56, file is 59 bytes
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/#top"]
+status.code = 2
+fs.sandbox = true

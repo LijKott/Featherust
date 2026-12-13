@@ -1,0 +1,5 @@
+lane up: ../lanes/spark-ds41f @ glp-specv3-steerfix [dry-run]
+  $ git clone --depth 50 https://github.com/msuiche/spark-ds41f home/.cache/weightless-lanes/spark-ds41f (or fetch + checkout glp-specv3-steerfix)
+  $ bin/spark doctor
+  $ bin/spark --cluster-config config/cluster.json cluster start --apply
+dry-run: nothing executed

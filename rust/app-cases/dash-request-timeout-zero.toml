@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "--bench", "--request-timeout", "0e0"]
+status.code = 2
+fs.sandbox = true

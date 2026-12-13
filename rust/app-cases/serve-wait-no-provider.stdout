@@ -1,0 +1,13 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+assets: skipped (--skip-assets)
+deploy: prepare tester@localhost:dspark-deploy/
+deploy: sync serve script + env
+deploy: sync steering hotfix
+deploy: boot the container
+waiting for qwen38-nvfp4 on http://localhost:8078/v1 ...
+serving qwen38-nvfp4 on http://localhost:8078/v1
+configured provider 'weightless' in rust/app-fixtures/setup/home/nohost/.omp/agent/models.yml (all local lanes)
+configured hermes (model qwen38-nvfp4) in rust/app-fixtures/setup/home/nohost/.hermes/config.yaml
+hermes on localhost set to qwen38-nvfp4 (131,072 ctx)
+lane watchdog armed on localhost

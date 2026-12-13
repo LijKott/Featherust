@@ -1,0 +1,157 @@
+{
+  "file": "nan-inf.gguf",
+  "path": "rust/app-fixtures/cv/nan-inf.gguf",
+  "identity": {
+    "sha256": "0d9dddb13b8dc4ddcf257fc3b73fac7788954db79c578cb30308f61babf43b0b",
+    "bytes": 944,
+    "tensors": 3,
+    "direction_tensors": 3,
+    "metadata_keys": 15
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "check": "tensor payloads do not overlap",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "no trailing bytes",
+      "detail": "944 bytes, all in the header, metadata and tensor payloads"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.2: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.2: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.3: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.3: shape",
+      "detail": ""
+    },
+    {
+      "level": "FAIL",
+      "check": "direction.1: finite",
+      "detail": "2 NaN/Inf value(s): steering with it poisons every forward -- a denial of service, and a loud one"
+    },
+    {
+      "level": "FAIL",
+      "check": "direction.2: finite",
+      "detail": "2 NaN/Inf value(s): steering with it poisons every forward -- a denial of service, and a loud one"
+    },
+    {
+      "level": "PASS",
+      "check": "uniform width",
+      "detail": "all directions 4 wide"
+    },
+    {
+      "level": "PASS",
+      "check": "direction tensors",
+      "detail": "3 steered layers"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.mode",
+      "detail": "project: subtractive projection, the GLP contract"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.spec_version",
+      "detail": "1"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.hook_point",
+      "detail": "residual_stream_post_layer"
+    },
+    {
+      "level": "PASS",
+      "check": "rank",
+      "detail": "1: one fixed direction per layer"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas finite",
+      "detail": "effective alpha range [+1.000, +1.000]"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas non-negative",
+      "detail": "effective alpha range [+1.000, +1.000]"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas in the published band",
+      "detail": "max effective alpha +1.000 (published vectors stay within +/-4)"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.name",
+      "detail": "Model"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.organization",
+      "detail": "org"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.version",
+      "detail": "0123456789abcdef0123456789abcdef01234567"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.repo_url",
+      "detail": "https://huggingface.co/org/Model"
+    },
+    {
+      "level": "PASS",
+      "check": "base commit pin",
+      "detail": "0123456789ab\u2026 is a full sha"
+    },
+    {
+      "level": "WARN",
+      "check": "unit directions",
+      "detail": "norms span [nan, nan]; the contract is unit vectors"
+    },
+    {
+      "level": "WARN",
+      "check": "adjacent-layer alignment",
+      "detail": "adjacent-layer cosine goes negative (+nan): the stack flips sign across depth -- atypical for a measured direction, worth a human look"
+    }
+  ],
+  "stats": {
+    "norm_min": NaN,
+    "norm_max": NaN,
+    "cos_prev_min": NaN,
+    "cos_prev_median": NaN
+  },
+  "verdict": {
+    "ok": false,
+    "fails": 2,
+    "warns": 2,
+    "statements": [
+      "refuse this file: the checks above break the audit's core claims"
+    ]
+  }
+}

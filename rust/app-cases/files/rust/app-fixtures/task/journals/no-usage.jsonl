@@ -1,0 +1,5 @@
+{"type":"session","version":3,"id":"0199c3f2-0000-7a10-9e1f-000000000003","timestamp":"2026-10-08T16:00:00Z","cwd":"/home/op/work/weightless"}
+{"type":"message","id":"u1","parentId":null,"timestamp":"2026-10-08T16:00:01Z","message":{"role":"user","content":[{"type":"text","text":"hello"}]}}
+{"type":"message","id":"a1","timestamp":"2026-10-08T16:00:02Z","message":{"role":"assistant","content":[],"usage":{}}}
+{"type":"message","id":"a2","timestamp":"2026-10-08T16:00:03Z","message":{"role":"assistant","content":[],"usage":null}}
+{"type":"message","id":"a3","timestamp":"2026-10-08T16:00:04Z","message":{"role":"assistant","content":[]}}

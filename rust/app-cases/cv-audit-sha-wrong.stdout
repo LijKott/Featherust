@@ -1,0 +1,9 @@
+  sha-wrong.gguf
+  sha256 83d806af361c093509a7250507ac6a8ad3ecfefa12ea81001c19afdb521484a5
+  992 bytes, 2 direction tensors (2 total), 16 metadata keys
+  [FAIL] glp.content_sha256 -- declared ffffffffffffffff… != tensor bytes 9e29a3887cf5a00f…
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "target": "http://lane.test:8000/dash-nousage",
+  "lane": {
+    "model": "zai-org/GLM-4.5-Air-FP8",
+    "ctx": 131072
+  },
+  "started_at": [..],
+  "script_sha256": "f17c32ec3fb2ee97c1b77aeb382e2c7c5acc4c25d0d9a7521f58a761f24b1a9f",
+  "settings": {
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "wave": 6,
+    [..]
+  },
+  "cases": [],
+  "error": "RuntimeError('chat response carried no usage block \u2014 cannot isolate the trial')"
+}

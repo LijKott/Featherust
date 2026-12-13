@@ -1,0 +1,9 @@
+usage: captain-vector inspect [-h] [--json] [--topk N] file
+
+positional arguments:
+  file        control-vector GGUF
+
+options:
+  -h, --help  show this help message and exit
+  --json      machine-readable report instead of text
+  --topk N    top-N magnitude dimensions per layer (0 skips)

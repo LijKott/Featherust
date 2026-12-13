@@ -1,0 +1,9 @@
+http GET http://lane.test:8000/dash-nousage/v1/models
+http GET http://lane.test:8000/dash-nousage/version
+http GET http://lane.test:8000/dash-nousage/metrics
+http GET http://lane.test:8000/dash-nousage/metrics
+http GET http://lane.test:8000/dash-nousage/metrics
+http POST http://lane.test:8000/dash-nousage/v1/chat/completions
+content-type: application/json
+
+{"model": "zai-org/GLM-4.5-Air-FP8", "messages": [{"role": "user", "content": "[[..] List everyday objects and explain their uses in full sentences."}], "max_tokens": 64, "temperature": 0.7, "top_p": 1.0}

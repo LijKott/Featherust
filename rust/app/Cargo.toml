@@ -11,5 +11,14 @@ path = "src/main.rs"
 
 [dependencies]
 clap = "4"
+task-rs = { path = "../task-rs", default-features = false }
+lane-rs = { path = "../lane-rs", default-features = false }
+dash-rs = { path = "../dash-rs", default-features = false }
+captain-vector-rs = { path = "../captain-vector-rs", default-features = false }
+setup-rs = { path = "../setup-rs" }
+
+[profile.release]
+lto = true
+codegen-units = 1
 
 [workspace]

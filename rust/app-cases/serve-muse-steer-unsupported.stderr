@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2803, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2773, in main
+    return quick_serve(io, " ".join(args.lane).strip(),
+                       skip_assets=args.skip_assets, skip_wait=args.skip_wait)
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2306, in quick_serve
+    cmds = asset_commands(lane_idx, values, ssh_host)
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 770, in asset_commands
+    add(f"download GLP vector on {label}: {lane['vector_repo']}",
+                                           ~~~~^^^^^^^^^^^^^^^
+KeyError: 'vector_repo'

@@ -1,0 +1,14 @@
+lane up: x00byte-dual-spark @ main
+  $ git -C home/.cache/weightless-lanes/x00byte-dual-spark fetch --depth 200 origin main
+[fake git] -C home/.cache/weightless-lanes/x00byte-dual-spark fetch --depth 200 origin main
+  $ git -C home/.cache/weightless-lanes/x00byte-dual-spark checkout --detach FETCH_HEAD
+[fake git] -C home/.cache/weightless-lanes/x00byte-dual-spark checkout --detach FETCH_HEAD
+  $ git -C home/.cache/weightless-lanes/x00byte-dual-spark rev-parse HEAD
+c6e14b10f3a2d9e8b7c6a5f4e3d2c1b0a9f8e7d6
+  checkout home/.cache/weightless-lanes/x00byte-dual-spark pinned: c6e14b10f3a2
+  env: ['GLP_FILE', 'NO_DRAFTS']
+  $ python3 scripts/cluster.py check
+[cluster.py] check GLP_FILE='' GLP_ALPHA=None NO_DRAFTS='1'
+  $ python3 scripts/cluster.py up
+[cluster.py] up GLP_FILE='' GLP_ALPHA=None NO_DRAFTS='1'
+stock boot

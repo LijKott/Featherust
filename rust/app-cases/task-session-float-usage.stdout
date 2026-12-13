@@ -1,0 +1,6 @@
+journals  ·  float-usage.jsonl
+  elapsed 0:00:10   2 model calls
+  input    1.5k fresh   output 950
+  cache    1.0B read   2 written
+  context  1.6M tok (150% of 1.0M)
+

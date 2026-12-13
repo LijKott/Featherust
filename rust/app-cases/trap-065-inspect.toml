@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "héllo wörld", "--topk"]
+status.code = 2
+fs.sandbox = true

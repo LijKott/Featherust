@@ -1,0 +1,92 @@
+{
+  "file": "kv-types.gguf",
+  "glp": true,
+  "rank": 1,
+  "metadata": {
+    "general.base_model.0.name": "Model",
+    "general.base_model.0.organization": "org",
+    "general.base_model.0.repo_url": "https://huggingface.co/org/Model",
+    "general.base_model.0.version": "0123456789abcdef0123456789abcdef01234567",
+    "glp.alpha_default": 1.0,
+    "glp.arr_f64": "<array[2]>",
+    "glp.arr_u32": "<array[3]>",
+    "glp.contrast": "harmful-vs-harmless",
+    "glp.created": "2026-09-04",
+    "glp.derived_at": "residual_stream_post_layer",
+    "glp.empty": "",
+    "glp.f32": 0.10000000149011612,
+    "glp.f64": 0.1,
+    "glp.f64_big": 1.5e+300,
+    "glp.f64_inf": -Infinity,
+    "glp.f64_nan": NaN,
+    "glp.f64_tiny": 1e-300,
+    "glp.flag": false,
+    "glp.hook_point": "residual_stream_post_layer",
+    "glp.i32": -7,
+    "glp.i64": -9223372036854775808,
+    "glp.layer_ids_zero_based": "1,2",
+    "glp.method": "dom",
+    "glp.mode": "project",
+    "glp.orthonormal": true,
+    "glp.rank": 1,
+    "glp.spec_version": 1,
+    "glp.u64": 18446744073709551615
+  },
+  "n_embd": 4,
+  "layers": [
+    {
+      "layer": 1,
+      "k": 1,
+      "norm": 1.0,
+      "cos_prev": null,
+      "top_dims": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          2,
+          0.5
+        ],
+        [
+          3,
+          0.5
+        ]
+      ],
+      "alphas": [
+        1.0
+      ]
+    },
+    {
+      "layer": 2,
+      "k": 1,
+      "norm": 1.0,
+      "cos_prev": 0.49999999999949996,
+      "top_dims": [
+        [
+          0,
+          1.0
+        ],
+        [
+          1,
+          0.0
+        ],
+        [
+          2,
+          0.0
+        ],
+        [
+          3,
+          0.0
+        ]
+      ],
+      "alphas": [
+        1.0
+      ]
+    }
+  ]
+}

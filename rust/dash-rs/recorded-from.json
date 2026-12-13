@@ -1,0 +1,58 @@
+{
+  "unit": "weightless/scripts/dash.py",
+  "files": 1,
+  "fingerprint": "2c35dc45b794a17f",
+  "file_sha256": {
+    "weightless/scripts/dash.py": "f17c32ec3fb2ee97c1b77aeb382e2c7c5acc4c25d0d9a7521f58a761f24b1a9f"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "US/Mountain"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "en_US.UTF-8"
+  },
+  "cases": 6883,
+  "cases_hash": "2e0bfbba2ed3457f",
+  "coverage": {
+    "lines": 925,
+    "reached": 359,
+    "files": [
+      {
+        "file": "weightless/scripts/dash.py",
+        "lines": 925,
+        "reached": 359,
+        "missed": "166-169, 229-230, 233-236, 239-240, 243-245, 249-251, 254-259, 268-269, 272-277, 280-296, 307-320, 323-325, 328-330, 333-349, 356-358, 361-362, 365-370, 373-454, 458-465, 559-563, 568-569, 593-606, 608-615, 617-630, 632-635, 637-640, 642-653, 655-687, 708-709, 727-736, 790-791, 805, 845-848, 876-881, 886-888, 890-893, 895, 897-914, 922-923, 927-942, 944-948, 950-951, 953-975, 977-999, 1010-1012, 1015-1028, 1031-1037, 1040-1042, 1044, 1048-1059, 1098-1111, 1113-1120, 1122-1136, 1138-1144, 1146-1149, 1151-1180, 1182-1184, 1186-1217, 1221-1226, 1228-1229"
+      }
+    ]
+  },
+  "generated": 6883,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/dash-rs",
+      "--no-pin-clock",
+      "--inputs",
+      "rust/dash-rs/inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

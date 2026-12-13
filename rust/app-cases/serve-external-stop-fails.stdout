@@ -1,0 +1,4 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+park: DSV4.1-Flash EXL3 (MiaAI stack) (external stack)
+failed to stop DSV4.1-Flash EXL3 (MiaAI stack) — switch aborted

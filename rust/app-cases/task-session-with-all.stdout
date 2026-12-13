@@ -1,0 +1,6 @@
+journals  ·  basic.jsonl
+  elapsed 0:34:07   12 model calls
+  input    34.6k fresh   output 6.8k
+  cache    236.8k read   8.2k written
+  context  29.0k tok (3% of 1.0M)
+

@@ -1,0 +1,13 @@
+usage: weightless lane up [-h] [--ref REF] [--vector VECTOR] [--alpha ALPHA]
+                          [--dry-run]
+                          name
+
+positional arguments:
+  name
+
+options:
+  -h, --help       show this help message and exit
+  --ref REF
+  --vector VECTOR
+  --alpha ALPHA
+  --dry-run

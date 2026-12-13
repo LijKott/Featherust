@@ -1,0 +1,3 @@
+lane up: spark-ds41f @ glp-specv3-steerfix
+  $ git clone --depth 50 --branch glp-specv3-steerfix https://github.com/msuiche/spark-ds41f home/.cache/weightless-lanes/spark-ds41f
+[fake git] clone --depth 50 --branch glp-specv3-steerfix https://github.com/msuiche/spark-ds41f home/.cache/weightless-lanes/spark-ds41f

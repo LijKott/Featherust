@@ -1,0 +1,6 @@
+  bad-utf8-value.gguf
+  [FAIL] parse -- invalid UTF-8 in string at offset 44: 'utf-8' codec can't decode byte 0xc3 in position 4: invalid continuation byte
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

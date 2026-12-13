@@ -1,0 +1,12 @@
+  no-provenance.gguf
+  sha256 f407a57bf9b833f57fcfd8d8327449d86a741b49c5339f57adacaebbf58455a4
+  480 bytes, 2 direction tensors (2 total), 8 metadata keys
+  [FAIL] general.base_model.0.name -- MISSING
+  [FAIL] general.base_model.0.organization -- MISSING
+  [FAIL] general.base_model.0.version -- MISSING
+  [FAIL] general.base_model.0.repo_url -- MISSING
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (4 FAIL, 0 WARN)

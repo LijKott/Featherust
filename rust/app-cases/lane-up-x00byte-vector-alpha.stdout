@@ -1,0 +1,14 @@
+lane up: x00byte-dual-spark @ main
+  $ git clone --depth 50 --branch main https://github.com/x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark home/.cache/weightless-lanes/x00byte-dual-spark
+[fake git] clone --depth 50 --branch main https://github.com/x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark home/.cache/weightless-lanes/x00byte-dual-spark
+Cloning into 'home/.cache/weightless-lanes/x00byte-dual-spark'...
+  $ git -C home/.cache/weightless-lanes/x00byte-dual-spark rev-parse HEAD
+c6e14b10f3a2d9e8b7c6a5f4e3d2c1b0a9f8e7d6
+  pinned: c6e14b10f3a2
+  vector sha256 ok (48dfcdff8d967e1c…)
+  env: ['GLP_ALPHA', 'GLP_FILE', 'NO_DRAFTS']
+  $ python3 scripts/cluster.py check
+[cluster.py] check GLP_FILE='rust/app-fixtures/lane/vectors/glp27.gguf' GLP_ALPHA='2.0' NO_DRAFTS='1'
+  $ python3 scripts/cluster.py up
+[cluster.py] up GLP_FILE='rust/app-fixtures/lane/vectors/glp27.gguf' GLP_ALPHA='2.0' NO_DRAFTS='1'
+TF_DSV41_GLP armed

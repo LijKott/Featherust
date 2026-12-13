@@ -1,0 +1,6 @@
+journals  ·  long.jsonl
+  elapsed 2 days, 3:05:15   3 model calls
+  input    2.0M fresh   output 51.0k
+  cache    3.7B read   1.0M written
+  context  1.1M tok (105% of 1.0M)
+

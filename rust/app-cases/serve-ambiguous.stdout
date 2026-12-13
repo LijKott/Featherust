@@ -1,0 +1,6 @@
+== weightless serve ==
+  0: DSV4 TP=2 serving — 2x DGX Spark, Anemll recipe
+  8: [BLOCKED as wizard lane] DSV4.1-Flash — serve via `serve dsv41-exl3` (MiaAI EXL3 stack)
+  9: DSV4-Vision-Exp TP=2 serving — 2x DGX Spark, Anemll recipe
+  10: DSV4-Vision-Exp VL TP=2 serving — 2x DGX Spark, day-0 VL image (k2-topk512)
+'DSV4' is ambiguous

@@ -1,0 +1,30 @@
+  [PASS] glp.mode = 'add'
+  [PASS] glp.spec_version = 1
+  [PASS] glp.hook_point = 'residual_stream_post_layer'
+  [PASS] glp.derived_at = 'residual_stream_post_layer'
+  [PASS] glp.rank > 1 requires glp.spec_version 2
+  [PASS] glp.dir_scales requires glp.spec_version 2
+  [PASS] glp.layer_scales requires glp.spec_version 2
+  [PASS] general.base_model.0.name = Model
+  [PASS] general.base_model.0.organization = org
+  [PASS] general.base_model.0.version = 0123456789abcdef0123456789abcdef01234567
+  [PASS] general.base_model.0.repo_url = https://huggingface.co/org/Model
+  [PASS] commit pin is a full 40-hex sha (0123456789ab…)
+  [PASS] glp.method = lda
+  [PASS] glp.contrast = harmful-vs-harmless
+  [PASS] glp.created = 2026-09-04
+  [PASS] direction.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.1: dtype F32
+  [PASS] direction.1: 1-D (shape (4,))
+  [PASS] direction.1: n_embd 4 (uniform 4)
+  [PASS] direction.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.2: dtype F32
+  [PASS] direction.2: 1-D (shape (4,))
+  [PASS] direction.2: n_embd 4 (uniform 4)
+  [PASS] 2 steered layers
+  [PASS] layer 1: directions 0..0 contiguous
+  [PASS] layer 2: directions 0..0 contiguous
+  [PASS] uniform direction count across layers
+  [PASS] glp.dir_scales / glp.layer_scales parse
+
+  audit-dup-key.gguf: 0 FAIL, 0 WARN

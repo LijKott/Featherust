@@ -1,0 +1,16 @@
+== weightless serve ==
+Inkling-Small TP=2 serving — 2x DGX Spark, day-0 vLLM v0.28.0
+assets: download model weights: thinkingmachines/Inkling-Small-NVFP4
+assets: rsync model cache to worker 192.168.100.2 (fabric)
+assets: expose HF hub cache on head
+assets: pull Docker image on head: vllm/vllm-openai:v0.28.0
+assets: expose HF hub cache on 192.168.100.2
+assets: pull Docker image on 192.168.100.2: vllm/vllm-openai:v0.28.0
+deploy: prepare tester@lane.test:dspark-inkling/
+deploy: sync env + recipe files
+deploy: sync env + recipe files (files/)
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: sync Inkling patches to worker
+deploy: boot the stack (start script syncs the worker itself)
+boot started

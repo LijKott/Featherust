@@ -1,0 +1,2 @@
+== weightless serve ==
+NOT DEPLOYABLE — vLLM #56201 (dsv41-feat) is unmerged — no native recipe lane; serve via `serve dsv41-exl3` (MiaAI EXL3 2.9bpw, rig-validated)

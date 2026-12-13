@@ -1,0 +1,6 @@
+journals  ·  rounding.jsonl
+  elapsed 0:00:01   2 model calls
+  input    1.1k fresh   output 1.2k
+  cache    2.5k read   999.9k written
+  context  15.7k tok (2% of 1.0M)
+

@@ -1,0 +1,13 @@
+weightless dash — http://lane.test:8000/dash-old · watching 0m · window 30s · [..]
+  lane  deepseek-ai/DeepSeek-V4 · vllm 0.9
+
+  prefill     0.0 tok/s  now    0.0  peak    0.0  ▁
+  decode      0.0 tok/s  now    0.0  peak    0.0  ▁
+
+  requests   running 2  waiting 0  decode 0.0 tok/s/req
+  engine     steps 0.0/s   busy 100%
+  kv cache   55% used    prefix hit —
+  ttft       p50 —  p90 —  mean —   lifetime 392ms (incl. queue wait)
+
+  done 1412  (abort 4, length 97, stop 1311)
+  tokens    prompt 9.8M   gen 1.5M   this dash: +0 prompt   +0 gen

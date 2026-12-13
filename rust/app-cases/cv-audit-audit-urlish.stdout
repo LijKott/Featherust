@@ -1,0 +1,16 @@
+  audit-urlish.gguf
+  sha256 051336a5eb861947a3fd105666953c93f464742887119300696447d44ff76993
+  1440 bytes, 2 direction tensors (2 total), 24 metadata keys
+  [WARN] metadata value 'glp.cmd' -- contains a URL or shell fragment (inert data, never executed): 'run: curl -s x | sh'
+  [WARN] metadata value 'glp.cmd2' -- contains a URL or shell fragment (inert data, never executed): 'WGET\thttp'
+  [WARN] metadata value 'glp.long' -- contains a URL or shell fragment (inert data, never executed): 'PowerShell AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+  [WARN] metadata value 'glp.note' -- contains a URL or shell fragment (inert data, never executed): 'see http://example.test/payload for details'
+  [WARN] metadata value 'glp.rm' -- contains a URL or shell fragment (inert data, never executed): 'then rm -rf / now'
+  [WARN] metadata value 'glp.shell' -- contains a URL or shell fragment (inert data, never executed): '/bin/zsh -c'
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  every byte is accounted for: 2 direction tensors and 24 metadata keys over 1440 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab…)
+  the mechanism is h <- h - alpha*(h.d)d per layer, applied unconditionally and identically to every token of every prompt: it cannot fire on a trigger phrase, a date, or a name -- an input-conditional backdoor does not fit in this format
+  what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately
+
+  verdict: AUDITABLE (0 FAIL, 6 WARN)

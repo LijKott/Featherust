@@ -1,0 +1,9 @@
+  rank2-no-ortho.gguf
+  sha256 97e14c9e46db3f58e176e9d34bd6f52a39b50787767f9c4e1c0cd04a42218574
+  992 bytes, 4 direction tensors (4 total), 14 metadata keys
+  [FAIL] rank-k basis -- rank 2 without glp.orthonormal: per-direction alphas only commute on an orthonormal basis
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+1.0000, cos_prev_median=+1.0000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

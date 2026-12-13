@@ -1,0 +1,6 @@
+--home-op-work-a--  ·  0199c500-aaaa-7a10-9e1f-000000000001.jsonl
+  elapsed 0:13:08   5 model calls
+  input    13.3k fresh   output 1.9k
+  cache    83.0k read   4.1k written
+  context  21.6k tok (2% of 1.0M)
+

@@ -1,0 +1,33 @@
+  good-wide.gguf
+  metadata:
+    general.base_model.0.name            Model
+    general.base_model.0.organization    org
+    general.base_model.0.repo_url        https://huggingface.co/org/Model
+    general.base_model.0.version         0123456789abcdef0123456789abcdef01234567
+    glp.alpha_default                    2.5
+    glp.content_sha256                   4debb73fccc389d795f97425603de61427c7172e32063ff50d6086577bfbcb93
+    glp.contrast                         harmful-vs-harmless
+    glp.created                          2026-09-04
+    glp.derived_at                       residual_stream_post_layer
+    glp.description                      a wide, smooth rank-1 vector
+    glp.dose_cos                         3:0.0200,4:0.0230,5:0.0260,6:0.0290,7:0.0320,8:0.0350,9:0.0380,10:0.0410
+    glp.hook_point                       residual_stream_post_layer
+    glp.layer_ids_zero_based             3,4,5,6,7,8,9,10
+    glp.method                           dom
+    glp.mode                             project
+    glp.orthonormal                      True
+    glp.rank                             1
+    glp.resid_norm_median                3:10.00,4:12.50,5:15.00,6:17.50,7:20.00,8:22.50,9:25.00,10:27.50
+    glp.spec_version                     2
+  8 steered layers (8 direction tensors), layers 3..10, n_embd 128, rank 1
+  layer     norm  cos(prev)
+      3   1.0000          -
+      4   1.0000    +0.9541
+      5   1.0000    +0.9668
+      6   1.0000    +0.9669
+      7   1.0000    +0.9654
+      8   1.0000    +0.9659
+      9   1.0000    +0.9723
+     10   1.0000    +0.9755
+  dose (mean|cos| at alpha=1): mean 0.030, max 0.041 at L10
+  residual norm median: 10.0..27.5; at alpha_default 2.5 the average push is 0.08x the residual norm

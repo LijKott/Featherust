@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "--temperature", "-0.5"]
+status.code = 2
+fs.sandbox = true

@@ -1,0 +1,4 @@
+usage: captain-vector bake [-h] --base BASE --out DIR [--alpha ALPHA]
+                           [--modules SUF1,SUF2] [--revision SHA]
+                           file
+captain-vector bake: error: the following arguments are required: --base

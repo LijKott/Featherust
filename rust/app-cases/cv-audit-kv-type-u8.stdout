@@ -1,0 +1,6 @@
+  kv-type-u8.gguf
+  [FAIL] parse -- unsupported kv type 0 for 'glp.byte'
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

@@ -1,0 +1,11 @@
+== weightless serve ==
+DSV4-Vision-Exp VL TP=2 serving — 2x DGX Spark, day-0 VL image (k2-topk512)
+assets: rsync local model dir to worker 192.168.100.2 (fabric)
+assets: verify recipe's locally built image on head (see lanes/glm53xl/README.md)
+assets: verify recipe's locally built image on 192.168.100.2 (see lanes/glm53xl/README.md)
+deploy: prepare tester@lane.test:dspark-dsv4vl/
+deploy: sync env + recipe files
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: boot the stack (start script syncs the worker itself)
+boot started

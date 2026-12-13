@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["audit", "rust/app-fixtures/cv/trunc-kv-value.gguf"]
+status.code = 1
+fs.sandbox = true

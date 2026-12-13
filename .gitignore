@@ -2,3 +2,6 @@ target/
 rust/.record.lock
 rust/.rust-anything/
 __pycache__/
+*.so
+rust/*/.rust-anything/record-part.jsonl
+rust/*/.rust-anything/record-inputs.json

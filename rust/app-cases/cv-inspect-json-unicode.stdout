@@ -1,0 +1,84 @@
+{
+  "file": "unicode.gguf",
+  "glp": true,
+  "rank": 1,
+  "metadata": {
+    "general.base_model.0.name": "Model",
+    "general.base_model.0.organization": "org",
+    "general.base_model.0.repo_url": "https://\u65e5\u672c.example/\u30e2\u30c7\u30eb",
+    "general.base_model.0.version": "0123456789abcdef0123456789abcdef01234567",
+    "glp.alpha_default": 1.0,
+    "glp.both": "it's \"x\"",
+    "glp.contrast": "\u65e5\u672c\u8a9e \u00fcn\u00efc\u00f6d\u00e9 \ud83d\ude80 e\u0301 tab\there nl\nhere bell\u0007 zwsp\u200b nbsp\u00a0 rtl\u202e ls\u2028 quote' dq\" back\\slash",
+    "glp.created": "2026-09-04",
+    "glp.derived_at": "residual_stream_post_layer",
+    "glp.description": "\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9\u03a9",
+    "glp.hook_point": "residual_stream_post_layer",
+    "glp.layer_ids_zero_based": "1,2",
+    "glp.method": "dom",
+    "glp.mode": "project",
+    "glp.orthonormal": true,
+    "glp.private": "\udb80\udc00 \udbff\udffd",
+    "glp.quote": "it's",
+    "glp.rank": 1,
+    "glp.spec_version": 1,
+    "glp.surrogate_free": "\ud83d\ude00\udb40\udc01\ufeff\ue000"
+  },
+  "n_embd": 4,
+  "layers": [
+    {
+      "layer": 1,
+      "k": 1,
+      "norm": 1.0,
+      "cos_prev": null,
+      "top_dims": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          2,
+          0.5
+        ],
+        [
+          3,
+          0.5
+        ]
+      ],
+      "alphas": [
+        1.0
+      ]
+    },
+    {
+      "layer": 2,
+      "k": 1,
+      "norm": 1.0,
+      "cos_prev": 0.49999999999949996,
+      "top_dims": [
+        [
+          0,
+          1.0
+        ],
+        [
+          1,
+          0.0
+        ],
+        [
+          2,
+          0.0
+        ],
+        [
+          3,
+          0.0
+        ]
+      ],
+      "alphas": [
+        1.0
+      ]
+    }
+  ]
+}

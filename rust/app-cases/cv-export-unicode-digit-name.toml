@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["export", "rust/app-fixtures/cv/unicode-digit-name.gguf", "--out", "unicode-digit-name.safetensors"]
+status.code = 0
+fs.sandbox = true

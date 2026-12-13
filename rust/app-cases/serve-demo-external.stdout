@@ -1,0 +1,4 @@
+== weightless serve ==
+DSV4.1-Flash EXL3 (MiaAI stack)
+boot: cd ~/miaai-v41-exl3 && PATH=$HOME/.local/bin:$PATH ./start.sh
+demo: boot skipped

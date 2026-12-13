@@ -1,0 +1,14 @@
+weightless dash — http://lane.test:8000/dash-busy · watching 0m · window 10s · [..]
+  lane  zai-org/GLM-4.5-Air-FP8 · ctx 128k
+
+  prefill     0.0 tok/s  now    0.0  peak    0.0  admitted 0.0 · cached —  ▁
+  decode      0.0 tok/s  now    0.0  peak    0.0  ▁
+
+  requests   running 21  waiting 5  ← QUEUED (KV full)  decode 0.0 tok/s/req
+  engine     steps 0.0/s   busy 100%   preempt 4 (+0.00/s)
+  kv cache   93% used of 375.0k tok    prefix hit —  lifetime 64%
+  ttft       p50 —  p90 —  mean —   lifetime 588ms (incl. queue wait)
+  spec dec   accept 66%   acc.len 2.97   draft 0.0 → accepted 0.0 tok/s   per-pos 42 33 23
+
+  done 2115  (abort 4, length 145, stop 1966)
+  tokens    prompt 29.4M   gen 4.6M   this dash: +0 prompt   +0 gen

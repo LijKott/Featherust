@@ -1,0 +1,8 @@
+  no-tensors.gguf
+  sha256 cfbbb6e699fddce726202efd9284b75a812e2d8f26f385dc8d1392f407065ee0
+  768 bytes, 0 direction tensors (0 total), 15 metadata keys
+  [FAIL] direction tensors -- none: a GLP file steers at least one layer
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

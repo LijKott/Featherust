@@ -1,0 +1,2 @@
+usage: weightless lane check [-h] name
+weightless lane check: error: the following arguments are required: name

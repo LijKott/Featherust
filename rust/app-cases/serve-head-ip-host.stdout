@@ -1,0 +1,8 @@
+== weightless serve ==
+Nemotron-3.5-Lightning TP=1 — single DGX Spark, NVFP4
+assets: skipped (--skip-assets)
+deploy: prepare tester@192.168.100.1:nemotron35-glp/ (repo-shaped: recipe + patches)
+deploy: sync serve script + env
+deploy: sync steering hotfix
+deploy: boot the container
+boot started

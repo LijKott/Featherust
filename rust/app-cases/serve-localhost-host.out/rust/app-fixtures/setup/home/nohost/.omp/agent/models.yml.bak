@@ -1,0 +1,3 @@
+providers:
+  other:
+    baseUrl: http://other.test:9000/v1

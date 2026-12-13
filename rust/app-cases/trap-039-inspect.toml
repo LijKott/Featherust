@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "日本語", "--json"]
+status.code = 1
+fs.sandbox = true

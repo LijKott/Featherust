@@ -1,0 +1,4 @@
+http GET http://LANE.test:8000/dash-a/metrics
+http GET http://LANE.test:8000/dash-a/metrics
+http GET http://LANE.test:8000/dash-a/v1/models
+http GET http://LANE.test:8000/dash-a/version

@@ -1,0 +1,9 @@
+  f16-mixed.gguf
+  sha256 104d685a4ffe6076389a283b23e44b8753dbfe593dc933da023eadf649bc995c
+  888 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] direction.2: dtype -- dtype 1, not F32 -- the contract is fp32 directions
+  stats: norm_min=+1.0000, norm_max=+1.0000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

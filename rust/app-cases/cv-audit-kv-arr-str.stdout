@@ -1,0 +1,6 @@
+  kv-arr-str.gguf
+  [FAIL] parse -- unsupported array element type 8 for 'glp.names'
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

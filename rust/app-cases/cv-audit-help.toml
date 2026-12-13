@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["audit", "--help"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,9 @@
+  rank2-not-ortho.gguf
+  sha256 909e3995548c2030239c3947a2942029a3940beba3d535a197b7638a50f01a85
+  992 bytes, 4 direction tensors (4 total), 15 metadata keys
+  [FAIL] rank-k basis orthonormal -- max |cos| 5.00e-01
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+1.0000, cos_prev_median=+1.0000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

@@ -1,0 +1,1 @@
+bench needs the served model id, but http://lane.test:8000/dash-nomodel/v1/models did not answer

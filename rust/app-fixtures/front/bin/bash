@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fake bash for the front-test cases: logs the argv weightless.py execs it with.
+echo "[fake bash] $*"
+exit 0

@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "héllo wörld", "--save-baseline"]
+status.code = 2
+fs.sandbox = true

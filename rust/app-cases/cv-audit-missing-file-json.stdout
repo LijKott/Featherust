@@ -1,0 +1,20 @@
+{
+  "file": "nope.gguf",
+  "path": "rust/app-fixtures/cv/nope.gguf",
+  "checks": [
+    {
+      "level": "FAIL",
+      "check": "parse",
+      "detail": "[Errno 2] No such file or directory: 'rust/app-fixtures/cv/nope.gguf'"
+    }
+  ],
+  "stats": {},
+  "verdict": {
+    "ok": false,
+    "fails": 1,
+    "warns": 0,
+    "statements": [
+      "the file does not parse as a bounds-checked GGUF v3; refuse it"
+    ]
+  }
+}

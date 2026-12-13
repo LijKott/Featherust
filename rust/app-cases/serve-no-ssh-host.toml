@@ -1,0 +1,15 @@
+bin.name = "weightless"
+args = ["serve", "1"]
+env.add.DEMO = ""
+env.add.DEMO_MODE = ""
+env.add.HF_TOKEN = "hf_fixture_token"
+env.add.HOME = "rust/app-fixtures/setup/home/relurl"
+env.add.NO_PROXY = ""
+env.add.PATH = "rust/app-fixtures/setup/bin:/usr/bin:/bin"
+env.add.USER = "tester"
+env.add.WEIGHTLESS_ROOT = "rust/app-fixtures/setup/root"
+env.add.WEIGHTLESS_SSH_KEY = ""
+env.add.no_proxy = ""
+status.code = 1
+fs.sandbox = true
+fs.remove = ["rust/app-fixtures/setup/root/lanes/anemll/.env.dsv4", "rust/app-fixtures/setup/root/lanes/anemll/.env.dsv4vx", "rust/app-fixtures/setup/root/lanes/dsv41/.env.dsv41", "rust/app-fixtures/setup/root/lanes/dsv4vl/.env.dsv4vl", "rust/app-fixtures/setup/root/lanes/glm53/.env.glm53", "rust/app-fixtures/setup/root/lanes/glm53tp2/.env.glm53tp2", "rust/app-fixtures/setup/root/lanes/inkling/.env.inkling", "rust/app-fixtures/setup/root/lanes/qwen38fn/.env.qwen38fn"]

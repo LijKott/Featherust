@@ -1,0 +1,10 @@
+usage: captain-vector audit [-h] [--json] [--expect-sha256 HEX] file
+
+positional arguments:
+  file                 control-vector GGUF
+
+options:
+  -h, --help           show this help message and exit
+  --json               machine-readable report instead of text
+  --expect-sha256 HEX  the publisher-announced file hash; a mismatch fails the
+                       audit

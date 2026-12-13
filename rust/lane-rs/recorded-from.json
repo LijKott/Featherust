@@ -1,0 +1,59 @@
+{
+  "unit": "weightless/scripts/lane.py",
+  "files": 1,
+  "fingerprint": "56f955a86eb7e6c2",
+  "file_sha256": {
+    "weightless/scripts/lane.py": "d591e918cac18261625a916e0716baeec6e00bc0bbcfe5fdcf947f5006c8e08b"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "US/Mountain"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "en_US.UTF-8"
+  },
+  "cases": 1128,
+  "cases_hash": "9e20fbac14c3dd1b",
+  "coverage": {
+    "lines": 244,
+    "reached": 118,
+    "files": [
+      {
+        "file": "weightless/scripts/lane.py",
+        "lines": 244,
+        "reached": 118,
+        "missed": "33-35, 37, 43, 49, 51-52, 87-88, 97-99, 101-118, 143-147, 149-153, 155, 159-163, 169, 187, 190, 194, 198, 225-247, 249-251, 253-257, 259-272, 277-283, 285-286, 290-308, 312"
+      }
+    ]
+  },
+  "generated": 1128,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "/home/lijkott/Documents/github/Featherust/rust/lane-rs",
+      "--count",
+      "0",
+      "--inputs",
+      "/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-inputs.jsonl"
+    ],
+    "cwd": "../../../../../../../tmp/claude-1000/s/487501644461/scratchpad/rec"
+  }
+}

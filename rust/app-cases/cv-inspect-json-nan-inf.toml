@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "rust/app-fixtures/cv/nan-inf.gguf", "--json"]
+status.code = 0
+fs.sandbox = true

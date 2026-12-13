@@ -525,7 +525,7 @@ fn has_py(
     has_inner(m, name).map_err(crate::error)
 }
 
-fn g_inner(m: Bound<'_, PyAny>, name: String, default: f64) -> Result<f64, String> {
+fn g_inner(m: Bound<'_, PyAny>, name: String, default: f64) -> Result<serde_json::Value, String> {
     let m: serde_json::Value = crate::pyconv::FromPy::from_py(&m)?;
     let out = port::g(m, name, default)?;
     Ok(out)
@@ -535,14 +535,21 @@ fn g_inner(m: Bound<'_, PyAny>, name: String, default: f64) -> Result<f64, Strin
 #[pyfunction]
 #[pyo3(name = "g", signature = (m, name, default=0.0))]
 fn g_py(
+    py: Python<'_>,
     m: Bound<'_, PyAny>,
     #[pyo3(from_py_with = crate::py_str::one_name)] name: String,
     default: f64,
-) -> PyResult<f64> {
-    g_inner(m, name, default).map_err(crate::error)
+) -> PyResult<Py<PyAny>> {
+    g_inner(m, name, default)
+        .map_err(crate::error)
+        .and_then(|v| crate::pyconv::ToPy::into_py(v, py))
 }
 
-fn gmean_inner(m: Bound<'_, PyAny>, name: String, default: f64) -> Result<f64, String> {
+fn gmean_inner(
+    m: Bound<'_, PyAny>,
+    name: String,
+    default: f64,
+) -> Result<serde_json::Value, String> {
     let m: serde_json::Value = crate::pyconv::FromPy::from_py(&m)?;
     let out = port::gmean(m, name, default)?;
     Ok(out)
@@ -552,11 +559,14 @@ fn gmean_inner(m: Bound<'_, PyAny>, name: String, default: f64) -> Result<f64, S
 #[pyfunction]
 #[pyo3(name = "gmean", signature = (m, name, default=0.0))]
 fn gmean_py(
+    py: Python<'_>,
     m: Bound<'_, PyAny>,
     #[pyo3(from_py_with = crate::py_str::one_name)] name: String,
     default: f64,
-) -> PyResult<f64> {
-    gmean_inner(m, name, default).map_err(crate::error)
+) -> PyResult<Py<PyAny>> {
+    gmean_inner(m, name, default)
+        .map_err(crate::error)
+        .and_then(|v| crate::pyconv::ToPy::into_py(v, py))
 }
 
 fn label_inner(labels: String, key: String) -> Result<Option<String>, String> {
@@ -693,7 +703,8 @@ fn fmt_ctx_py(n: i64) -> PyResult<String> {
     fmt_ctx_inner(n).map_err(crate::error)
 }
 
-fn fmt_dur_inner(seconds: f64) -> Result<String, String> {
+fn fmt_dur_inner(seconds: Bound<'_, PyAny>) -> Result<String, String> {
+    let seconds: serde_json::Value = crate::pyconv::FromPy::from_py(&seconds)?;
     let out = port::fmt_dur(seconds)?;
     Ok(out)
 }
@@ -701,7 +712,7 @@ fn fmt_dur_inner(seconds: f64) -> Result<String, String> {
 /// `fmt_dur`.
 #[pyfunction]
 #[pyo3(name = "fmt_dur", signature = (seconds))]
-fn fmt_dur_py(seconds: f64) -> PyResult<String> {
+fn fmt_dur_py(seconds: Bound<'_, PyAny>) -> PyResult<String> {
     fmt_dur_inner(seconds).map_err(crate::error)
 }
 

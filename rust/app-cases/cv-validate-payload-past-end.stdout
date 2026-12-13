@@ -1,0 +1,1 @@
+  [FAIL] truncated GGUF: payload of tensor 'direction.1' needs 16 byte(s) at offset 4896, file is 816 bytes

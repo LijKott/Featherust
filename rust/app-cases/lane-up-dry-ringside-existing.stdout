@@ -1,0 +1,7 @@
+lane up: ringside-glm53 @ main [dry-run]
+  $ git -C home/.cache/weightless-lanes/ringside-glm53 fetch origin main && git checkout <pin> (existing checkout)
+  $ python3 -B launch/options/weightless/prepare.py --out home/.cache/weightless-lanes/ringside-glm53/.weightless
+[prepare] wrote home/.cache/weightless-lanes/ringside-glm53/.weightless/receipt.json
+  $ python3 fabric/preflight_tp4.py --rank 0
+  $ launch/up.sh --profile tp4 --site site.env --go
+dry-run: nothing executed

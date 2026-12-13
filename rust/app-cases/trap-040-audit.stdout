@@ -1,0 +1,20 @@
+{
+  "file": "\u65e5\u672c\u8a9e",
+  "path": "\u65e5\u672c\u8a9e",
+  "checks": [
+    {
+      "level": "FAIL",
+      "check": "parse",
+      "detail": "[Errno 2] No such file or directory: '\u65e5\u672c\u8a9e'"
+    }
+  ],
+  "stats": {},
+  "verdict": {
+    "ok": false,
+    "fails": 1,
+    "warns": 0,
+    "statements": [
+      "the file does not parse as a bounds-checked GGUF v3; refuse it"
+    ]
+  }
+}

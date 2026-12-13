@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "héllo wörld", "--model", "m", "--alpha", "2"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,6 @@
+  kv-type-bad.gguf
+  [FAIL] parse -- unsupported kv type 13 for 'glp.weird'
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

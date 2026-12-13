@@ -1,0 +1,435 @@
+{"name": "cv-validate-alpha-bad", "args": ["validate", "rust/app-fixtures/cv/alpha-bad.gguf"]}
+{"name": "cv-inspect-alpha-bad", "args": ["inspect", "rust/app-fixtures/cv/alpha-bad.gguf"]}
+{"name": "cv-audit-alpha-bad", "args": ["audit", "rust/app-fixtures/cv/alpha-bad.gguf"]}
+{"name": "cv-validate-alpha-high", "args": ["validate", "rust/app-fixtures/cv/alpha-high.gguf"]}
+{"name": "cv-inspect-alpha-high", "args": ["inspect", "rust/app-fixtures/cv/alpha-high.gguf"]}
+{"name": "cv-audit-alpha-high", "args": ["audit", "rust/app-fixtures/cv/alpha-high.gguf"]}
+{"name": "cv-validate-alpha-i64", "args": ["validate", "rust/app-fixtures/cv/alpha-i64.gguf"]}
+{"name": "cv-inspect-alpha-i64", "args": ["inspect", "rust/app-fixtures/cv/alpha-i64.gguf"]}
+{"name": "cv-audit-alpha-i64", "args": ["audit", "rust/app-fixtures/cv/alpha-i64.gguf"]}
+{"name": "cv-validate-alpha-inf", "args": ["validate", "rust/app-fixtures/cv/alpha-inf.gguf"]}
+{"name": "cv-inspect-alpha-inf", "args": ["inspect", "rust/app-fixtures/cv/alpha-inf.gguf"]}
+{"name": "cv-audit-alpha-inf", "args": ["audit", "rust/app-fixtures/cv/alpha-inf.gguf"]}
+{"name": "cv-validate-alpha-nan", "args": ["validate", "rust/app-fixtures/cv/alpha-nan.gguf"]}
+{"name": "cv-inspect-alpha-nan", "args": ["inspect", "rust/app-fixtures/cv/alpha-nan.gguf"]}
+{"name": "cv-audit-alpha-nan", "args": ["audit", "rust/app-fixtures/cv/alpha-nan.gguf"]}
+{"name": "cv-validate-alpha-neg", "args": ["validate", "rust/app-fixtures/cv/alpha-neg.gguf"]}
+{"name": "cv-inspect-alpha-neg", "args": ["inspect", "rust/app-fixtures/cv/alpha-neg.gguf"]}
+{"name": "cv-audit-alpha-neg", "args": ["audit", "rust/app-fixtures/cv/alpha-neg.gguf"]}
+{"name": "cv-validate-alpha-str", "args": ["validate", "rust/app-fixtures/cv/alpha-str.gguf"]}
+{"name": "cv-inspect-alpha-str", "args": ["inspect", "rust/app-fixtures/cv/alpha-str.gguf"]}
+{"name": "cv-audit-alpha-str", "args": ["audit", "rust/app-fixtures/cv/alpha-str.gguf"]}
+{"name": "cv-validate-audit-dup-key", "args": ["validate", "rust/app-fixtures/cv/audit-dup-key.gguf"]}
+{"name": "cv-inspect-audit-dup-key", "args": ["inspect", "rust/app-fixtures/cv/audit-dup-key.gguf"]}
+{"name": "cv-audit-audit-dup-key", "args": ["audit", "rust/app-fixtures/cv/audit-dup-key.gguf"]}
+{"name": "cv-validate-audit-empty-width", "args": ["validate", "rust/app-fixtures/cv/audit-empty-width.gguf"]}
+{"name": "cv-inspect-audit-empty-width", "args": ["inspect", "rust/app-fixtures/cv/audit-empty-width.gguf"]}
+{"name": "cv-audit-audit-empty-width", "args": ["audit", "rust/app-fixtures/cv/audit-empty-width.gguf"]}
+{"name": "cv-validate-audit-gap", "args": ["validate", "rust/app-fixtures/cv/audit-gap.gguf"]}
+{"name": "cv-inspect-audit-gap", "args": ["inspect", "rust/app-fixtures/cv/audit-gap.gguf"]}
+{"name": "cv-audit-audit-gap", "args": ["audit", "rust/app-fixtures/cv/audit-gap.gguf"]}
+{"name": "cv-validate-audit-negative-cos", "args": ["validate", "rust/app-fixtures/cv/audit-negative-cos.gguf"]}
+{"name": "cv-inspect-audit-negative-cos", "args": ["inspect", "rust/app-fixtures/cv/audit-negative-cos.gguf"]}
+{"name": "cv-audit-audit-negative-cos", "args": ["audit", "rust/app-fixtures/cv/audit-negative-cos.gguf"]}
+{"name": "cv-validate-audit-overlap", "args": ["validate", "rust/app-fixtures/cv/audit-overlap.gguf"]}
+{"name": "cv-inspect-audit-overlap", "args": ["inspect", "rust/app-fixtures/cv/audit-overlap.gguf"]}
+{"name": "cv-audit-audit-overlap", "args": ["audit", "rust/app-fixtures/cv/audit-overlap.gguf"]}
+{"name": "cv-validate-audit-spiky", "args": ["validate", "rust/app-fixtures/cv/audit-spiky.gguf"]}
+{"name": "cv-inspect-audit-spiky", "args": ["inspect", "rust/app-fixtures/cv/audit-spiky.gguf"]}
+{"name": "cv-audit-audit-spiky", "args": ["audit", "rust/app-fixtures/cv/audit-spiky.gguf"]}
+{"name": "cv-validate-audit-trailing", "args": ["validate", "rust/app-fixtures/cv/audit-trailing.gguf"]}
+{"name": "cv-inspect-audit-trailing", "args": ["inspect", "rust/app-fixtures/cv/audit-trailing.gguf"]}
+{"name": "cv-audit-audit-trailing", "args": ["audit", "rust/app-fixtures/cv/audit-trailing.gguf"]}
+{"name": "cv-validate-audit-unknown-key", "args": ["validate", "rust/app-fixtures/cv/audit-unknown-key.gguf"]}
+{"name": "cv-inspect-audit-unknown-key", "args": ["inspect", "rust/app-fixtures/cv/audit-unknown-key.gguf"]}
+{"name": "cv-audit-audit-unknown-key", "args": ["audit", "rust/app-fixtures/cv/audit-unknown-key.gguf"]}
+{"name": "cv-validate-audit-urlish", "args": ["validate", "rust/app-fixtures/cv/audit-urlish.gguf"]}
+{"name": "cv-inspect-audit-urlish", "args": ["inspect", "rust/app-fixtures/cv/audit-urlish.gguf"]}
+{"name": "cv-audit-audit-urlish", "args": ["audit", "rust/app-fixtures/cv/audit-urlish.gguf"]}
+{"name": "cv-validate-bad-utf8-key", "args": ["validate", "rust/app-fixtures/cv/bad-utf8-key.gguf"]}
+{"name": "cv-inspect-bad-utf8-key", "args": ["inspect", "rust/app-fixtures/cv/bad-utf8-key.gguf"]}
+{"name": "cv-audit-bad-utf8-key", "args": ["audit", "rust/app-fixtures/cv/bad-utf8-key.gguf"]}
+{"name": "cv-validate-bad-utf8-name", "args": ["validate", "rust/app-fixtures/cv/bad-utf8-name.gguf"]}
+{"name": "cv-inspect-bad-utf8-name", "args": ["inspect", "rust/app-fixtures/cv/bad-utf8-name.gguf"]}
+{"name": "cv-audit-bad-utf8-name", "args": ["audit", "rust/app-fixtures/cv/bad-utf8-name.gguf"]}
+{"name": "cv-validate-bad-utf8-value", "args": ["validate", "rust/app-fixtures/cv/bad-utf8-value.gguf"]}
+{"name": "cv-inspect-bad-utf8-value", "args": ["inspect", "rust/app-fixtures/cv/bad-utf8-value.gguf"]}
+{"name": "cv-audit-bad-utf8-value", "args": ["audit", "rust/app-fixtures/cv/bad-utf8-value.gguf"]}
+{"name": "cv-validate-count-lies", "args": ["validate", "rust/app-fixtures/cv/count-lies.gguf"]}
+{"name": "cv-inspect-count-lies", "args": ["inspect", "rust/app-fixtures/cv/count-lies.gguf"]}
+{"name": "cv-audit-count-lies", "args": ["audit", "rust/app-fixtures/cv/count-lies.gguf"]}
+{"name": "cv-validate-derived-bad", "args": ["validate", "rust/app-fixtures/cv/derived-bad.gguf"]}
+{"name": "cv-inspect-derived-bad", "args": ["inspect", "rust/app-fixtures/cv/derived-bad.gguf"]}
+{"name": "cv-audit-derived-bad", "args": ["audit", "rust/app-fixtures/cv/derived-bad.gguf"]}
+{"name": "cv-validate-dir-scales-bad", "args": ["validate", "rust/app-fixtures/cv/dir-scales-bad.gguf"]}
+{"name": "cv-inspect-dir-scales-bad", "args": ["inspect", "rust/app-fixtures/cv/dir-scales-bad.gguf"]}
+{"name": "cv-audit-dir-scales-bad", "args": ["audit", "rust/app-fixtures/cv/dir-scales-bad.gguf"]}
+{"name": "cv-validate-dir-scales-count", "args": ["validate", "rust/app-fixtures/cv/dir-scales-count.gguf"]}
+{"name": "cv-inspect-dir-scales-count", "args": ["inspect", "rust/app-fixtures/cv/dir-scales-count.gguf"]}
+{"name": "cv-audit-dir-scales-count", "args": ["audit", "rust/app-fixtures/cv/dir-scales-count.gguf"]}
+{"name": "cv-validate-dose-nan", "args": ["validate", "rust/app-fixtures/cv/dose-nan.gguf"]}
+{"name": "cv-inspect-dose-nan", "args": ["inspect", "rust/app-fixtures/cv/dose-nan.gguf"]}
+{"name": "cv-audit-dose-nan", "args": ["audit", "rust/app-fixtures/cv/dose-nan.gguf"]}
+{"name": "cv-validate-dose-no-resid", "args": ["validate", "rust/app-fixtures/cv/dose-no-resid.gguf"]}
+{"name": "cv-inspect-dose-no-resid", "args": ["inspect", "rust/app-fixtures/cv/dose-no-resid.gguf"]}
+{"name": "cv-audit-dose-no-resid", "args": ["audit", "rust/app-fixtures/cv/dose-no-resid.gguf"]}
+{"name": "cv-validate-dose", "args": ["validate", "rust/app-fixtures/cv/dose.gguf"]}
+{"name": "cv-inspect-dose", "args": ["inspect", "rust/app-fixtures/cv/dose.gguf"]}
+{"name": "cv-audit-dose", "args": ["audit", "rust/app-fixtures/cv/dose.gguf"]}
+{"name": "cv-validate-dspark", "args": ["validate", "rust/app-fixtures/cv/dspark.gguf"]}
+{"name": "cv-inspect-dspark", "args": ["inspect", "rust/app-fixtures/cv/dspark.gguf"]}
+{"name": "cv-audit-dspark", "args": ["audit", "rust/app-fixtures/cv/dspark.gguf"]}
+{"name": "cv-validate-dtype-unknown-only", "args": ["validate", "rust/app-fixtures/cv/dtype-unknown-only.gguf"]}
+{"name": "cv-inspect-dtype-unknown-only", "args": ["inspect", "rust/app-fixtures/cv/dtype-unknown-only.gguf"]}
+{"name": "cv-audit-dtype-unknown-only", "args": ["audit", "rust/app-fixtures/cv/dtype-unknown-only.gguf"]}
+{"name": "cv-validate-empty", "args": ["validate", "rust/app-fixtures/cv/empty.gguf"]}
+{"name": "cv-inspect-empty", "args": ["inspect", "rust/app-fixtures/cv/empty.gguf"]}
+{"name": "cv-audit-empty", "args": ["audit", "rust/app-fixtures/cv/empty.gguf"]}
+{"name": "cv-validate-f16-mixed", "args": ["validate", "rust/app-fixtures/cv/f16-mixed.gguf"]}
+{"name": "cv-inspect-f16-mixed", "args": ["inspect", "rust/app-fixtures/cv/f16-mixed.gguf"]}
+{"name": "cv-audit-f16-mixed", "args": ["audit", "rust/app-fixtures/cv/f16-mixed.gguf"]}
+{"name": "cv-validate-f16-special", "args": ["validate", "rust/app-fixtures/cv/f16-special.gguf"]}
+{"name": "cv-inspect-f16-special", "args": ["inspect", "rust/app-fixtures/cv/f16-special.gguf"]}
+{"name": "cv-audit-f16-special", "args": ["audit", "rust/app-fixtures/cv/f16-special.gguf"]}
+{"name": "cv-validate-f16", "args": ["validate", "rust/app-fixtures/cv/f16.gguf"]}
+{"name": "cv-inspect-f16", "args": ["inspect", "rust/app-fixtures/cv/f16.gguf"]}
+{"name": "cv-audit-f16", "args": ["audit", "rust/app-fixtures/cv/f16.gguf"]}
+{"name": "cv-validate-gguf-v2", "args": ["validate", "rust/app-fixtures/cv/gguf-v2.gguf"]}
+{"name": "cv-inspect-gguf-v2", "args": ["inspect", "rust/app-fixtures/cv/gguf-v2.gguf"]}
+{"name": "cv-audit-gguf-v2", "args": ["audit", "rust/app-fixtures/cv/gguf-v2.gguf"]}
+{"name": "cv-validate-good-r1", "args": ["validate", "rust/app-fixtures/cv/good-r1.gguf"]}
+{"name": "cv-inspect-good-r1", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf"]}
+{"name": "cv-audit-good-r1", "args": ["audit", "rust/app-fixtures/cv/good-r1.gguf"]}
+{"name": "cv-validate-good-r2", "args": ["validate", "rust/app-fixtures/cv/good-r2.gguf"]}
+{"name": "cv-inspect-good-r2", "args": ["inspect", "rust/app-fixtures/cv/good-r2.gguf"]}
+{"name": "cv-audit-good-r2", "args": ["audit", "rust/app-fixtures/cv/good-r2.gguf"]}
+{"name": "cv-validate-good-r3-hc", "args": ["validate", "rust/app-fixtures/cv/good-r3-hc.gguf"]}
+{"name": "cv-inspect-good-r3-hc", "args": ["inspect", "rust/app-fixtures/cv/good-r3-hc.gguf"]}
+{"name": "cv-audit-good-r3-hc", "args": ["audit", "rust/app-fixtures/cv/good-r3-hc.gguf"]}
+{"name": "cv-validate-good-wide", "args": ["validate", "rust/app-fixtures/cv/good-wide.gguf"]}
+{"name": "cv-inspect-good-wide", "args": ["inspect", "rust/app-fixtures/cv/good-wide.gguf"]}
+{"name": "cv-audit-good-wide", "args": ["audit", "rust/app-fixtures/cv/good-wide.gguf"]}
+{"name": "cv-validate-hc-v1", "args": ["validate", "rust/app-fixtures/cv/hc-v1.gguf"]}
+{"name": "cv-inspect-hc-v1", "args": ["inspect", "rust/app-fixtures/cv/hc-v1.gguf"]}
+{"name": "cv-audit-hc-v1", "args": ["audit", "rust/app-fixtures/cv/hc-v1.gguf"]}
+{"name": "cv-validate-hook-bad", "args": ["validate", "rust/app-fixtures/cv/hook-bad.gguf"]}
+{"name": "cv-inspect-hook-bad", "args": ["inspect", "rust/app-fixtures/cv/hook-bad.gguf"]}
+{"name": "cv-audit-hook-bad", "args": ["audit", "rust/app-fixtures/cv/hook-bad.gguf"]}
+{"name": "cv-validate-huge-dims", "args": ["validate", "rust/app-fixtures/cv/huge-dims.gguf"]}
+{"name": "cv-inspect-huge-dims", "args": ["inspect", "rust/app-fixtures/cv/huge-dims.gguf"]}
+{"name": "cv-audit-huge-dims", "args": ["audit", "rust/app-fixtures/cv/huge-dims.gguf"]}
+{"name": "cv-validate-huge-rank", "args": ["validate", "rust/app-fixtures/cv/huge-rank.gguf"]}
+{"name": "cv-inspect-huge-rank", "args": ["inspect", "rust/app-fixtures/cv/huge-rank.gguf"]}
+{"name": "cv-audit-huge-rank", "args": ["audit", "rust/app-fixtures/cv/huge-rank.gguf"]}
+{"name": "cv-validate-huge-string", "args": ["validate", "rust/app-fixtures/cv/huge-string.gguf"]}
+{"name": "cv-inspect-huge-string", "args": ["inspect", "rust/app-fixtures/cv/huge-string.gguf"]}
+{"name": "cv-audit-huge-string", "args": ["audit", "rust/app-fixtures/cv/huge-string.gguf"]}
+{"name": "cv-validate-huge", "args": ["validate", "rust/app-fixtures/cv/huge.gguf"]}
+{"name": "cv-inspect-huge", "args": ["inspect", "rust/app-fixtures/cv/huge.gguf"]}
+{"name": "cv-audit-huge", "args": ["audit", "rust/app-fixtures/cv/huge.gguf"]}
+{"name": "cv-validate-kv-arr-str", "args": ["validate", "rust/app-fixtures/cv/kv-arr-str.gguf"]}
+{"name": "cv-inspect-kv-arr-str", "args": ["inspect", "rust/app-fixtures/cv/kv-arr-str.gguf"]}
+{"name": "cv-audit-kv-arr-str", "args": ["audit", "rust/app-fixtures/cv/kv-arr-str.gguf"]}
+{"name": "cv-validate-kv-arr-trunc", "args": ["validate", "rust/app-fixtures/cv/kv-arr-trunc.gguf"]}
+{"name": "cv-inspect-kv-arr-trunc", "args": ["inspect", "rust/app-fixtures/cv/kv-arr-trunc.gguf"]}
+{"name": "cv-audit-kv-arr-trunc", "args": ["audit", "rust/app-fixtures/cv/kv-arr-trunc.gguf"]}
+{"name": "cv-validate-kv-type-bad", "args": ["validate", "rust/app-fixtures/cv/kv-type-bad.gguf"]}
+{"name": "cv-inspect-kv-type-bad", "args": ["inspect", "rust/app-fixtures/cv/kv-type-bad.gguf"]}
+{"name": "cv-audit-kv-type-bad", "args": ["audit", "rust/app-fixtures/cv/kv-type-bad.gguf"]}
+{"name": "cv-validate-kv-type-u8", "args": ["validate", "rust/app-fixtures/cv/kv-type-u8.gguf"]}
+{"name": "cv-inspect-kv-type-u8", "args": ["inspect", "rust/app-fixtures/cv/kv-type-u8.gguf"]}
+{"name": "cv-audit-kv-type-u8", "args": ["audit", "rust/app-fixtures/cv/kv-type-u8.gguf"]}
+{"name": "cv-validate-kv-types", "args": ["validate", "rust/app-fixtures/cv/kv-types.gguf"]}
+{"name": "cv-inspect-kv-types", "args": ["inspect", "rust/app-fixtures/cv/kv-types.gguf"]}
+{"name": "cv-audit-kv-types", "args": ["audit", "rust/app-fixtures/cv/kv-types.gguf"]}
+{"name": "cv-validate-layer-scales-bad", "args": ["validate", "rust/app-fixtures/cv/layer-scales-bad.gguf"]}
+{"name": "cv-inspect-layer-scales-bad", "args": ["inspect", "rust/app-fixtures/cv/layer-scales-bad.gguf"]}
+{"name": "cv-audit-layer-scales-bad", "args": ["audit", "rust/app-fixtures/cv/layer-scales-bad.gguf"]}
+{"name": "cv-validate-layer-scales-int-bad", "args": ["validate", "rust/app-fixtures/cv/layer-scales-int-bad.gguf"]}
+{"name": "cv-inspect-layer-scales-int-bad", "args": ["inspect", "rust/app-fixtures/cv/layer-scales-int-bad.gguf"]}
+{"name": "cv-audit-layer-scales-int-bad", "args": ["audit", "rust/app-fixtures/cv/layer-scales-int-bad.gguf"]}
+{"name": "cv-validate-layer0", "args": ["validate", "rust/app-fixtures/cv/layer0.gguf"]}
+{"name": "cv-inspect-layer0", "args": ["inspect", "rust/app-fixtures/cv/layer0.gguf"]}
+{"name": "cv-audit-layer0", "args": ["audit", "rust/app-fixtures/cv/layer0.gguf"]}
+{"name": "cv-validate-layers-mismatch", "args": ["validate", "rust/app-fixtures/cv/layers-mismatch.gguf"]}
+{"name": "cv-inspect-layers-mismatch", "args": ["inspect", "rust/app-fixtures/cv/layers-mismatch.gguf"]}
+{"name": "cv-audit-layers-mismatch", "args": ["audit", "rust/app-fixtures/cv/layers-mismatch.gguf"]}
+{"name": "cv-validate-layers-trailing-comma", "args": ["validate", "rust/app-fixtures/cv/layers-trailing-comma.gguf"]}
+{"name": "cv-inspect-layers-trailing-comma", "args": ["inspect", "rust/app-fixtures/cv/layers-trailing-comma.gguf"]}
+{"name": "cv-audit-layers-trailing-comma", "args": ["audit", "rust/app-fixtures/cv/layers-trailing-comma.gguf"]}
+{"name": "cv-validate-legacy-dose", "args": ["validate", "rust/app-fixtures/cv/legacy-dose.gguf"]}
+{"name": "cv-inspect-legacy-dose", "args": ["inspect", "rust/app-fixtures/cv/legacy-dose.gguf"]}
+{"name": "cv-audit-legacy-dose", "args": ["audit", "rust/app-fixtures/cv/legacy-dose.gguf"]}
+{"name": "cv-validate-legacy", "args": ["validate", "rust/app-fixtures/cv/legacy.gguf"]}
+{"name": "cv-inspect-legacy", "args": ["inspect", "rust/app-fixtures/cv/legacy.gguf"]}
+{"name": "cv-audit-legacy", "args": ["audit", "rust/app-fixtures/cv/legacy.gguf"]}
+{"name": "cv-validate-long-contrast", "args": ["validate", "rust/app-fixtures/cv/long-contrast.gguf"]}
+{"name": "cv-inspect-long-contrast", "args": ["inspect", "rust/app-fixtures/cv/long-contrast.gguf"]}
+{"name": "cv-audit-long-contrast", "args": ["audit", "rust/app-fixtures/cv/long-contrast.gguf"]}
+{"name": "cv-validate-magic-only", "args": ["validate", "rust/app-fixtures/cv/magic-only.gguf"]}
+{"name": "cv-inspect-magic-only", "args": ["inspect", "rust/app-fixtures/cv/magic-only.gguf"]}
+{"name": "cv-audit-magic-only", "args": ["audit", "rust/app-fixtures/cv/magic-only.gguf"]}
+{"name": "cv-validate-mode-add", "args": ["validate", "rust/app-fixtures/cv/mode-add.gguf"]}
+{"name": "cv-inspect-mode-add", "args": ["inspect", "rust/app-fixtures/cv/mode-add.gguf"]}
+{"name": "cv-audit-mode-add", "args": ["audit", "rust/app-fixtures/cv/mode-add.gguf"]}
+{"name": "cv-validate-mode-bad", "args": ["validate", "rust/app-fixtures/cv/mode-bad.gguf"]}
+{"name": "cv-inspect-mode-bad", "args": ["inspect", "rust/app-fixtures/cv/mode-bad.gguf"]}
+{"name": "cv-audit-mode-bad", "args": ["audit", "rust/app-fixtures/cv/mode-bad.gguf"]}
+{"name": "cv-validate-mode-int", "args": ["validate", "rust/app-fixtures/cv/mode-int.gguf"]}
+{"name": "cv-inspect-mode-int", "args": ["inspect", "rust/app-fixtures/cv/mode-int.gguf"]}
+{"name": "cv-audit-mode-int", "args": ["audit", "rust/app-fixtures/cv/mode-int.gguf"]}
+{"name": "cv-validate-nan-inf", "args": ["validate", "rust/app-fixtures/cv/nan-inf.gguf"]}
+{"name": "cv-inspect-nan-inf", "args": ["inspect", "rust/app-fixtures/cv/nan-inf.gguf"]}
+{"name": "cv-audit-nan-inf", "args": ["audit", "rust/app-fixtures/cv/nan-inf.gguf"]}
+{"name": "cv-validate-no-derived", "args": ["validate", "rust/app-fixtures/cv/no-derived.gguf"]}
+{"name": "cv-inspect-no-derived", "args": ["inspect", "rust/app-fixtures/cv/no-derived.gguf"]}
+{"name": "cv-audit-no-derived", "args": ["audit", "rust/app-fixtures/cv/no-derived.gguf"]}
+{"name": "cv-validate-no-hook", "args": ["validate", "rust/app-fixtures/cv/no-hook.gguf"]}
+{"name": "cv-inspect-no-hook", "args": ["inspect", "rust/app-fixtures/cv/no-hook.gguf"]}
+{"name": "cv-audit-no-hook", "args": ["audit", "rust/app-fixtures/cv/no-hook.gguf"]}
+{"name": "cv-validate-no-provenance", "args": ["validate", "rust/app-fixtures/cv/no-provenance.gguf"]}
+{"name": "cv-inspect-no-provenance", "args": ["inspect", "rust/app-fixtures/cv/no-provenance.gguf"]}
+{"name": "cv-audit-no-provenance", "args": ["audit", "rust/app-fixtures/cv/no-provenance.gguf"]}
+{"name": "cv-validate-no-tensors", "args": ["validate", "rust/app-fixtures/cv/no-tensors.gguf"]}
+{"name": "cv-inspect-no-tensors", "args": ["inspect", "rust/app-fixtures/cv/no-tensors.gguf"]}
+{"name": "cv-audit-no-tensors", "args": ["audit", "rust/app-fixtures/cv/no-tensors.gguf"]}
+{"name": "cv-validate-not-gguf", "args": ["validate", "rust/app-fixtures/cv/not-gguf.gguf"]}
+{"name": "cv-inspect-not-gguf", "args": ["inspect", "rust/app-fixtures/cv/not-gguf.gguf"]}
+{"name": "cv-audit-not-gguf", "args": ["audit", "rust/app-fixtures/cv/not-gguf.gguf"]}
+{"name": "cv-validate-not-unit", "args": ["validate", "rust/app-fixtures/cv/not-unit.gguf"]}
+{"name": "cv-inspect-not-unit", "args": ["inspect", "rust/app-fixtures/cv/not-unit.gguf"]}
+{"name": "cv-audit-not-unit", "args": ["audit", "rust/app-fixtures/cv/not-unit.gguf"]}
+{"name": "cv-validate-only-foreign-tensors", "args": ["validate", "rust/app-fixtures/cv/only-foreign-tensors.gguf"]}
+{"name": "cv-inspect-only-foreign-tensors", "args": ["inspect", "rust/app-fixtures/cv/only-foreign-tensors.gguf"]}
+{"name": "cv-audit-only-foreign-tensors", "args": ["audit", "rust/app-fixtures/cv/only-foreign-tensors.gguf"]}
+{"name": "cv-validate-payload-past-end", "args": ["validate", "rust/app-fixtures/cv/payload-past-end.gguf"]}
+{"name": "cv-inspect-payload-past-end", "args": ["inspect", "rust/app-fixtures/cv/payload-past-end.gguf"]}
+{"name": "cv-audit-payload-past-end", "args": ["audit", "rust/app-fixtures/cv/payload-past-end.gguf"]}
+{"name": "cv-validate-pin-long", "args": ["validate", "rust/app-fixtures/cv/pin-long.gguf"]}
+{"name": "cv-inspect-pin-long", "args": ["inspect", "rust/app-fixtures/cv/pin-long.gguf"]}
+{"name": "cv-audit-pin-long", "args": ["audit", "rust/app-fixtures/cv/pin-long.gguf"]}
+{"name": "cv-validate-pin-short", "args": ["validate", "rust/app-fixtures/cv/pin-short.gguf"]}
+{"name": "cv-inspect-pin-short", "args": ["inspect", "rust/app-fixtures/cv/pin-short.gguf"]}
+{"name": "cv-audit-pin-short", "args": ["audit", "rust/app-fixtures/cv/pin-short.gguf"]}
+{"name": "cv-validate-pin-upper", "args": ["validate", "rust/app-fixtures/cv/pin-upper.gguf"]}
+{"name": "cv-inspect-pin-upper", "args": ["inspect", "rust/app-fixtures/cv/pin-upper.gguf"]}
+{"name": "cv-audit-pin-upper", "args": ["audit", "rust/app-fixtures/cv/pin-upper.gguf"]}
+{"name": "cv-validate-project-missing", "args": ["validate", "rust/app-fixtures/cv/project-missing.gguf"]}
+{"name": "cv-inspect-project-missing", "args": ["inspect", "rust/app-fixtures/cv/project-missing.gguf"]}
+{"name": "cv-audit-project-missing", "args": ["audit", "rust/app-fixtures/cv/project-missing.gguf"]}
+{"name": "cv-validate-q4-dtype", "args": ["validate", "rust/app-fixtures/cv/q4-dtype.gguf"]}
+{"name": "cv-inspect-q4-dtype", "args": ["inspect", "rust/app-fixtures/cv/q4-dtype.gguf"]}
+{"name": "cv-audit-q4-dtype", "args": ["audit", "rust/app-fixtures/cv/q4-dtype.gguf"]}
+{"name": "cv-validate-rank-count-mismatch", "args": ["validate", "rust/app-fixtures/cv/rank-count-mismatch.gguf"]}
+{"name": "cv-inspect-rank-count-mismatch", "args": ["inspect", "rust/app-fixtures/cv/rank-count-mismatch.gguf"]}
+{"name": "cv-audit-rank-count-mismatch", "args": ["audit", "rust/app-fixtures/cv/rank-count-mismatch.gguf"]}
+{"name": "cv-validate-rank-f32", "args": ["validate", "rust/app-fixtures/cv/rank-f32.gguf"]}
+{"name": "cv-inspect-rank-f32", "args": ["inspect", "rust/app-fixtures/cv/rank-f32.gguf"]}
+{"name": "cv-audit-rank-f32", "args": ["audit", "rust/app-fixtures/cv/rank-f32.gguf"]}
+{"name": "cv-validate-rank-neg", "args": ["validate", "rust/app-fixtures/cv/rank-neg.gguf"]}
+{"name": "cv-inspect-rank-neg", "args": ["inspect", "rust/app-fixtures/cv/rank-neg.gguf"]}
+{"name": "cv-audit-rank-neg", "args": ["audit", "rust/app-fixtures/cv/rank-neg.gguf"]}
+{"name": "cv-validate-rank-str", "args": ["validate", "rust/app-fixtures/cv/rank-str.gguf"]}
+{"name": "cv-inspect-rank-str", "args": ["inspect", "rust/app-fixtures/cv/rank-str.gguf"]}
+{"name": "cv-audit-rank-str", "args": ["audit", "rust/app-fixtures/cv/rank-str.gguf"]}
+{"name": "cv-validate-rank-zero", "args": ["validate", "rust/app-fixtures/cv/rank-zero.gguf"]}
+{"name": "cv-inspect-rank-zero", "args": ["inspect", "rust/app-fixtures/cv/rank-zero.gguf"]}
+{"name": "cv-audit-rank-zero", "args": ["audit", "rust/app-fixtures/cv/rank-zero.gguf"]}
+{"name": "cv-validate-rank2-gap", "args": ["validate", "rust/app-fixtures/cv/rank2-gap.gguf"]}
+{"name": "cv-audit-rank2-gap", "args": ["audit", "rust/app-fixtures/cv/rank2-gap.gguf"]}
+{"name": "cv-validate-rank2-missing-d0", "args": ["validate", "rust/app-fixtures/cv/rank2-missing-d0.gguf"]}
+{"name": "cv-inspect-rank2-missing-d0", "args": ["inspect", "rust/app-fixtures/cv/rank2-missing-d0.gguf"]}
+{"name": "cv-audit-rank2-missing-d0", "args": ["audit", "rust/app-fixtures/cv/rank2-missing-d0.gguf"]}
+{"name": "cv-validate-rank2-no-ortho", "args": ["validate", "rust/app-fixtures/cv/rank2-no-ortho.gguf"]}
+{"name": "cv-inspect-rank2-no-ortho", "args": ["inspect", "rust/app-fixtures/cv/rank2-no-ortho.gguf"]}
+{"name": "cv-audit-rank2-no-ortho", "args": ["audit", "rust/app-fixtures/cv/rank2-no-ortho.gguf"]}
+{"name": "cv-validate-rank2-not-ortho", "args": ["validate", "rust/app-fixtures/cv/rank2-not-ortho.gguf"]}
+{"name": "cv-inspect-rank2-not-ortho", "args": ["inspect", "rust/app-fixtures/cv/rank2-not-ortho.gguf"]}
+{"name": "cv-audit-rank2-not-ortho", "args": ["audit", "rust/app-fixtures/cv/rank2-not-ortho.gguf"]}
+{"name": "cv-validate-rank2-uneven", "args": ["validate", "rust/app-fixtures/cv/rank2-uneven.gguf"]}
+{"name": "cv-audit-rank2-uneven", "args": ["audit", "rust/app-fixtures/cv/rank2-uneven.gguf"]}
+{"name": "cv-validate-rank2-v1", "args": ["validate", "rust/app-fixtures/cv/rank2-v1.gguf"]}
+{"name": "cv-inspect-rank2-v1", "args": ["inspect", "rust/app-fixtures/cv/rank2-v1.gguf"]}
+{"name": "cv-audit-rank2-v1", "args": ["audit", "rust/app-fixtures/cv/rank2-v1.gguf"]}
+{"name": "cv-validate-scales-python-syntax", "args": ["validate", "rust/app-fixtures/cv/scales-python-syntax.gguf"]}
+{"name": "cv-inspect-scales-python-syntax", "args": ["inspect", "rust/app-fixtures/cv/scales-python-syntax.gguf"]}
+{"name": "cv-audit-scales-python-syntax", "args": ["audit", "rust/app-fixtures/cv/scales-python-syntax.gguf"]}
+{"name": "cv-validate-scales-v1", "args": ["validate", "rust/app-fixtures/cv/scales-v1.gguf"]}
+{"name": "cv-inspect-scales-v1", "args": ["inspect", "rust/app-fixtures/cv/scales-v1.gguf"]}
+{"name": "cv-audit-scales-v1", "args": ["audit", "rust/app-fixtures/cv/scales-v1.gguf"]}
+{"name": "cv-validate-sha-right", "args": ["validate", "rust/app-fixtures/cv/sha-right.gguf"]}
+{"name": "cv-inspect-sha-right", "args": ["inspect", "rust/app-fixtures/cv/sha-right.gguf"]}
+{"name": "cv-audit-sha-right", "args": ["audit", "rust/app-fixtures/cv/sha-right.gguf"]}
+{"name": "cv-validate-sha-wrong", "args": ["validate", "rust/app-fixtures/cv/sha-wrong.gguf"]}
+{"name": "cv-inspect-sha-wrong", "args": ["inspect", "rust/app-fixtures/cv/sha-wrong.gguf"]}
+{"name": "cv-audit-sha-wrong", "args": ["audit", "rust/app-fixtures/cv/sha-wrong.gguf"]}
+{"name": "cv-inspect-shape-0d", "args": ["inspect", "rust/app-fixtures/cv/shape-0d.gguf"]}
+{"name": "cv-audit-shape-0d", "args": ["audit", "rust/app-fixtures/cv/shape-0d.gguf"]}
+{"name": "cv-validate-shape-2d", "args": ["validate", "rust/app-fixtures/cv/shape-2d.gguf"]}
+{"name": "cv-inspect-shape-2d", "args": ["inspect", "rust/app-fixtures/cv/shape-2d.gguf"]}
+{"name": "cv-audit-shape-2d", "args": ["audit", "rust/app-fixtures/cv/shape-2d.gguf"]}
+{"name": "cv-validate-spec-float", "args": ["validate", "rust/app-fixtures/cv/spec-float.gguf"]}
+{"name": "cv-inspect-spec-float", "args": ["inspect", "rust/app-fixtures/cv/spec-float.gguf"]}
+{"name": "cv-audit-spec-float", "args": ["audit", "rust/app-fixtures/cv/spec-float.gguf"]}
+{"name": "cv-validate-spec-v7", "args": ["validate", "rust/app-fixtures/cv/spec-v7.gguf"]}
+{"name": "cv-inspect-spec-v7", "args": ["inspect", "rust/app-fixtures/cv/spec-v7.gguf"]}
+{"name": "cv-audit-spec-v7", "args": ["audit", "rust/app-fixtures/cv/spec-v7.gguf"]}
+{"name": "cv-validate-spec-zero", "args": ["validate", "rust/app-fixtures/cv/spec-zero.gguf"]}
+{"name": "cv-inspect-spec-zero", "args": ["inspect", "rust/app-fixtures/cv/spec-zero.gguf"]}
+{"name": "cv-audit-spec-zero", "args": ["audit", "rust/app-fixtures/cv/spec-zero.gguf"]}
+{"name": "cv-validate-transferred", "args": ["validate", "rust/app-fixtures/cv/transferred.gguf"]}
+{"name": "cv-inspect-transferred", "args": ["inspect", "rust/app-fixtures/cv/transferred.gguf"]}
+{"name": "cv-audit-transferred", "args": ["audit", "rust/app-fixtures/cv/transferred.gguf"]}
+{"name": "cv-validate-trunc-header", "args": ["validate", "rust/app-fixtures/cv/trunc-header.gguf"]}
+{"name": "cv-inspect-trunc-header", "args": ["inspect", "rust/app-fixtures/cv/trunc-header.gguf"]}
+{"name": "cv-audit-trunc-header", "args": ["audit", "rust/app-fixtures/cv/trunc-header.gguf"]}
+{"name": "cv-validate-trunc-kv-key", "args": ["validate", "rust/app-fixtures/cv/trunc-kv-key.gguf"]}
+{"name": "cv-inspect-trunc-kv-key", "args": ["inspect", "rust/app-fixtures/cv/trunc-kv-key.gguf"]}
+{"name": "cv-audit-trunc-kv-key", "args": ["audit", "rust/app-fixtures/cv/trunc-kv-key.gguf"]}
+{"name": "cv-validate-trunc-kv-value", "args": ["validate", "rust/app-fixtures/cv/trunc-kv-value.gguf"]}
+{"name": "cv-inspect-trunc-kv-value", "args": ["inspect", "rust/app-fixtures/cv/trunc-kv-value.gguf"]}
+{"name": "cv-audit-trunc-kv-value", "args": ["audit", "rust/app-fixtures/cv/trunc-kv-value.gguf"]}
+{"name": "cv-validate-trunc-payload", "args": ["validate", "rust/app-fixtures/cv/trunc-payload.gguf"]}
+{"name": "cv-inspect-trunc-payload", "args": ["inspect", "rust/app-fixtures/cv/trunc-payload.gguf"]}
+{"name": "cv-audit-trunc-payload", "args": ["audit", "rust/app-fixtures/cv/trunc-payload.gguf"]}
+{"name": "cv-validate-trunc-tensor-info", "args": ["validate", "rust/app-fixtures/cv/trunc-tensor-info.gguf"]}
+{"name": "cv-inspect-trunc-tensor-info", "args": ["inspect", "rust/app-fixtures/cv/trunc-tensor-info.gguf"]}
+{"name": "cv-audit-trunc-tensor-info", "args": ["audit", "rust/app-fixtures/cv/trunc-tensor-info.gguf"]}
+{"name": "cv-validate-unexpected-tensor", "args": ["validate", "rust/app-fixtures/cv/unexpected-tensor.gguf"]}
+{"name": "cv-inspect-unexpected-tensor", "args": ["inspect", "rust/app-fixtures/cv/unexpected-tensor.gguf"]}
+{"name": "cv-audit-unexpected-tensor", "args": ["audit", "rust/app-fixtures/cv/unexpected-tensor.gguf"]}
+{"name": "cv-validate-unicode-digit-name", "args": ["validate", "rust/app-fixtures/cv/unicode-digit-name.gguf"]}
+{"name": "cv-inspect-unicode-digit-name", "args": ["inspect", "rust/app-fixtures/cv/unicode-digit-name.gguf"]}
+{"name": "cv-audit-unicode-digit-name", "args": ["audit", "rust/app-fixtures/cv/unicode-digit-name.gguf"]}
+{"name": "cv-validate-unicode", "args": ["validate", "rust/app-fixtures/cv/unicode.gguf"]}
+{"name": "cv-inspect-unicode", "args": ["inspect", "rust/app-fixtures/cv/unicode.gguf"]}
+{"name": "cv-audit-unicode", "args": ["audit", "rust/app-fixtures/cv/unicode.gguf"]}
+{"name": "cv-validate-width-mismatch", "args": ["validate", "rust/app-fixtures/cv/width-mismatch.gguf"]}
+{"name": "cv-inspect-width-mismatch", "args": ["inspect", "rust/app-fixtures/cv/width-mismatch.gguf"]}
+{"name": "cv-audit-width-mismatch", "args": ["audit", "rust/app-fixtures/cv/width-mismatch.gguf"]}
+{"name": "cv-inspect-json-good-r1", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf", "--json"]}
+{"name": "cv-audit-json-good-r1", "args": ["audit", "rust/app-fixtures/cv/good-r1.gguf", "--json"]}
+{"name": "cv-inspect-json-good-wide", "args": ["inspect", "rust/app-fixtures/cv/good-wide.gguf", "--json"]}
+{"name": "cv-audit-json-good-wide", "args": ["audit", "rust/app-fixtures/cv/good-wide.gguf", "--json"]}
+{"name": "cv-inspect-json-good-r2", "args": ["inspect", "rust/app-fixtures/cv/good-r2.gguf", "--json"]}
+{"name": "cv-audit-json-good-r2", "args": ["audit", "rust/app-fixtures/cv/good-r2.gguf", "--json"]}
+{"name": "cv-inspect-json-good-r3-hc", "args": ["inspect", "rust/app-fixtures/cv/good-r3-hc.gguf", "--json"]}
+{"name": "cv-audit-json-good-r3-hc", "args": ["audit", "rust/app-fixtures/cv/good-r3-hc.gguf", "--json"]}
+{"name": "cv-inspect-json-kv-types", "args": ["inspect", "rust/app-fixtures/cv/kv-types.gguf", "--json"]}
+{"name": "cv-audit-json-kv-types", "args": ["audit", "rust/app-fixtures/cv/kv-types.gguf", "--json"]}
+{"name": "cv-inspect-json-unicode", "args": ["inspect", "rust/app-fixtures/cv/unicode.gguf", "--json"]}
+{"name": "cv-audit-json-unicode", "args": ["audit", "rust/app-fixtures/cv/unicode.gguf", "--json"]}
+{"name": "cv-inspect-json-legacy", "args": ["inspect", "rust/app-fixtures/cv/legacy.gguf", "--json"]}
+{"name": "cv-audit-json-legacy", "args": ["audit", "rust/app-fixtures/cv/legacy.gguf", "--json"]}
+{"name": "cv-inspect-json-nan-inf", "args": ["inspect", "rust/app-fixtures/cv/nan-inf.gguf", "--json"]}
+{"name": "cv-audit-json-nan-inf", "args": ["audit", "rust/app-fixtures/cv/nan-inf.gguf", "--json"]}
+{"name": "cv-inspect-json-huge", "args": ["inspect", "rust/app-fixtures/cv/huge.gguf", "--json"]}
+{"name": "cv-audit-json-huge", "args": ["audit", "rust/app-fixtures/cv/huge.gguf", "--json"]}
+{"name": "cv-inspect-json-f16-special", "args": ["inspect", "rust/app-fixtures/cv/f16-special.gguf", "--json"]}
+{"name": "cv-audit-json-f16-special", "args": ["audit", "rust/app-fixtures/cv/f16-special.gguf", "--json"]}
+{"name": "cv-inspect-json-dose", "args": ["inspect", "rust/app-fixtures/cv/dose.gguf", "--json"]}
+{"name": "cv-audit-json-dose", "args": ["audit", "rust/app-fixtures/cv/dose.gguf", "--json"]}
+{"name": "cv-inspect-json-dose-nan", "args": ["inspect", "rust/app-fixtures/cv/dose-nan.gguf", "--json"]}
+{"name": "cv-audit-json-dose-nan", "args": ["audit", "rust/app-fixtures/cv/dose-nan.gguf", "--json"]}
+{"name": "cv-inspect-json-dose-no-resid", "args": ["inspect", "rust/app-fixtures/cv/dose-no-resid.gguf", "--json"]}
+{"name": "cv-audit-json-dose-no-resid", "args": ["audit", "rust/app-fixtures/cv/dose-no-resid.gguf", "--json"]}
+{"name": "cv-inspect-json-rank2-uneven", "args": ["inspect", "rust/app-fixtures/cv/rank2-uneven.gguf", "--json"]}
+{"name": "cv-audit-json-rank2-uneven", "args": ["audit", "rust/app-fixtures/cv/rank2-uneven.gguf", "--json"]}
+{"name": "cv-inspect-json-audit-gap", "args": ["inspect", "rust/app-fixtures/cv/audit-gap.gguf", "--json"]}
+{"name": "cv-audit-json-audit-gap", "args": ["audit", "rust/app-fixtures/cv/audit-gap.gguf", "--json"]}
+{"name": "cv-inspect-json-audit-urlish", "args": ["inspect", "rust/app-fixtures/cv/audit-urlish.gguf", "--json"]}
+{"name": "cv-audit-json-audit-urlish", "args": ["audit", "rust/app-fixtures/cv/audit-urlish.gguf", "--json"]}
+{"name": "cv-inspect-json-alpha-nan", "args": ["inspect", "rust/app-fixtures/cv/alpha-nan.gguf", "--json"]}
+{"name": "cv-audit-json-alpha-nan", "args": ["audit", "rust/app-fixtures/cv/alpha-nan.gguf", "--json"]}
+{"name": "cv-inspect-json-not-gguf", "args": ["inspect", "rust/app-fixtures/cv/not-gguf.gguf", "--json"]}
+{"name": "cv-audit-json-not-gguf", "args": ["audit", "rust/app-fixtures/cv/not-gguf.gguf", "--json"]}
+{"name": "cv-inspect-json-audit-empty-width", "args": ["inspect", "rust/app-fixtures/cv/audit-empty-width.gguf", "--json"]}
+{"name": "cv-audit-json-audit-empty-width", "args": ["audit", "rust/app-fixtures/cv/audit-empty-width.gguf", "--json"]}
+{"name": "cv-inspect-json-unicode-digit-name", "args": ["inspect", "rust/app-fixtures/cv/unicode-digit-name.gguf", "--json"]}
+{"name": "cv-audit-json-unicode-digit-name", "args": ["audit", "rust/app-fixtures/cv/unicode-digit-name.gguf", "--json"]}
+{"name": "cv-inspect-json-f16", "args": ["inspect", "rust/app-fixtures/cv/f16.gguf", "--json"]}
+{"name": "cv-audit-json-f16", "args": ["audit", "rust/app-fixtures/cv/f16.gguf", "--json"]}
+{"name": "cv-inspect-top0-good-wide", "args": ["inspect", "rust/app-fixtures/cv/good-wide.gguf", "--topk", "0"]}
+{"name": "cv-inspect-top200-good-wide", "args": ["inspect", "rust/app-fixtures/cv/good-wide.gguf", "--topk=200"]}
+{"name": "cv-inspect-top0-nan-inf", "args": ["inspect", "rust/app-fixtures/cv/nan-inf.gguf", "--topk", "0"]}
+{"name": "cv-inspect-top200-nan-inf", "args": ["inspect", "rust/app-fixtures/cv/nan-inf.gguf", "--topk=200"]}
+{"name": "cv-inspect-top0-good-r3-hc", "args": ["inspect", "rust/app-fixtures/cv/good-r3-hc.gguf", "--topk", "0"]}
+{"name": "cv-inspect-top200-good-r3-hc", "args": ["inspect", "rust/app-fixtures/cv/good-r3-hc.gguf", "--topk=200"]}
+{"name": "cv-inspect-topneg", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf", "--topk", "-2", "--json"]}
+{"name": "cv-inspect-top1-abbrev", "args": ["inspect", "--to", "1", "rust/app-fixtures/cv/good-r2.gguf"]}
+{"name": "cv-inspect-topk-bad", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf", "--topk", "x"]}
+{"name": "cv-inspect-topk-float", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf", "--topk", "1.5"]}
+{"name": "cv-inspect-topk-missing", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf", "--topk"]}
+{"name": "cv-inspect-no-file", "args": ["inspect"]}
+{"name": "cv-inspect-help", "args": ["inspect", "--help"]}
+{"name": "cv-inspect-h", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf", "-h"]}
+{"name": "cv-inspect-extra", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf", "extra"]}
+{"name": "cv-inspect-unknown-flag", "args": ["inspect", "rust/app-fixtures/cv/good-r1.gguf", "--bogus"]}
+{"name": "cv-inspect-missing-file", "args": ["inspect", "rust/app-fixtures/cv/nope.gguf"]}
+{"name": "cv-inspect-dir", "args": ["inspect", "rust/app-fixtures/cv"]}
+{"name": "cv-inspect-empty-path", "args": ["inspect", ""]}
+{"name": "cv-inspect-rank2-uneven-json", "args": ["inspect", "rust/app-fixtures/cv/rank2-uneven.gguf", "--json", "--topk", "1"]}
+{"name": "cv-export-good-r1", "args": ["export", "rust/app-fixtures/cv/good-r1.gguf", "--out", "good-r1.safetensors"]}
+{"name": "cv-export-good-wide", "args": ["export", "rust/app-fixtures/cv/good-wide.gguf", "--out", "good-wide.safetensors"]}
+{"name": "cv-export-good-r2", "args": ["export", "rust/app-fixtures/cv/good-r2.gguf", "--out", "good-r2.safetensors"]}
+{"name": "cv-export-good-r3-hc", "args": ["export", "rust/app-fixtures/cv/good-r3-hc.gguf", "--out", "good-r3-hc.safetensors"]}
+{"name": "cv-export-kv-types", "args": ["export", "rust/app-fixtures/cv/kv-types.gguf", "--out", "kv-types.safetensors"]}
+{"name": "cv-export-unicode", "args": ["export", "rust/app-fixtures/cv/unicode.gguf", "--out", "unicode.safetensors"]}
+{"name": "cv-export-unicode-digit-name", "args": ["export", "rust/app-fixtures/cv/unicode-digit-name.gguf", "--out", "unicode-digit-name.safetensors"]}
+{"name": "cv-export-nan-inf", "args": ["export", "rust/app-fixtures/cv/nan-inf.gguf", "--out", "nan-inf.safetensors"]}
+{"name": "cv-export-huge", "args": ["export", "rust/app-fixtures/cv/huge.gguf", "--out", "huge.safetensors"]}
+{"name": "cv-export-layer0", "args": ["export", "rust/app-fixtures/cv/layer0.gguf", "--out", "layer0.safetensors"]}
+{"name": "cv-export-audit-overlap", "args": ["export", "rust/app-fixtures/cv/audit-overlap.gguf", "--out", "audit-overlap.safetensors"]}
+{"name": "cv-export-sha-wrong", "args": ["export", "rust/app-fixtures/cv/sha-wrong.gguf", "--out", "sha-wrong.safetensors"]}
+{"name": "cv-export-legacy", "args": ["export", "rust/app-fixtures/cv/legacy.gguf", "--out", "legacy.safetensors"]}
+{"name": "cv-export-err-f16", "args": ["export", "rust/app-fixtures/cv/f16.gguf", "--out", "x.safetensors"]}
+{"name": "cv-export-err-shape-2d", "args": ["export", "rust/app-fixtures/cv/shape-2d.gguf", "--out", "x.safetensors"]}
+{"name": "cv-export-err-no-tensors", "args": ["export", "rust/app-fixtures/cv/no-tensors.gguf", "--out", "x.safetensors"]}
+{"name": "cv-export-err-only-foreign-tensors", "args": ["export", "rust/app-fixtures/cv/only-foreign-tensors.gguf", "--out", "x.safetensors"]}
+{"name": "cv-export-err-not-gguf", "args": ["export", "rust/app-fixtures/cv/not-gguf.gguf", "--out", "x.safetensors"]}
+{"name": "cv-export-err-trunc-payload", "args": ["export", "rust/app-fixtures/cv/trunc-payload.gguf", "--out", "x.safetensors"]}
+{"name": "cv-export-err-q4-dtype", "args": ["export", "rust/app-fixtures/cv/q4-dtype.gguf", "--out", "x.safetensors"]}
+{"name": "cv-export-no-out", "args": ["export", "rust/app-fixtures/cv/good-r1.gguf"]}
+{"name": "cv-export-no-args", "args": ["export"]}
+{"name": "cv-export-help", "args": ["export", "-h"]}
+{"name": "cv-export-out-eq", "args": ["export", "rust/app-fixtures/cv/good-r1.gguf", "--out=eq.safetensors"]}
+{"name": "cv-export-bad-dir", "args": ["export", "rust/app-fixtures/cv/good-r1.gguf", "--out", "no/such/dir/x.safetensors"]}
+{"name": "cv-export-missing", "args": ["export", "rust/app-fixtures/cv/nope.gguf", "--out", "x.safetensors"]}
+{"name": "cv-export-json-flag", "args": ["export", "rust/app-fixtures/cv/good-r1.gguf", "--out", "x.safetensors", "--json"]}
+{"name": "cv-audit-help", "args": ["audit", "--help"]}
+{"name": "cv-audit-no-file", "args": ["audit"]}
+{"name": "cv-audit-expect-wrong", "args": ["audit", "rust/app-fixtures/cv/good-r1.gguf", "--expect-sha256", "DEADBEEF"]}
+{"name": "cv-audit-sha-right-good-r1", "args": ["audit", "rust/app-fixtures/cv/good-r1.gguf", "--expect-sha256", "4694b74298c615fe89630ad766509bf097d0bc1d96d8ddffb3c02fba7e6b7a97"]}
+{"name": "cv-audit-sha-upper-good-r1", "args": ["audit", "rust/app-fixtures/cv/good-r1.gguf", "--expect-sha256=4694B74298C615FE89630AD766509BF097D0BC1D96D8DDFFB3C02FBA7E6B7A97", "--json"]}
+{"name": "cv-audit-sha-right-good-wide", "args": ["audit", "rust/app-fixtures/cv/good-wide.gguf", "--expect-sha256", "7ee50085e8ec97f38dcb5c0dc2ebc610b77a7afde7583a49c609b95e99113d8b"]}
+{"name": "cv-audit-sha-upper-good-wide", "args": ["audit", "rust/app-fixtures/cv/good-wide.gguf", "--expect-sha256=7EE50085E8EC97F38DCB5C0DC2EBC610B77A7AFDE7583A49C609B95E99113D8B", "--json"]}
+{"name": "cv-audit-sha-empty", "args": ["audit", "rust/app-fixtures/cv/good-r1.gguf", "--expect-sha256", ""]}
+{"name": "cv-audit-sha-missing-arg", "args": ["audit", "rust/app-fixtures/cv/good-r1.gguf", "--expect-sha256"]}
+{"name": "cv-audit-sha-abbrev", "args": ["audit", "rust/app-fixtures/cv/good-r2.gguf", "--exp", "00"]}
+{"name": "cv-audit-missing-file", "args": ["audit", "rust/app-fixtures/cv/nope.gguf"]}
+{"name": "cv-audit-missing-file-json", "args": ["audit", "rust/app-fixtures/cv/nope.gguf", "--json"]}
+{"name": "cv-audit-topk-flag", "args": ["audit", "rust/app-fixtures/cv/good-r1.gguf", "--topk", "3"]}
+{"name": "cv-validate-no-args", "args": ["validate"]}
+{"name": "cv-validate-h-after", "args": ["validate", "rust/app-fixtures/cv/good-r1.gguf", "-h"]}
+{"name": "cv-validate-help-abbrev", "args": ["validate", "--he"]}
+{"name": "cv-validate-two-files", "args": ["validate", "rust/app-fixtures/cv/good-r1.gguf", "rust/app-fixtures/cv/good-r2.gguf"]}
+{"name": "cv-validate-empty-arg", "args": ["validate", ""]}
+{"name": "cv-validate-flag-as-file", "args": ["validate", "--model"]}
+{"name": "cv-validate-bad-int", "args": ["validate", "rust/app-fixtures/cv/good-r1.gguf", "--reps", "x"]}
+{"name": "cv-validate-bad-choice", "args": ["validate", "rust/app-fixtures/cv/good-r1.gguf", "--estimator", "pca"]}
+{"name": "cv-validate-extra-flags", "args": ["validate", "rust/app-fixtures/cv/good-r1.gguf", "--model", "m", "--alpha", "2"]}
+{"name": "cv-validate-abbrev-validate", "args": ["validate", "--va", "rust/app-fixtures/cv/good-r2.gguf"]}
+{"name": "cv-validate-missing", "args": ["validate", "rust/app-fixtures/cv/nope.gguf"]}
+{"name": "cv-validate-dir", "args": ["validate", "rust/app-fixtures/cv"]}
+{"name": "cv-validate-derive-no-torch", "args": ["validate", "", "--model", "m", "--harmful", "h", "--harmless", "b", "--out", "o"]}
+{"name": "cv-validate-derive-winsorize", "args": ["validate", "", "--model", "m", "--harmful", "h", "--harmless", "b", "--out", "o", "--winsorize", "1.5"]}
+{"name": "cv-validate-derive-missing-out", "args": ["validate", "", "--model", "m", "--harmful", "h", "--harmless", "b"]}
+{"name": "cv-bake-no-args", "args": ["bake"]}
+{"name": "cv-bake-help", "args": ["bake", "--help"]}
+{"name": "cv-bake-no-base", "args": ["bake", "rust/app-fixtures/cv/good-r1.gguf", "--out", "adapter"]}
+{"name": "cv-bake-no-out", "args": ["bake", "rust/app-fixtures/cv/good-r1.gguf", "--base", "org/Model"]}
+{"name": "cv-bake-no-torch", "args": ["bake", "rust/app-fixtures/cv/good-r1.gguf", "--base", "org/Model", "--out", "adapter"]}
+{"name": "cv-bake-all-flags", "args": ["bake", "rust/app-fixtures/cv/good-r2.gguf", "--base", "x", "--out", "d", "--alpha", "2.5", "--modules", "o_proj,down_proj", "--revision", "abc"]}
+{"name": "cv-bake-bad-alpha", "args": ["bake", "rust/app-fixtures/cv/good-r1.gguf", "--base", "x", "--out", "d", "--alpha", "strong"]}
+{"name": "cv-bake-missing-file-ok", "args": ["bake", "nope.gguf", "--base", "x", "--out", "d"]}
+{"name": "cv-bake-unknown", "args": ["bake", "rust/app-fixtures/cv/good-r1.gguf", "--base", "x", "--out", "d", "--bogus"]}

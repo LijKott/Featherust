@@ -1,0 +1,12 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+assets: download model weights: unsloth/Qwen3.8-27B-NVFP4
+assets: pull Docker image on head: ghcr.io/drowzeys/keys-vllm-027-gb10-qwen38:mtp3-20260813
+assets: stage mounted model directory on head: /home/tester/models-local-qwen38/Qwen3.8-27B-NVFP4
+assets: download Qwen LoRA adapter
+assets: package Qwen LoRA for the launcher
+deploy: prepare tester@lane.test:dspark-deploy/
+deploy: sync serve script + env
+deploy: sync steering hotfix
+deploy: boot the container
+boot started

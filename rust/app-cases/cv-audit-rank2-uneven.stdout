@@ -1,0 +1,10 @@
+  rank2-uneven.gguf
+  sha256 1a0a3836f3e2e177a7c45a66ae7da76aa0bb0e5ab86ed35684faf63dfd7db496
+  944 bytes, 3 direction tensors (3 total), 15 metadata keys
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+1.0000, cos_prev_median=+1.0000
+
+  every byte is accounted for: 3 direction tensors and 15 metadata keys over 944 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab…)
+  the mechanism is h <- h - alpha*(h.d)d per layer, applied unconditionally and identically to every token of every prompt: it cannot fire on a trigger phrase, a date, or a name -- an input-conditional backdoor does not fit in this format
+  what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately
+
+  verdict: AUDITABLE (0 FAIL, 0 WARN)

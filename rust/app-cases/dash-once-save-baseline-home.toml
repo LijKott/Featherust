@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-a", "--once", "--save-baseline", "--interval", "0.001"]
+env.add.HOME = "home"
+status.code = 0
+fs.sandbox = true

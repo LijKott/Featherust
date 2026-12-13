@@ -1,0 +1,4 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+park: park glm53 on lane.test
+parking FAILED: park glm53 on lane.test — switch aborted

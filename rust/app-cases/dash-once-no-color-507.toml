@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-a", "--once", "--interval", "0.001"]
+env.add.NO_COLOR = "1"
+status.code = 0
+fs.sandbox = true

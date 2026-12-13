@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["task", "rust/app-fixtures/task/journals/nope.jsonl"]
+env.add.HOME = "rust/app-fixtures/task/homes/absent"
+status.code = 1
+fs.sandbox = true

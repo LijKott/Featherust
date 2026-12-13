@@ -1,0 +1,39 @@
+usage: dash.py [-h] [--once] [--json] [--interval INTERVAL] [--window WINDOW]
+               [--timeout TIMEOUT] [--no-color] [--bench] [--wave N]
+               [--temperature TEMPERATURE] [--out FILE] [--save-baseline]
+               [--idle-timeout IDLE_TIMEOUT]
+               [--request-timeout REQUEST_TIMEOUT]
+               [url]
+
+Live terminal view of a vLLM lane.
+
+positional arguments:
+  url                   lane base URL (default: http://spark-4687.local:8888 —
+                        the rig's serving lane)
+
+options:
+  -h, --help            show this help message and exit
+  --once                print one snapshot and exit (two samples --interval
+                        apart, so rates are real)
+  --json                with --once: print the snapshot as JSON
+  --interval INTERVAL   refresh seconds (default: 5.0)
+  --window WINDOW       seconds behind every headline rate (default: 30.0)
+  --timeout TIMEOUT     request timeout seconds (default: 5.0)
+  --no-color            plain output (auto when piped or NO_COLOR is set)
+  --bench               active benchmark: warmup + 4 serial cases + a
+                        concurrency wave, every trial isolated by request
+                        counters (lane must be idle)
+  --wave N              concurrent requests in the bench wave (default: 6)
+  --temperature TEMPERATURE
+                        bench sampling temperature (default: 0.0 —
+                        reproducible)
+  --out FILE            bench report JSON (refuses to overwrite — preserve
+                        previous evidence)
+  --save-baseline       bless current rates (with --once) or bench results
+                        (with --bench) as this lane's baseline; later runs
+                        show base N.NNx ratios
+  --idle-timeout IDLE_TIMEOUT
+                        seconds --bench waits for an idle lane before failing
+                        (default: 30.0)
+  --request-timeout REQUEST_TIMEOUT
+                        per-request timeout for --bench (default: 600.0)

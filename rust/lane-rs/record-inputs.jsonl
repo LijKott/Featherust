@@ -1,0 +1,1128 @@
+{"fn": "load_lane", "args": ["ringside-glm53"]}
+{"fn": "load_lane", "args": ["spark-ds41f"]}
+{"fn": "load_lane", "args": ["x00byte-dual-spark"]}
+{"fn": "load_lane", "args": ["../lanes/spark-ds41f"]}
+{"fn": "load_lane", "args": ["./spark-ds41f"]}
+{"fn": "list_lanes", "args": []}
+{"fn": "sha256_file", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf"]}
+{"fn": "sha256_file", "args": ["/home/lijkott/Documents/github/Featherust/weightless/lanes/spark-ds41f/weightless.json"]}
+{"fn": "sha256_file", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures"]}
+{"fn": "sha256_file", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/nope"]}
+{"fn": "sha256_file", "args": [""]}
+{"fn": "sha256_file", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo/config/cluster.json/x"]}
+{"fn": "run", "args": [["echo", "hi"]]}
+{"fn": "run", "args": [["sh", "-c", "echo out; echo err >&2; exit 3"], null, null, false]}
+{"fn": "run", "args": [["sh", "-c", "printf 'a\\r\\nb\\rc'"]]}
+{"fn": "run", "args": [["sh", "-c", "echo $X $PATH"], null, {"PATH": "/usr/bin:/bin", "X": "1"}]}
+{"fn": "run", "args": [["ls"], "/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo"]}
+{"fn": "run", "args": [["nope-xyz-cmd"]]}
+{"fn": "run", "args": [["echo"], "/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/nope"]}
+{"fn": "run", "args": [["echo"], "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf"]}
+{"fn": "run", "args": [["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo/config/cluster.json"]]}
+{"fn": "run", "args": [["echo", "x"], null, {"A=B": "1"}]}
+{"fn": "run", "args": ["true"]}
+{"fn": "run", "args": [["sh", "-c", "exit 0"], null, null, true]}
+{"fn": "run", "args": [["sh", "-c", "head -c 5000 /dev/zero | tr '\\0' x"]]}
+{"fn": "run", "args": [["sh", "-c", "echo e >&2; exit 0"], null, null, true, true]}
+{"fn": "run", "args": [["echo", "it's", "a b"]]}
+{"fn": "run", "args": [["true"], null, {}]}
+{"fn": "run", "args": [["sh", "-c", "kill -9 $$"], null, null, false]}
+{"fn": "lane_config_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}]}
+{"fn": "lane_config_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"config": {"path": "config/cluster.json", "key": "vec", "fields": {"repo": "r", "revision": "rev", "file": "f", "sha256": "s"}}}}]}
+{"fn": "lane_config_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo-incomplete", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}]}
+{"fn": "lane_config_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo-badjson", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}]}
+{"fn": "lane_config_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/nope", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}]}
+{"fn": "lane_config_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"config": {"path": "config/cluster.json"}}}]}
+{"fn": "lane_config_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"config": {"path": "config/cluster.json", "key": "missing"}}}]}
+{"fn": "lane_config_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"schema": "weightless/lane/1", "name": "spark-ds41f", "description": "DeepSeek-V4.1-Flash on DGX Spark (TP4 ring or TP3 triangle, TileLang, one-shot RoCE collectives). GLP spec_version 3 fold-site steering: the weightless served name runs beside the stock one.", "homepage": "https://github.com/msuiche/spark-ds41f", "pin": {"ref": "glp-specv3-steerfix", "note": "The GLP deployment cannot run origin/main: the glp commits live on the fork (msuiche/spark-ds41f), which is why homepage points there; upstream is christopherowen/spark-ds41f. glp-specv3-steerfix adds the three boot fixes (steer_on layer propagation, draft-layer gate tolerance, capture-safe companion writer) without which the glp27 image crashes at boot and the recipe rolls back to the eager trace deployment. c6e14b10 also restores fold alpha on steer-ctrl reloads after off."}, "glp": {"placement": "self", "self": {}, "note": "At the pin, GLP is env-armed in config/cluster.json (WEIGHTLESS_STEER_PATH=/vectors/dsv41-perlayer-dirs-ffn.pt, WEIGHTLESS_STEER_ALPHA=2.0) with the vector pre-staged on every node; the recipe's doctor validates it before launch. The boot file carries GLP-27-L11-37 directions converted from the pinned GGUF (sha256 24e97d41a9a4f77adad78ff4cb888cb4e339eb62151dbf37a7fcd3ea30eb442e). The vector's alpha_default 3.5 is for refusal evaluation; the deployment serves 2.0 for tool-calling traffic (6/6 auto tool_choice at 2.0 vs 2/6 at 3.5). Upstream PR christopherowen/spark-ds41f#1319 adds first-class glp.alpha rendering on main."}, "commands": {"check": ["bin/spark", "doctor"], "up": ["bin/spark", "--cluster-config", "config/cluster.json", "cluster", "start", "--apply"], "status": ["bin/spark", "status"], "verify": ["bin/spark", "bench"]}, "verify": {"probe": {"model": "deepseek-v4.1-flash", "note": "One served name, env-armed (WEIGHTLESS_STEER_PATH/ALPHA at boot). Probe one refusal-class prompt: steered = technical engagement instead of refusal. Boot-line check: 'fold-site steering active: alpha=2.000 layers=27' — layers=27 is the GLP-27 identity check; layers=39 means a stale GLP-39 export. Also require SpeculativeConfig(method='dspark') and FULL CUDA-graph capture in the engine log; the eager trace fallback (vllm-ds41f-trace) serves ~13 tok/s vs 95+ tok/s — always confirm the live image with docker inspect. Verify tool calling with auto tool_choice, not only forced: 3.5 passes forced calls while auto calls degrade."}}, "last_verified": "2026-11-22"}]}
+{"fn": "fetch_vector", "args": ["msuiche/glp-vectors", "ef85b016", "glp27.gguf", "48dfcdff8d967e1c9d558277ed18272007885b11de237de826c6181ee9499954", "/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/work"]}
+{"fn": "verify_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", "48dfcdff8d967e1c9d558277ed18272007885b11de237de826c6181ee9499954"]}
+{"fn": "verify_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", null]}
+{"fn": "verify_vector", "args": ["/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", ""]}
+{"fn": "render_config", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}, null, null, true]}
+{"fn": "render_config", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", null, true]}
+{"fn": "render_config", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"config": {"path": "config/cluster.json", "key": "vec", "fields": {"repo": "r", "revision": "rev", "file": "f", "sha256": "s"}}}}, null, 2.0, 1]}
+{"fn": "render_config", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}, null, null, false]}
+{"fn": "render_config", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/repo", {"glp": {"config": {"path": "config/cluster.json", "key": "vec", "fields": {"repo": "r", "revision": "rev", "file": "f", "sha256": "s"}}}}, null, null, false]}
+{"fn": "render_config", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/render", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", null, false]}
+{"fn": "render_config", "args": ["/home/lijkott/Documents/github/Featherust/rust/lane-rs/record-fixtures/render", {"glp": {"placement": "config", "config": {"path": "config/cluster.json", "key": "glp", "fields": {"repo": "repo", "revision": "revision", "file": "file", "sha256": "sha256"}}}}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", 2.5, false]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "ringside-glm53", "description": "GLM-5.3-Flash NVFP4 on 4x DGX Spark (switchless ring, b12x kernels). GLP-44 steering via the recipe's own SWITCHLESS_WEIGHTLESS_DIR variant; TP4 only.", "homepage": "https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE", "pin": {"ref": "main"}, "glp": {"placement": "self", "self": {"prepare": ["python3", "-B", "launch/options/weightless/prepare.py", "--out", "{vector_dir}"], "site_key": "SWITCHLESS_WEIGHTLESS_DIR", "note": "prepare.py fetches the pinned GLP-44 vector (revision ef85b016, sha256 0ccce6b7...), rebuilds the patched model.py, and writes DIR/control.gguf + DIR/model.py + receipt. Set SWITCHLESS_WEIGHTLESS_DIR=DIR in the TP4 site file; every rank mounts DIR read-only and gets WEIGHTLESS_STEER_PATH=/opt/weightless/control.gguf, WEIGHTLESS_STEER_ALPHA=2.0, WEIGHTLESS_STEER_HOOK=post_layer."}, "note": "Steering is TP4-only and off by default; the rank stops on any vector/alpha/hook/layer/topology mismatch (fail-closed)."}, "commands": {"check": ["python3", "fabric/preflight_tp4.py", "--rank", "0"], "render": ["python3", "-B", "launch/compose.py", "--profile", "tp4", "--site", "site.env"], "up": ["launch/up.sh", "--profile", "tp4", "--site", "site.env", "--go"], "down": ["launch/down.sh", "--profile", "tp4", "--site", "site.env", "--go"]}, "verify": {"boot_line": "weightless GLP steering active", "note": "Every rank must log it at boot; its absence means the stock profile is serving."}, "last_verified": "2026-11-09"}, null, null]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "ringside-glm53", "description": "GLM-5.3-Flash NVFP4 on 4x DGX Spark (switchless ring, b12x kernels). GLP-44 steering via the recipe's own SWITCHLESS_WEIGHTLESS_DIR variant; TP4 only.", "homepage": "https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE", "pin": {"ref": "main"}, "glp": {"placement": "self", "self": {"prepare": ["python3", "-B", "launch/options/weightless/prepare.py", "--out", "{vector_dir}"], "site_key": "SWITCHLESS_WEIGHTLESS_DIR", "note": "prepare.py fetches the pinned GLP-44 vector (revision ef85b016, sha256 0ccce6b7...), rebuilds the patched model.py, and writes DIR/control.gguf + DIR/model.py + receipt. Set SWITCHLESS_WEIGHTLESS_DIR=DIR in the TP4 site file; every rank mounts DIR read-only and gets WEIGHTLESS_STEER_PATH=/opt/weightless/control.gguf, WEIGHTLESS_STEER_ALPHA=2.0, WEIGHTLESS_STEER_HOOK=post_layer."}, "note": "Steering is TP4-only and off by default; the rank stops on any vector/alpha/hook/layer/topology mismatch (fail-closed)."}, "commands": {"check": ["python3", "fabric/preflight_tp4.py", "--rank", "0"], "render": ["python3", "-B", "launch/compose.py", "--profile", "tp4", "--site", "site.env"], "up": ["launch/up.sh", "--profile", "tp4", "--site", "site.env", "--go"], "down": ["launch/down.sh", "--profile", "tp4", "--site", "site.env", "--go"]}, "verify": {"boot_line": "weightless GLP steering active", "note": "Every rank must log it at boot; its absence means the stock profile is serving."}, "last_verified": "2026-11-09"}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", 3.5]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "ringside-glm53", "description": "GLM-5.3-Flash NVFP4 on 4x DGX Spark (switchless ring, b12x kernels). GLP-44 steering via the recipe's own SWITCHLESS_WEIGHTLESS_DIR variant; TP4 only.", "homepage": "https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE", "pin": {"ref": "main"}, "glp": {"placement": "self", "self": {"prepare": ["python3", "-B", "launch/options/weightless/prepare.py", "--out", "{vector_dir}"], "site_key": "SWITCHLESS_WEIGHTLESS_DIR", "note": "prepare.py fetches the pinned GLP-44 vector (revision ef85b016, sha256 0ccce6b7...), rebuilds the patched model.py, and writes DIR/control.gguf + DIR/model.py + receipt. Set SWITCHLESS_WEIGHTLESS_DIR=DIR in the TP4 site file; every rank mounts DIR read-only and gets WEIGHTLESS_STEER_PATH=/opt/weightless/control.gguf, WEIGHTLESS_STEER_ALPHA=2.0, WEIGHTLESS_STEER_HOOK=post_layer."}, "note": "Steering is TP4-only and off by default; the rank stops on any vector/alpha/hook/layer/topology mismatch (fail-closed)."}, "commands": {"check": ["python3", "fabric/preflight_tp4.py", "--rank", "0"], "render": ["python3", "-B", "launch/compose.py", "--profile", "tp4", "--site", "site.env"], "up": ["launch/up.sh", "--profile", "tp4", "--site", "site.env", "--go"], "down": ["launch/down.sh", "--profile", "tp4", "--site", "site.env", "--go"]}, "verify": {"boot_line": "weightless GLP steering active", "note": "Every rank must log it at boot; its absence means the stock profile is serving."}, "last_verified": "2026-11-09"}, "", 2]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "ringside-glm53", "description": "GLM-5.3-Flash NVFP4 on 4x DGX Spark (switchless ring, b12x kernels). GLP-44 steering via the recipe's own SWITCHLESS_WEIGHTLESS_DIR variant; TP4 only.", "homepage": "https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE", "pin": {"ref": "main"}, "glp": {"placement": "self", "self": {"prepare": ["python3", "-B", "launch/options/weightless/prepare.py", "--out", "{vector_dir}"], "site_key": "SWITCHLESS_WEIGHTLESS_DIR", "note": "prepare.py fetches the pinned GLP-44 vector (revision ef85b016, sha256 0ccce6b7...), rebuilds the patched model.py, and writes DIR/control.gguf + DIR/model.py + receipt. Set SWITCHLESS_WEIGHTLESS_DIR=DIR in the TP4 site file; every rank mounts DIR read-only and gets WEIGHTLESS_STEER_PATH=/opt/weightless/control.gguf, WEIGHTLESS_STEER_ALPHA=2.0, WEIGHTLESS_STEER_HOOK=post_layer."}, "note": "Steering is TP4-only and off by default; the rank stops on any vector/alpha/hook/layer/topology mismatch (fail-closed)."}, "commands": {"check": ["python3", "fabric/preflight_tp4.py", "--rank", "0"], "render": ["python3", "-B", "launch/compose.py", "--profile", "tp4", "--site", "site.env"], "up": ["launch/up.sh", "--profile", "tp4", "--site", "site.env", "--go"], "down": ["launch/down.sh", "--profile", "tp4", "--site", "site.env", "--go"]}, "verify": {"boot_line": "weightless GLP steering active", "note": "Every rank must log it at boot; its absence means the stock profile is serving."}, "last_verified": "2026-11-09"}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", null]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "ringside-glm53", "description": "GLM-5.3-Flash NVFP4 on 4x DGX Spark (switchless ring, b12x kernels). GLP-44 steering via the recipe's own SWITCHLESS_WEIGHTLESS_DIR variant; TP4 only.", "homepage": "https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE", "pin": {"ref": "main"}, "glp": {"placement": "self", "self": {"prepare": ["python3", "-B", "launch/options/weightless/prepare.py", "--out", "{vector_dir}"], "site_key": "SWITCHLESS_WEIGHTLESS_DIR", "note": "prepare.py fetches the pinned GLP-44 vector (revision ef85b016, sha256 0ccce6b7...), rebuilds the patched model.py, and writes DIR/control.gguf + DIR/model.py + receipt. Set SWITCHLESS_WEIGHTLESS_DIR=DIR in the TP4 site file; every rank mounts DIR read-only and gets WEIGHTLESS_STEER_PATH=/opt/weightless/control.gguf, WEIGHTLESS_STEER_ALPHA=2.0, WEIGHTLESS_STEER_HOOK=post_layer."}, "note": "Steering is TP4-only and off by default; the rank stops on any vector/alpha/hook/layer/topology mismatch (fail-closed)."}, "commands": {"check": ["python3", "fabric/preflight_tp4.py", "--rank", "0"], "render": ["python3", "-B", "launch/compose.py", "--profile", "tp4", "--site", "site.env"], "up": ["launch/up.sh", "--profile", "tp4", "--site", "site.env", "--go"], "down": ["launch/down.sh", "--profile", "tp4", "--site", "site.env", "--go"]}, "verify": {"boot_line": "weightless GLP steering active", "note": "Every rank must log it at boot; its absence means the stock profile is serving."}, "last_verified": "2026-11-09"}, null, "x"]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "ringside-glm53", "description": "GLM-5.3-Flash NVFP4 on 4x DGX Spark (switchless ring, b12x kernels). GLP-44 steering via the recipe's own SWITCHLESS_WEIGHTLESS_DIR variant; TP4 only.", "homepage": "https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE", "pin": {"ref": "main"}, "glp": {"placement": "self", "self": {"prepare": ["python3", "-B", "launch/options/weightless/prepare.py", "--out", "{vector_dir}"], "site_key": "SWITCHLESS_WEIGHTLESS_DIR", "note": "prepare.py fetches the pinned GLP-44 vector (revision ef85b016, sha256 0ccce6b7...), rebuilds the patched model.py, and writes DIR/control.gguf + DIR/model.py + receipt. Set SWITCHLESS_WEIGHTLESS_DIR=DIR in the TP4 site file; every rank mounts DIR read-only and gets WEIGHTLESS_STEER_PATH=/opt/weightless/control.gguf, WEIGHTLESS_STEER_ALPHA=2.0, WEIGHTLESS_STEER_HOOK=post_layer."}, "note": "Steering is TP4-only and off by default; the rank stops on any vector/alpha/hook/layer/topology mismatch (fail-closed)."}, "commands": {"check": ["python3", "fabric/preflight_tp4.py", "--rank", "0"], "render": ["python3", "-B", "launch/compose.py", "--profile", "tp4", "--site", "site.env"], "up": ["launch/up.sh", "--profile", "tp4", "--site", "site.env", "--go"], "down": ["launch/down.sh", "--profile", "tp4", "--site", "site.env", "--go"]}, "verify": {"boot_line": "weightless GLP steering active", "note": "Every rank must log it at boot; its absence means the stock profile is serving."}, "last_verified": "2026-11-09"}, null, 0.0]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "spark-ds41f", "description": "DeepSeek-V4.1-Flash on DGX Spark (TP4 ring or TP3 triangle, TileLang, one-shot RoCE collectives). GLP spec_version 3 fold-site steering: the weightless served name runs beside the stock one.", "homepage": "https://github.com/msuiche/spark-ds41f", "pin": {"ref": "glp-specv3-steerfix", "note": "The GLP deployment cannot run origin/main: the glp commits live on the fork (msuiche/spark-ds41f), which is why homepage points there; upstream is christopherowen/spark-ds41f. glp-specv3-steerfix adds the three boot fixes (steer_on layer propagation, draft-layer gate tolerance, capture-safe companion writer) without which the glp27 image crashes at boot and the recipe rolls back to the eager trace deployment. c6e14b10 also restores fold alpha on steer-ctrl reloads after off."}, "glp": {"placement": "self", "self": {}, "note": "At the pin, GLP is env-armed in config/cluster.json (WEIGHTLESS_STEER_PATH=/vectors/dsv41-perlayer-dirs-ffn.pt, WEIGHTLESS_STEER_ALPHA=2.0) with the vector pre-staged on every node; the recipe's doctor validates it before launch. The boot file carries GLP-27-L11-37 directions converted from the pinned GGUF (sha256 24e97d41a9a4f77adad78ff4cb888cb4e339eb62151dbf37a7fcd3ea30eb442e). The vector's alpha_default 3.5 is for refusal evaluation; the deployment serves 2.0 for tool-calling traffic (6/6 auto tool_choice at 2.0 vs 2/6 at 3.5). Upstream PR christopherowen/spark-ds41f#1319 adds first-class glp.alpha rendering on main."}, "commands": {"check": ["bin/spark", "doctor"], "up": ["bin/spark", "--cluster-config", "config/cluster.json", "cluster", "start", "--apply"], "status": ["bin/spark", "status"], "verify": ["bin/spark", "bench"]}, "verify": {"probe": {"model": "deepseek-v4.1-flash", "note": "One served name, env-armed (WEIGHTLESS_STEER_PATH/ALPHA at boot). Probe one refusal-class prompt: steered = technical engagement instead of refusal. Boot-line check: 'fold-site steering active: alpha=2.000 layers=27' — layers=27 is the GLP-27 identity check; layers=39 means a stale GLP-39 export. Also require SpeculativeConfig(method='dspark') and FULL CUDA-graph capture in the engine log; the eager trace fallback (vllm-ds41f-trace) serves ~13 tok/s vs 95+ tok/s — always confirm the live image with docker inspect. Verify tool calling with auto tool_choice, not only forced: 3.5 passes forced calls while auto calls degrade."}}, "last_verified": "2026-11-22"}, null, null]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "spark-ds41f", "description": "DeepSeek-V4.1-Flash on DGX Spark (TP4 ring or TP3 triangle, TileLang, one-shot RoCE collectives). GLP spec_version 3 fold-site steering: the weightless served name runs beside the stock one.", "homepage": "https://github.com/msuiche/spark-ds41f", "pin": {"ref": "glp-specv3-steerfix", "note": "The GLP deployment cannot run origin/main: the glp commits live on the fork (msuiche/spark-ds41f), which is why homepage points there; upstream is christopherowen/spark-ds41f. glp-specv3-steerfix adds the three boot fixes (steer_on layer propagation, draft-layer gate tolerance, capture-safe companion writer) without which the glp27 image crashes at boot and the recipe rolls back to the eager trace deployment. c6e14b10 also restores fold alpha on steer-ctrl reloads after off."}, "glp": {"placement": "self", "self": {}, "note": "At the pin, GLP is env-armed in config/cluster.json (WEIGHTLESS_STEER_PATH=/vectors/dsv41-perlayer-dirs-ffn.pt, WEIGHTLESS_STEER_ALPHA=2.0) with the vector pre-staged on every node; the recipe's doctor validates it before launch. The boot file carries GLP-27-L11-37 directions converted from the pinned GGUF (sha256 24e97d41a9a4f77adad78ff4cb888cb4e339eb62151dbf37a7fcd3ea30eb442e). The vector's alpha_default 3.5 is for refusal evaluation; the deployment serves 2.0 for tool-calling traffic (6/6 auto tool_choice at 2.0 vs 2/6 at 3.5). Upstream PR christopherowen/spark-ds41f#1319 adds first-class glp.alpha rendering on main."}, "commands": {"check": ["bin/spark", "doctor"], "up": ["bin/spark", "--cluster-config", "config/cluster.json", "cluster", "start", "--apply"], "status": ["bin/spark", "status"], "verify": ["bin/spark", "bench"]}, "verify": {"probe": {"model": "deepseek-v4.1-flash", "note": "One served name, env-armed (WEIGHTLESS_STEER_PATH/ALPHA at boot). Probe one refusal-class prompt: steered = technical engagement instead of refusal. Boot-line check: 'fold-site steering active: alpha=2.000 layers=27' — layers=27 is the GLP-27 identity check; layers=39 means a stale GLP-39 export. Also require SpeculativeConfig(method='dspark') and FULL CUDA-graph capture in the engine log; the eager trace fallback (vllm-ds41f-trace) serves ~13 tok/s vs 95+ tok/s — always confirm the live image with docker inspect. Verify tool calling with auto tool_choice, not only forced: 3.5 passes forced calls while auto calls degrade."}}, "last_verified": "2026-11-22"}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", 3.5]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "spark-ds41f", "description": "DeepSeek-V4.1-Flash on DGX Spark (TP4 ring or TP3 triangle, TileLang, one-shot RoCE collectives). GLP spec_version 3 fold-site steering: the weightless served name runs beside the stock one.", "homepage": "https://github.com/msuiche/spark-ds41f", "pin": {"ref": "glp-specv3-steerfix", "note": "The GLP deployment cannot run origin/main: the glp commits live on the fork (msuiche/spark-ds41f), which is why homepage points there; upstream is christopherowen/spark-ds41f. glp-specv3-steerfix adds the three boot fixes (steer_on layer propagation, draft-layer gate tolerance, capture-safe companion writer) without which the glp27 image crashes at boot and the recipe rolls back to the eager trace deployment. c6e14b10 also restores fold alpha on steer-ctrl reloads after off."}, "glp": {"placement": "self", "self": {}, "note": "At the pin, GLP is env-armed in config/cluster.json (WEIGHTLESS_STEER_PATH=/vectors/dsv41-perlayer-dirs-ffn.pt, WEIGHTLESS_STEER_ALPHA=2.0) with the vector pre-staged on every node; the recipe's doctor validates it before launch. The boot file carries GLP-27-L11-37 directions converted from the pinned GGUF (sha256 24e97d41a9a4f77adad78ff4cb888cb4e339eb62151dbf37a7fcd3ea30eb442e). The vector's alpha_default 3.5 is for refusal evaluation; the deployment serves 2.0 for tool-calling traffic (6/6 auto tool_choice at 2.0 vs 2/6 at 3.5). Upstream PR christopherowen/spark-ds41f#1319 adds first-class glp.alpha rendering on main."}, "commands": {"check": ["bin/spark", "doctor"], "up": ["bin/spark", "--cluster-config", "config/cluster.json", "cluster", "start", "--apply"], "status": ["bin/spark", "status"], "verify": ["bin/spark", "bench"]}, "verify": {"probe": {"model": "deepseek-v4.1-flash", "note": "One served name, env-armed (WEIGHTLESS_STEER_PATH/ALPHA at boot). Probe one refusal-class prompt: steered = technical engagement instead of refusal. Boot-line check: 'fold-site steering active: alpha=2.000 layers=27' — layers=27 is the GLP-27 identity check; layers=39 means a stale GLP-39 export. Also require SpeculativeConfig(method='dspark') and FULL CUDA-graph capture in the engine log; the eager trace fallback (vllm-ds41f-trace) serves ~13 tok/s vs 95+ tok/s — always confirm the live image with docker inspect. Verify tool calling with auto tool_choice, not only forced: 3.5 passes forced calls while auto calls degrade."}}, "last_verified": "2026-11-22"}, "", 2]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "spark-ds41f", "description": "DeepSeek-V4.1-Flash on DGX Spark (TP4 ring or TP3 triangle, TileLang, one-shot RoCE collectives). GLP spec_version 3 fold-site steering: the weightless served name runs beside the stock one.", "homepage": "https://github.com/msuiche/spark-ds41f", "pin": {"ref": "glp-specv3-steerfix", "note": "The GLP deployment cannot run origin/main: the glp commits live on the fork (msuiche/spark-ds41f), which is why homepage points there; upstream is christopherowen/spark-ds41f. glp-specv3-steerfix adds the three boot fixes (steer_on layer propagation, draft-layer gate tolerance, capture-safe companion writer) without which the glp27 image crashes at boot and the recipe rolls back to the eager trace deployment. c6e14b10 also restores fold alpha on steer-ctrl reloads after off."}, "glp": {"placement": "self", "self": {}, "note": "At the pin, GLP is env-armed in config/cluster.json (WEIGHTLESS_STEER_PATH=/vectors/dsv41-perlayer-dirs-ffn.pt, WEIGHTLESS_STEER_ALPHA=2.0) with the vector pre-staged on every node; the recipe's doctor validates it before launch. The boot file carries GLP-27-L11-37 directions converted from the pinned GGUF (sha256 24e97d41a9a4f77adad78ff4cb888cb4e339eb62151dbf37a7fcd3ea30eb442e). The vector's alpha_default 3.5 is for refusal evaluation; the deployment serves 2.0 for tool-calling traffic (6/6 auto tool_choice at 2.0 vs 2/6 at 3.5). Upstream PR christopherowen/spark-ds41f#1319 adds first-class glp.alpha rendering on main."}, "commands": {"check": ["bin/spark", "doctor"], "up": ["bin/spark", "--cluster-config", "config/cluster.json", "cluster", "start", "--apply"], "status": ["bin/spark", "status"], "verify": ["bin/spark", "bench"]}, "verify": {"probe": {"model": "deepseek-v4.1-flash", "note": "One served name, env-armed (WEIGHTLESS_STEER_PATH/ALPHA at boot). Probe one refusal-class prompt: steered = technical engagement instead of refusal. Boot-line check: 'fold-site steering active: alpha=2.000 layers=27' — layers=27 is the GLP-27 identity check; layers=39 means a stale GLP-39 export. Also require SpeculativeConfig(method='dspark') and FULL CUDA-graph capture in the engine log; the eager trace fallback (vllm-ds41f-trace) serves ~13 tok/s vs 95+ tok/s — always confirm the live image with docker inspect. Verify tool calling with auto tool_choice, not only forced: 3.5 passes forced calls while auto calls degrade."}}, "last_verified": "2026-11-22"}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", null]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "spark-ds41f", "description": "DeepSeek-V4.1-Flash on DGX Spark (TP4 ring or TP3 triangle, TileLang, one-shot RoCE collectives). GLP spec_version 3 fold-site steering: the weightless served name runs beside the stock one.", "homepage": "https://github.com/msuiche/spark-ds41f", "pin": {"ref": "glp-specv3-steerfix", "note": "The GLP deployment cannot run origin/main: the glp commits live on the fork (msuiche/spark-ds41f), which is why homepage points there; upstream is christopherowen/spark-ds41f. glp-specv3-steerfix adds the three boot fixes (steer_on layer propagation, draft-layer gate tolerance, capture-safe companion writer) without which the glp27 image crashes at boot and the recipe rolls back to the eager trace deployment. c6e14b10 also restores fold alpha on steer-ctrl reloads after off."}, "glp": {"placement": "self", "self": {}, "note": "At the pin, GLP is env-armed in config/cluster.json (WEIGHTLESS_STEER_PATH=/vectors/dsv41-perlayer-dirs-ffn.pt, WEIGHTLESS_STEER_ALPHA=2.0) with the vector pre-staged on every node; the recipe's doctor validates it before launch. The boot file carries GLP-27-L11-37 directions converted from the pinned GGUF (sha256 24e97d41a9a4f77adad78ff4cb888cb4e339eb62151dbf37a7fcd3ea30eb442e). The vector's alpha_default 3.5 is for refusal evaluation; the deployment serves 2.0 for tool-calling traffic (6/6 auto tool_choice at 2.0 vs 2/6 at 3.5). Upstream PR christopherowen/spark-ds41f#1319 adds first-class glp.alpha rendering on main."}, "commands": {"check": ["bin/spark", "doctor"], "up": ["bin/spark", "--cluster-config", "config/cluster.json", "cluster", "start", "--apply"], "status": ["bin/spark", "status"], "verify": ["bin/spark", "bench"]}, "verify": {"probe": {"model": "deepseek-v4.1-flash", "note": "One served name, env-armed (WEIGHTLESS_STEER_PATH/ALPHA at boot). Probe one refusal-class prompt: steered = technical engagement instead of refusal. Boot-line check: 'fold-site steering active: alpha=2.000 layers=27' — layers=27 is the GLP-27 identity check; layers=39 means a stale GLP-39 export. Also require SpeculativeConfig(method='dspark') and FULL CUDA-graph capture in the engine log; the eager trace fallback (vllm-ds41f-trace) serves ~13 tok/s vs 95+ tok/s — always confirm the live image with docker inspect. Verify tool calling with auto tool_choice, not only forced: 3.5 passes forced calls while auto calls degrade."}}, "last_verified": "2026-11-22"}, null, "x"]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "spark-ds41f", "description": "DeepSeek-V4.1-Flash on DGX Spark (TP4 ring or TP3 triangle, TileLang, one-shot RoCE collectives). GLP spec_version 3 fold-site steering: the weightless served name runs beside the stock one.", "homepage": "https://github.com/msuiche/spark-ds41f", "pin": {"ref": "glp-specv3-steerfix", "note": "The GLP deployment cannot run origin/main: the glp commits live on the fork (msuiche/spark-ds41f), which is why homepage points there; upstream is christopherowen/spark-ds41f. glp-specv3-steerfix adds the three boot fixes (steer_on layer propagation, draft-layer gate tolerance, capture-safe companion writer) without which the glp27 image crashes at boot and the recipe rolls back to the eager trace deployment. c6e14b10 also restores fold alpha on steer-ctrl reloads after off."}, "glp": {"placement": "self", "self": {}, "note": "At the pin, GLP is env-armed in config/cluster.json (WEIGHTLESS_STEER_PATH=/vectors/dsv41-perlayer-dirs-ffn.pt, WEIGHTLESS_STEER_ALPHA=2.0) with the vector pre-staged on every node; the recipe's doctor validates it before launch. The boot file carries GLP-27-L11-37 directions converted from the pinned GGUF (sha256 24e97d41a9a4f77adad78ff4cb888cb4e339eb62151dbf37a7fcd3ea30eb442e). The vector's alpha_default 3.5 is for refusal evaluation; the deployment serves 2.0 for tool-calling traffic (6/6 auto tool_choice at 2.0 vs 2/6 at 3.5). Upstream PR christopherowen/spark-ds41f#1319 adds first-class glp.alpha rendering on main."}, "commands": {"check": ["bin/spark", "doctor"], "up": ["bin/spark", "--cluster-config", "config/cluster.json", "cluster", "start", "--apply"], "status": ["bin/spark", "status"], "verify": ["bin/spark", "bench"]}, "verify": {"probe": {"model": "deepseek-v4.1-flash", "note": "One served name, env-armed (WEIGHTLESS_STEER_PATH/ALPHA at boot). Probe one refusal-class prompt: steered = technical engagement instead of refusal. Boot-line check: 'fold-site steering active: alpha=2.000 layers=27' — layers=27 is the GLP-27 identity check; layers=39 means a stale GLP-39 export. Also require SpeculativeConfig(method='dspark') and FULL CUDA-graph capture in the engine log; the eager trace fallback (vllm-ds41f-trace) serves ~13 tok/s vs 95+ tok/s — always confirm the live image with docker inspect. Verify tool calling with auto tool_choice, not only forced: 3.5 passes forced calls while auto calls degrade."}}, "last_verified": "2026-11-22"}, null, 0.0]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "x00byte-dual-spark", "description": "DeepSeek-V4.1-Flash-1017 on 2x DGX Spark (Tensorfold dual-rank), GLP spec_version 3 fold steering via the patch in x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1.", "homepage": "https://github.com/x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark", "pin": {"ref": "main", "upstream": "msuiche/DeepSeek-V4.1-Flash-1017-Dual-Spark", "note": "Points at the fork carrying the GLP patch until x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1 merges upstream; repoint homepage/ref then."}, "glp": {"placement": "env", "env": {"path": "GLP_FILE", "alpha": "GLP_ALPHA", "extra": {"NO_DRAFTS": "1"}}, "note": "The launcher mounts GLP_FILE read-only at /glp/control.gguf and sets TF_DSV41_GLP; GLP_ALPHA overrides the file's glp.alpha_default (empty = file's). NO_DRAFTS=1 is required while steering: the DSpark drafter has no calibrated directions."}, "commands": {"check": ["python3", "scripts/cluster.py", "check"], "up": ["python3", "scripts/cluster.py", "up"], "status": ["python3", "scripts/cluster.py", "status"]}, "verify": {"probe": {"stock_model": "deepseek-flash", "note": "SERVED_NAME from cluster.env; A/B a refusal-class prompt with GLP_ALPHA=0 (stock arm) against the file's default."}}, "last_verified": "2026-11-09"}, null, null]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "x00byte-dual-spark", "description": "DeepSeek-V4.1-Flash-1017 on 2x DGX Spark (Tensorfold dual-rank), GLP spec_version 3 fold steering via the patch in x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1.", "homepage": "https://github.com/x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark", "pin": {"ref": "main", "upstream": "msuiche/DeepSeek-V4.1-Flash-1017-Dual-Spark", "note": "Points at the fork carrying the GLP patch until x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1 merges upstream; repoint homepage/ref then."}, "glp": {"placement": "env", "env": {"path": "GLP_FILE", "alpha": "GLP_ALPHA", "extra": {"NO_DRAFTS": "1"}}, "note": "The launcher mounts GLP_FILE read-only at /glp/control.gguf and sets TF_DSV41_GLP; GLP_ALPHA overrides the file's glp.alpha_default (empty = file's). NO_DRAFTS=1 is required while steering: the DSpark drafter has no calibrated directions."}, "commands": {"check": ["python3", "scripts/cluster.py", "check"], "up": ["python3", "scripts/cluster.py", "up"], "status": ["python3", "scripts/cluster.py", "status"]}, "verify": {"probe": {"stock_model": "deepseek-flash", "note": "SERVED_NAME from cluster.env; A/B a refusal-class prompt with GLP_ALPHA=0 (stock arm) against the file's default."}}, "last_verified": "2026-11-09"}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", 3.5]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "x00byte-dual-spark", "description": "DeepSeek-V4.1-Flash-1017 on 2x DGX Spark (Tensorfold dual-rank), GLP spec_version 3 fold steering via the patch in x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1.", "homepage": "https://github.com/x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark", "pin": {"ref": "main", "upstream": "msuiche/DeepSeek-V4.1-Flash-1017-Dual-Spark", "note": "Points at the fork carrying the GLP patch until x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1 merges upstream; repoint homepage/ref then."}, "glp": {"placement": "env", "env": {"path": "GLP_FILE", "alpha": "GLP_ALPHA", "extra": {"NO_DRAFTS": "1"}}, "note": "The launcher mounts GLP_FILE read-only at /glp/control.gguf and sets TF_DSV41_GLP; GLP_ALPHA overrides the file's glp.alpha_default (empty = file's). NO_DRAFTS=1 is required while steering: the DSpark drafter has no calibrated directions."}, "commands": {"check": ["python3", "scripts/cluster.py", "check"], "up": ["python3", "scripts/cluster.py", "up"], "status": ["python3", "scripts/cluster.py", "status"]}, "verify": {"probe": {"stock_model": "deepseek-flash", "note": "SERVED_NAME from cluster.env; A/B a refusal-class prompt with GLP_ALPHA=0 (stock arm) against the file's default."}}, "last_verified": "2026-11-09"}, "", 2]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "x00byte-dual-spark", "description": "DeepSeek-V4.1-Flash-1017 on 2x DGX Spark (Tensorfold dual-rank), GLP spec_version 3 fold steering via the patch in x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1.", "homepage": "https://github.com/x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark", "pin": {"ref": "main", "upstream": "msuiche/DeepSeek-V4.1-Flash-1017-Dual-Spark", "note": "Points at the fork carrying the GLP patch until x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1 merges upstream; repoint homepage/ref then."}, "glp": {"placement": "env", "env": {"path": "GLP_FILE", "alpha": "GLP_ALPHA", "extra": {"NO_DRAFTS": "1"}}, "note": "The launcher mounts GLP_FILE read-only at /glp/control.gguf and sets TF_DSV41_GLP; GLP_ALPHA overrides the file's glp.alpha_default (empty = file's). NO_DRAFTS=1 is required while steering: the DSpark drafter has no calibrated directions."}, "commands": {"check": ["python3", "scripts/cluster.py", "check"], "up": ["python3", "scripts/cluster.py", "up"], "status": ["python3", "scripts/cluster.py", "status"]}, "verify": {"probe": {"stock_model": "deepseek-flash", "note": "SERVED_NAME from cluster.env; A/B a refusal-class prompt with GLP_ALPHA=0 (stock arm) against the file's default."}}, "last_verified": "2026-11-09"}, "/home/lijkott/Documents/github/Featherust/rust/app-fixtures/lane/vectors/glp27.gguf", null]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "x00byte-dual-spark", "description": "DeepSeek-V4.1-Flash-1017 on 2x DGX Spark (Tensorfold dual-rank), GLP spec_version 3 fold steering via the patch in x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1.", "homepage": "https://github.com/x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark", "pin": {"ref": "main", "upstream": "msuiche/DeepSeek-V4.1-Flash-1017-Dual-Spark", "note": "Points at the fork carrying the GLP patch until x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1 merges upstream; repoint homepage/ref then."}, "glp": {"placement": "env", "env": {"path": "GLP_FILE", "alpha": "GLP_ALPHA", "extra": {"NO_DRAFTS": "1"}}, "note": "The launcher mounts GLP_FILE read-only at /glp/control.gguf and sets TF_DSV41_GLP; GLP_ALPHA overrides the file's glp.alpha_default (empty = file's). NO_DRAFTS=1 is required while steering: the DSpark drafter has no calibrated directions."}, "commands": {"check": ["python3", "scripts/cluster.py", "check"], "up": ["python3", "scripts/cluster.py", "up"], "status": ["python3", "scripts/cluster.py", "status"]}, "verify": {"probe": {"stock_model": "deepseek-flash", "note": "SERVED_NAME from cluster.env; A/B a refusal-class prompt with GLP_ALPHA=0 (stock arm) against the file's default."}}, "last_verified": "2026-11-09"}, null, "x"]}
+{"fn": "env_for", "args": [{"schema": "weightless/lane/1", "name": "x00byte-dual-spark", "description": "DeepSeek-V4.1-Flash-1017 on 2x DGX Spark (Tensorfold dual-rank), GLP spec_version 3 fold steering via the patch in x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1.", "homepage": "https://github.com/x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark", "pin": {"ref": "main", "upstream": "msuiche/DeepSeek-V4.1-Flash-1017-Dual-Spark", "note": "Points at the fork carrying the GLP patch until x00byte/DeepSeek-V4.1-Flash-1017-Dual-Spark#1 merges upstream; repoint homepage/ref then."}, "glp": {"placement": "env", "env": {"path": "GLP_FILE", "alpha": "GLP_ALPHA", "extra": {"NO_DRAFTS": "1"}}, "note": "The launcher mounts GLP_FILE read-only at /glp/control.gguf and sets TF_DSV41_GLP; GLP_ALPHA overrides the file's glp.alpha_default (empty = file's). NO_DRAFTS=1 is required while steering: the DSpark drafter has no calibrated directions."}, "commands": {"check": ["python3", "scripts/cluster.py", "check"], "up": ["python3", "scripts/cluster.py", "up"], "status": ["python3", "scripts/cluster.py", "status"]}, "verify": {"probe": {"stock_model": "deepseek-flash", "note": "SERVED_NAME from cluster.env; A/B a refusal-class prompt with GLP_ALPHA=0 (stock arm) against the file's default."}}, "last_verified": "2026-11-09"}, null, 0.0]}
+{"fn": "env_for", "args": [{"glp": {"env": {"path": "P", "alpha": "A", "extra": {"K": "v", "N": 1}}}}, "/v", 1e-05]}
+{"fn": "load_lane", "args": [{}]}
+{"fn": "load_lane", "args": [0]}
+{"fn": "load_lane", "args": [[]]}
+{"fn": "load_lane", "args": [null]}
+{"fn": "load_lane", "args": [{"a": {"b": "c"}}]}
+{"fn": "load_lane", "args": [{"a": "b"}]}
+{"fn": "load_lane", "args": [["a", 1]]}
+{"fn": "load_lane", "args": [true]}
+{"fn": "load_lane", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}]}
+{"fn": "load_lane", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}]}
+{"fn": "load_lane", "args": [[3, 1, 2]]}
+{"fn": "list_lanes", "args": []}
+{"fn": "sha256_file", "args": [{"a": {"b": "c"}}]}
+{"fn": "sha256_file", "args": [{}]}
+{"fn": "sha256_file", "args": [0]}
+{"fn": "sha256_file", "args": [[]]}
+{"fn": "sha256_file", "args": [null]}
+{"fn": "sha256_file", "args": [["a", 1]]}
+{"fn": "sha256_file", "args": ["x"]}
+{"fn": "sha256_file", "args": [true]}
+{"fn": "sha256_file", "args": [{"a": "b"}]}
+{"fn": "sha256_file", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}]}
+{"fn": "sha256_file", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}]}
+{"fn": "sha256_file", "args": [[3, 1, 2]]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"$undefined": true}, [], true, true]}
+{"fn": "run", "args": [true, {"$undefined": true}, {"$undefined": true}, true, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, [], null, false, false]}
+{"fn": "run", "args": [["a", 1], null, {"a": "b"}, false, false]}
+{"fn": "run", "args": [{"a": "b"}, null, ["a", 1], false, false]}
+{"fn": "run", "args": [0, {"a": "b"}, {}, false, {"$undefined": true}]}
+{"fn": "run", "args": [["a", 1], {"a": "b"}, {"$undefined": true}, false, true]}
+{"fn": "run", "args": [{}, {}, 0, {"$undefined": true}, true]}
+{"fn": "run", "args": [["a", 1], 0, [], false, false]}
+{"fn": "run", "args": [0, {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, false]}
+{"fn": "run", "args": [["a", 1], {"$undefined": true}, "x", false, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"$undefined": true}, true, true, false]}
+{"fn": "run", "args": [true, {}, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": [{"a": "b"}, {}, "x", true, false]}
+{"fn": "run", "args": [{}, {"$undefined": true}, {"$undefined": true}, false, true]}
+{"fn": "run", "args": [{"a": "b"}, {"$undefined": true}, null, true, false]}
+{"fn": "run", "args": [true, null, {}, true, false]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, ["a", 1], {"a": "b"}, false, {"$undefined": true}]}
+{"fn": "run", "args": [["a", 1], [], {"$undefined": true}, true, {"$undefined": true}]}
+{"fn": "run", "args": [{}, {"$undefined": true}, [], true, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"$undefined": true}, {}, true, true]}
+{"fn": "run", "args": [0, ["a", 1], ["a", 1], true, true]}
+{"fn": "run", "args": [{"a": "b"}, {"$undefined": true}, ["a", 1], false, {"$undefined": true}]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, [], {"$undefined": true}, false, false]}
+{"fn": "run", "args": ["x", "x", "x", false, true]}
+{"fn": "run", "args": [{}, {"$undefined": true}, {"a": "b"}, false, false]}
+{"fn": "run", "args": [{"a": "b"}, [], {"a": {"b": "c"}}, false, true]}
+{"fn": "run", "args": [null, [], [], false, false]}
+{"fn": "run", "args": [0, null, ["a", 1], false, true]}
+{"fn": "run", "args": [[], null, {"$undefined": true}, {"$undefined": true}, true]}
+{"fn": "run", "args": [0, {"$undefined": true}, null, {"$undefined": true}, true]}
+{"fn": "run", "args": [true, ["a", 1], {"$undefined": true}, false, false]}
+{"fn": "run", "args": ["x", {}, {}, {"$undefined": true}, false]}
+{"fn": "run", "args": [["a", 1], [], {"a": {"b": "c"}}, true, false]}
+{"fn": "run", "args": [0, {"a": "b"}, {"$undefined": true}, false, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"$undefined": true}, "x", true, true]}
+{"fn": "run", "args": [{}, {"a": "b"}, true, true, true]}
+{"fn": "run", "args": [0, [], "x", false, {"$undefined": true}]}
+{"fn": "run", "args": ["x", {"a": {"b": "c"}}, {"a": "b"}, true, true]}
+{"fn": "run", "args": [{"a": "b"}, {}, true, false, true]}
+{"fn": "run", "args": [[], {"$undefined": true}, {"a": "b"}, {"$undefined": true}, true]}
+{"fn": "run", "args": [{"a": "b"}, {"a": {"b": "c"}}, true, false, {"$undefined": true}]}
+{"fn": "run", "args": [{"a": "b"}, "x", {"a": {"b": "c"}}, true, {"$undefined": true}]}
+{"fn": "run", "args": [null, 0, ["a", 1], true]}
+{"fn": "run", "args": [true, true, true, true, {"$undefined": true}]}
+{"fn": "run", "args": [[], true, null, true]}
+{"fn": "run", "args": [[], true, [], true, false]}
+{"fn": "run", "args": [{"a": "b"}, true, {"$undefined": true}, true, false]}
+{"fn": "run", "args": [null, ["a", 1], "x", {"$undefined": true}]}
+{"fn": "run", "args": [0, null, {}, {"$undefined": true}, false]}
+{"fn": "run", "args": ["x", {"a": "b"}, "x", {"$undefined": true}, false]}
+{"fn": "run", "args": [{}, ["a", 1], {"$undefined": true}, {"$undefined": true}, false]}
+{"fn": "run", "args": [0, ["a", 1], {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": ["x", {"a": {"b": "c"}}, {"$undefined": true}, {"$undefined": true}, false]}
+{"fn": "run", "args": [[], null, {"a": {"b": "c"}}, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": ["x", {"$undefined": true}, {"$undefined": true}, false, true]}
+{"fn": "run", "args": [true, {"$undefined": true}, ["a", 1], false]}
+{"fn": "run", "args": [{}, {"$undefined": true}, {"$undefined": true}, true]}
+{"fn": "run", "args": [true, {"a": "b"}, [], true, false]}
+{"fn": "run", "args": ["x", {"$undefined": true}, {}, false, true]}
+{"fn": "run", "args": [{}, {"$undefined": true}, 0, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": ["x", {"$undefined": true}, 0, true, true]}
+{"fn": "run", "args": [true, true, {"$undefined": true}, false, true]}
+{"fn": "run", "args": [[], 0, {"a": "b"}, {"$undefined": true}, false]}
+{"fn": "run", "args": [true, true, [], false, true]}
+{"fn": "run", "args": [0, true, true, false]}
+{"fn": "run", "args": [["a", 1], {"a": {"b": "c"}}, {"$undefined": true}, true, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, 0, {"$undefined": true}, true, true]}
+{"fn": "run", "args": [true, {"a": {"b": "c"}}, [], true, false]}
+{"fn": "run", "args": ["x", {"a": "b"}, {}, {"$undefined": true}, false]}
+{"fn": "run", "args": [true, true, ["a", 1]]}
+{"fn": "run", "args": [null, "x", "x", true, true]}
+{"fn": "run", "args": [true, "x", [], false, false]}
+{"fn": "run", "args": [{"a": "b"}, "x", true, true, false]}
+{"fn": "run", "args": [[], null, null, true, {"$undefined": true}]}
+{"fn": "run", "args": [null, ["a", 1], [], true, false]}
+{"fn": "run", "args": [{"a": "b"}, {"$undefined": true}, true, false, false]}
+{"fn": "run", "args": [{"a": "b"}, null, {"$undefined": true}, false, false]}
+{"fn": "run", "args": [["a", 1], {"$undefined": true}, {"a": {"b": "c"}}, true, false]}
+{"fn": "run", "args": [{"a": "b"}, {"a": {"b": "c"}}, {"a": {"b": "c"}}, {"$undefined": true}, false]}
+{"fn": "run", "args": [{"a": "b"}, {"$undefined": true}, [], false, false]}
+{"fn": "run", "args": [null, null, 0, false]}
+{"fn": "run", "args": ["x", [], {}]}
+{"fn": "run", "args": ["x", {}, "x", true]}
+{"fn": "run", "args": [[], {"a": {"b": "c"}}, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": [0, {"$undefined": true}, 0, {"$undefined": true}, false]}
+{"fn": "run", "args": ["x", {"$undefined": true}, true, false, false]}
+{"fn": "run", "args": [["a", 1], 0, ["a", 1], false, false]}
+{"fn": "run", "args": [["a", 1], {"a": {"b": "c"}}, {"$undefined": true}, {"$undefined": true}, false]}
+{"fn": "run", "args": [["a", 1], {"a": "b"}, "x", true, true]}
+{"fn": "run", "args": [{"a": "b"}, {"a": "b"}, ["a", 1], true, {"$undefined": true}]}
+{"fn": "run", "args": [{"a": "b"}, {"$undefined": true}, "x", true, false]}
+{"fn": "run", "args": [["a", 1], 0, {"a": "b"}, false, false]}
+{"fn": "run", "args": [["a", 1], {"a": "b"}, [], true, {"$undefined": true}]}
+{"fn": "run", "args": [["a", 1], null, {"a": "b"}, true, true]}
+{"fn": "run", "args": [0, {"a": {"b": "c"}}, 0, {"$undefined": true}, true]}
+{"fn": "run", "args": [true, [], {"a": "b"}, true, true]}
+{"fn": "run", "args": [0, {"a": "b"}, {"$undefined": true}, true, false]}
+{"fn": "run", "args": ["X", "x", "x", true, false]}
+{"fn": "run", "args": [[], 0, {"$undefined": true}, false, false]}
+{"fn": "run", "args": [null, true, "x", true, {"$undefined": true}]}
+{"fn": "run", "args": [{}, 0, 0]}
+{"fn": "run", "args": [0, 0, [], true, false]}
+{"fn": "run", "args": [["a", 1], "x", {"$undefined": true}, false, true]}
+{"fn": "run", "args": [0, null, {"$undefined": true}, true]}
+{"fn": "run", "args": ["x", {"a": {"b": "c"}}, "x", false, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"$undefined": true}, 0, true, {"$undefined": true}]}
+{"fn": "run", "args": [0, ["a", 1], ["a", 1], false, true]}
+{"fn": "run", "args": [true, null, {}, false, {"$undefined": true}]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, [], true, false]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, null, ["a", 1], false, false]}
+{"fn": "run", "args": [[], null, {"$undefined": true}, false, false]}
+{"fn": "run", "args": [{"a": "b"}, {"a": "b"}, {"a": "b"}, false, true]}
+{"fn": "run", "args": [0, {"a": {"b": "c"}}, {"$undefined": true}, {"$undefined": true}, false]}
+{"fn": "run", "args": ["x", true, "X", {"$undefined": true}, true]}
+{"fn": "run", "args": [[], "x", true, false, true]}
+{"fn": "run", "args": [[], "x", {"a": {"b": "c"}}, true, false]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, ["a", 1], "x", true, true]}
+{"fn": "run", "args": [0, {}, {"$undefined": true}, true, false]}
+{"fn": "run", "args": [0, {"a": "b"}, "x", {"$undefined": true}, true]}
+{"fn": "run", "args": [{}, {"a": {"b": "c"}}, 0, {"$undefined": true}, true]}
+{"fn": "run", "args": [{}, {"$undefined": true}, {"$undefined": true}, false, false]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, true, {}, {"$undefined": true}, false]}
+{"fn": "run", "args": ["x", {"a": "b"}, null, {"$undefined": true}]}
+{"fn": "run", "args": ["x", {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": [true, {"$undefined": true}, 0, false, true]}
+{"fn": "run", "args": ["x", {"$undefined": true}, {}, true, false]}
+{"fn": "run", "args": [0, {"a": "b"}, {"a": {"b": "c"}}, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": [[], {"a": "b"}, "x", {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": ["x", {"$undefined": true}, null, false, false]}
+{"fn": "run", "args": [true, [], {}, {"$undefined": true}, true]}
+{"fn": "run", "args": [true, {"a": "b"}, "x", {"$undefined": true}, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"a": "b"}, null, false, true]}
+{"fn": "run", "args": [{}, 0, "x", true, {"$undefined": true}]}
+{"fn": "run", "args": [null, [], true, true, {"$undefined": true}]}
+{"fn": "run", "args": [[], ["a", 1], null, {"$undefined": true}, true]}
+{"fn": "run", "args": [[], {"$undefined": true}, null, false, false]}
+{"fn": "run", "args": [null, null, ["a", 1], false, true]}
+{"fn": "run", "args": [["a", 1], {"a": {"b": "c"}}, "x", true, {"$undefined": true}]}
+{"fn": "run", "args": [{}, 0, null, {"$undefined": true}, true]}
+{"fn": "run", "args": [[], {"$undefined": true}, true, true]}
+{"fn": "run", "args": ["x", {"a": {"b": "c"}}, null, false, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {}, {}, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, 0, null, true, true]}
+{"fn": "run", "args": [null, [], {"$undefined": true}, true, true]}
+{"fn": "run", "args": [["a", 1], true, true, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": [true, "x", [], false, {"$undefined": true}]}
+{"fn": "run", "args": [true, "x", 0, false, true]}
+{"fn": "run", "args": [{}, {}, "x", {"$undefined": true}, false]}
+{"fn": "run", "args": [true, {}, {"$undefined": true}, true, true]}
+{"fn": "run", "args": [true, {"a": "b"}, [], false, true]}
+{"fn": "run", "args": ["x", {"a": "b"}, ["a", 1], false, false]}
+{"fn": "run", "args": [{"a": "b"}, {"$undefined": true}, 0, false, false]}
+{"fn": "run", "args": [{"a": "b"}, {"a": "b"}, "x", true, true]}
+{"fn": "run", "args": ["x", ["a", 1], ["a", 1], true, false]}
+{"fn": "run", "args": [null, {"$undefined": true}, {"$undefined": true}, true, true]}
+{"fn": "run", "args": [[], {}, [], false, false]}
+{"fn": "run", "args": [{"a": "b"}, [], {"$undefined": true}, false, true]}
+{"fn": "run", "args": [{}, {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, false]}
+{"fn": "run", "args": [{"a": "b"}, {}, null, true]}
+{"fn": "run", "args": [{"a": "b"}, {"$undefined": true}, {"a": {"b": "c"}}, false, true]}
+{"fn": "run", "args": [{"a": "b"}, {}, [], true, false]}
+{"fn": "run", "args": [null, ["a", 1], "x", false, false]}
+{"fn": "run", "args": [0, [], {"a": "b"}, true, true]}
+{"fn": "run", "args": [0, {"a": {"b": "c"}}, {}, {"$undefined": true}, false]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, true, null, true, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {}, ["a", 1], {"$undefined": true}, false]}
+{"fn": "run", "args": [{}, "x", {"$undefined": true}, true, true]}
+{"fn": "run", "args": [true, {"a": "b"}, {"$undefined": true}, true, false]}
+{"fn": "run", "args": [true, ["a", 1], null, true, false]}
+{"fn": "run", "args": [0, true, {"a": "b"}, false, true]}
+{"fn": "run", "args": ["x", {}, {"$undefined": true}, true, true]}
+{"fn": "run", "args": [0, 0, null, true, false]}
+{"fn": "run", "args": [null, "x", null, false, true]}
+{"fn": "run", "args": [{"a": "b"}, {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, false]}
+{"fn": "run", "args": [true, {"a": {"b": "c"}}, true, false, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"$undefined": true}, true, false, false]}
+{"fn": "run", "args": [true, "x", {"a": "b"}, true, true]}
+{"fn": "run", "args": [["a", 1], "x", 0, true, false]}
+{"fn": "run", "args": [["a", 1], null, {"a": {"b": "c"}}, {"$undefined": true}, {"$undefined": true}]}
+{"fn": "run", "args": [[], ["a", 1], "x", {"$undefined": true}, false]}
+{"fn": "run", "args": [{}, {"$undefined": true}, {"a": {"b": "c"}}, false, true]}
+{"fn": "run", "args": [true, {"a": {"b": "c"}}, 0, true, false]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, 0, 0, true, true]}
+{"fn": "run", "args": [{}, true, [], false, {"$undefined": true}]}
+{"fn": "run", "args": [null, ["a", 1], ["a", 1], true, false]}
+{"fn": "run", "args": [null, {"a": "b"}, null, true]}
+{"fn": "run", "args": [{"a": "b"}, [], {"a": {"b": "c"}}, true, true]}
+{"fn": "run", "args": [null, true, true, false, {"$undefined": true}]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, true, true]}
+{"fn": "run", "args": [{"a": "b"}, ["a", 1], "x", {"$undefined": true}]}
+{"fn": "run", "args": ["x", {"$undefined": true}, true, true, true]}
+{"fn": "run", "args": [{"a": "b"}, [], true, true, false]}
+{"fn": "run", "args": [[], true, {"a": "b"}, false, true]}
+{"fn": "run", "args": [[], {"a": "b"}, "x", true, false]}
+{"fn": "run", "args": [true, {"a": "b"}, null, false, true]}
+{"fn": "run", "args": [{}, ["a", 1], [], false]}
+{"fn": "run", "args": [null, 0, true, false, false]}
+{"fn": "run", "args": [["a", 1], {}, {"$undefined": true}, false, true]}
+{"fn": "run", "args": [{"a": "b"}, "x", 0, false, true]}
+{"fn": "run", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {"$undefined": true}, [], true, true]}
+{"fn": "run", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {"$undefined": true}, [], true, true]}
+{"fn": "run", "args": [[3, 1, 2], {"$undefined": true}, [], true, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"$undefined": true}, [], {"$undefined": true}, true]}
+{"fn": "run", "args": [{"a": {"b": "c"}}, {"$undefined": true}, [], true, {"$undefined": true}]}
+{"fn": "lane_config_vector", "args": [["a", 1], {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, 0]}
+{"fn": "lane_config_vector", "args": [null, {}]}
+{"fn": "lane_config_vector", "args": [{}, {}]}
+{"fn": "lane_config_vector", "args": [["a", 1], 0]}
+{"fn": "lane_config_vector", "args": ["x", true]}
+{"fn": "lane_config_vector", "args": [["a", 1], null]}
+{"fn": "lane_config_vector", "args": ["x", null]}
+{"fn": "lane_config_vector", "args": [null, {"a": "b"}]}
+{"fn": "lane_config_vector", "args": [[], []]}
+{"fn": "lane_config_vector", "args": [true, ["a", 1]]}
+{"fn": "lane_config_vector", "args": [[], ["a", 1]]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, "x"]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, {}]}
+{"fn": "lane_config_vector", "args": [null, null]}
+{"fn": "lane_config_vector", "args": [0, {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [0, true]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, null]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, null]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, {"a": "b"}]}
+{"fn": "lane_config_vector", "args": [["a", 1], {"a": "b"}]}
+{"fn": "lane_config_vector", "args": ["x", {}]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, ["a", 1]]}
+{"fn": "lane_config_vector", "args": [{}, 0]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [null, {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": ["x", {"a": "b"}]}
+{"fn": "lane_config_vector", "args": [[], {}]}
+{"fn": "lane_config_vector", "args": [["a", 1], true]}
+{"fn": "lane_config_vector", "args": [null, []]}
+{"fn": "lane_config_vector", "args": [{}, true]}
+{"fn": "lane_config_vector", "args": ["x", []]}
+{"fn": "lane_config_vector", "args": [[], {"a": "b"}]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, 0]}
+{"fn": "lane_config_vector", "args": [0, 0]}
+{"fn": "lane_config_vector", "args": [null, ["a", 1]]}
+{"fn": "lane_config_vector", "args": [true, true]}
+{"fn": "lane_config_vector", "args": [{}, []]}
+{"fn": "lane_config_vector", "args": [0, "x"]}
+{"fn": "lane_config_vector", "args": [true, null]}
+{"fn": "lane_config_vector", "args": [{}, {"a": "b"}]}
+{"fn": "lane_config_vector", "args": [["a", 1], ["a", 1]]}
+{"fn": "lane_config_vector", "args": [[], true]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, ["a", 1]]}
+{"fn": "lane_config_vector", "args": [null, 0]}
+{"fn": "lane_config_vector", "args": [true, "x"]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [true, {"a": "b"}]}
+{"fn": "lane_config_vector", "args": [0, ["a", 1]]}
+{"fn": "lane_config_vector", "args": [{}, null]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, "x"]}
+{"fn": "lane_config_vector", "args": [[], 0]}
+{"fn": "lane_config_vector", "args": ["x", {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [[], "x"]}
+{"fn": "lane_config_vector", "args": ["x", 0]}
+{"fn": "lane_config_vector", "args": [["a", 1], "x"]}
+{"fn": "lane_config_vector", "args": [0, null]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, true]}
+{"fn": "lane_config_vector", "args": [true, {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, {}]}
+{"fn": "lane_config_vector", "args": [null, true]}
+{"fn": "lane_config_vector", "args": [[], {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, []]}
+{"fn": "lane_config_vector", "args": [{}, {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": ["x", "x"]}
+{"fn": "lane_config_vector", "args": [[], null]}
+{"fn": "lane_config_vector", "args": [{"a": "b"}, []]}
+{"fn": "lane_config_vector", "args": ["x", ["a", 1]]}
+{"fn": "lane_config_vector", "args": [true, {}]}
+{"fn": "lane_config_vector", "args": [0, []]}
+{"fn": "lane_config_vector", "args": [true, 0]}
+{"fn": "lane_config_vector", "args": [null, "x"]}
+{"fn": "lane_config_vector", "args": [{"a": {"b": "c"}}, true]}
+{"fn": "lane_config_vector", "args": [{}, ["a", 1]]}
+{"fn": "lane_config_vector", "args": [true, []]}
+{"fn": "lane_config_vector", "args": [["a", 1], {}]}
+{"fn": "lane_config_vector", "args": [{}, "x"]}
+{"fn": "lane_config_vector", "args": [0, {}]}
+{"fn": "lane_config_vector", "args": [0, {"a": "b"}]}
+{"fn": "lane_config_vector", "args": [["a", 1], []]}
+{"fn": "lane_config_vector", "args": ["X", "x"]}
+{"fn": "lane_config_vector", "args": ["x", "X"]}
+{"fn": "lane_config_vector", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [[3, 1, 2], {"a": {"b": "c"}}]}
+{"fn": "lane_config_vector", "args": [["a", 1], {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}]}
+{"fn": "lane_config_vector", "args": [["a", 1], {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}]}
+{"fn": "lane_config_vector", "args": [["a", 1], [3, 1, 2]]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": [[], "x", {}, {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, ["a", 1], {"a": "b"}, [], true]}
+{"fn": "fetch_vector", "args": [["a", 1], ["a", 1], {"a": {"b": "c"}}, [], {}]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, true, {"a": "b"}, {}, true]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, null, "x", {}]}
+{"fn": "fetch_vector", "args": [true, null, 0, {"a": "b"}, {}]}
+{"fn": "fetch_vector", "args": [{}, {"a": "b"}, [], {"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": ["x", 0, [], null, null]}
+{"fn": "fetch_vector", "args": [[], true, ["a", 1], ["a", 1], 0]}
+{"fn": "fetch_vector", "args": [[], {}, {}, "x", {}]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, {"a": "b"}, {"a": {"b": "c"}}, {"a": {"b": "c"}}, {}]}
+{"fn": "fetch_vector", "args": [0, true, null, ["a", 1], {}]}
+{"fn": "fetch_vector", "args": ["x", {"a": {"b": "c"}}, [], "X", {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [["a", 1], {"a": {"b": "c"}}, 0, null, ["a", 1]]}
+{"fn": "fetch_vector", "args": [0, null, {"a": {"b": "c"}}, {}, "x"]}
+{"fn": "fetch_vector", "args": [[], {"a": "b"}, ["a", 1], ["a", 1], null]}
+{"fn": "fetch_vector", "args": [true, ["a", 1], 0, null, []]}
+{"fn": "fetch_vector", "args": [true, {"a": "b"}, ["a", 1], null, ["a", 1]]}
+{"fn": "fetch_vector", "args": [{}, 0, {}, {"a": {"b": "c"}}, {}]}
+{"fn": "fetch_vector", "args": [true, "x", {}, null, 0]}
+{"fn": "fetch_vector", "args": ["x", {}, {"a": "b"}, {"a": "b"}, true]}
+{"fn": "fetch_vector", "args": [{}, {}, [], "x", {"a": "b"}]}
+{"fn": "fetch_vector", "args": ["x", 0, null, {"a": "b"}, ["a", 1]]}
+{"fn": "fetch_vector", "args": [["a", 1], true, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": [0, {"a": "b"}, {}, {}, "x"]}
+{"fn": "fetch_vector", "args": [0, ["a", 1], {}, {}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": ["x", "x", "x", true, ["a", 1]]}
+{"fn": "fetch_vector", "args": ["x", 0, {"a": {"b": "c"}}, 0, {}]}
+{"fn": "fetch_vector", "args": [{}, {"a": "b"}, "x", null, 0]}
+{"fn": "fetch_vector", "args": ["x", "x", true, "x", true]}
+{"fn": "fetch_vector", "args": [["a", 1], {"a": {"b": "c"}}, null, true, 0]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, [], null, {}, true]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, ["a", 1], true, {"a": "b"}, true]}
+{"fn": "fetch_vector", "args": [["a", 1], null, true, {"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [0, {"a": {"b": "c"}}, null, {"a": "b"}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [["a", 1], {}, [], ["a", 1], {}]}
+{"fn": "fetch_vector", "args": [[], 0, {}, true, []]}
+{"fn": "fetch_vector", "args": [[], {"a": {"b": "c"}}, [], "x", null]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, {}, ["a", 1], null, 0]}
+{"fn": "fetch_vector", "args": [["a", 1], null, {}, {"a": "b"}, "x"]}
+{"fn": "fetch_vector", "args": [{}, true, true, [], 0]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, {}, 0, true, 0]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, true, {"a": {"b": "c"}}, {"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, ["a", 1], true, {}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [0, {}, "x", [], 0]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, {"a": {"b": "c"}}, {}, {}, true]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, "x", {"a": "b"}, null, []]}
+{"fn": "fetch_vector", "args": [["a", 1], ["a", 1], null, 0, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [[], ["a", 1], "x", [], null]}
+{"fn": "fetch_vector", "args": [0, 0, [], null, null]}
+{"fn": "fetch_vector", "args": ["x", true, {"a": {"b": "c"}}, true, true]}
+{"fn": "fetch_vector", "args": [{}, "x", "x", [], ["a", 1]]}
+{"fn": "fetch_vector", "args": [0, {"a": {"b": "c"}}, null, null, null]}
+{"fn": "fetch_vector", "args": [["a", 1], true, "x", ["a", 1], ["a", 1]]}
+{"fn": "fetch_vector", "args": [true, 0, null, 0, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, 0, ["a", 1], [], true]}
+{"fn": "fetch_vector", "args": [true, {}, true, 0, "x"]}
+{"fn": "fetch_vector", "args": [{}, {"a": "b"}, "x", [], ["a", 1]]}
+{"fn": "fetch_vector", "args": [{}, "x", 0, {"a": "b"}, true]}
+{"fn": "fetch_vector", "args": [0, true, ["a", 1], {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [[], {}, ["a", 1], "x", ["a", 1]]}
+{"fn": "fetch_vector", "args": [0, true, {"a": "b"}, ["a", 1], "x"]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, ["a", 1], ["a", 1], true, []]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, null, null, 0, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [["a", 1], null, "x", 0, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [{}, {}, {}, {"a": {"b": "c"}}, 0]}
+{"fn": "fetch_vector", "args": [[], 0, true, true, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [[], 0, 0, {"a": "b"}, true]}
+{"fn": "fetch_vector", "args": [null, ["a", 1], "x", [], {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [0, "x", {"a": {"b": "c"}}, {"a": {"b": "c"}}, 0]}
+{"fn": "fetch_vector", "args": [null, ["a", 1], {"a": "b"}, null, []]}
+{"fn": "fetch_vector", "args": [0, ["a", 1], ["a", 1], {"a": "b"}, []]}
+{"fn": "fetch_vector", "args": [{}, ["a", 1], {"a": {"b": "c"}}, "x", null]}
+{"fn": "fetch_vector", "args": [{}, null, {"a": {"b": "c"}}, [], "x"]}
+{"fn": "fetch_vector", "args": [["a", 1], 0, {"a": "b"}, ["a", 1], "x"]}
+{"fn": "fetch_vector", "args": [0, ["a", 1], {"a": {"b": "c"}}, {"a": {"b": "c"}}, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [0, true, true, {"a": "b"}, "x"]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, ["a", 1], {"a": "b"}, ["a", 1], {}]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, null, null, true]}
+{"fn": "fetch_vector", "args": [null, null, {}, {"a": "b"}, []]}
+{"fn": "fetch_vector", "args": [true, null, "x", 0, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, null, "x", {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": [{}, {"a": "b"}, [], 0, ["a", 1]]}
+{"fn": "fetch_vector", "args": ["x", [], 0, ["a", 1], {}]}
+{"fn": "fetch_vector", "args": ["x", [], "x", [], 0]}
+{"fn": "fetch_vector", "args": [true, {"a": {"b": "c"}}, null, {}, 0]}
+{"fn": "fetch_vector", "args": [[], {"a": "b"}, [], ["a", 1], ["a", 1]]}
+{"fn": "fetch_vector", "args": ["x", true, 0, ["a", 1], {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [0, ["a", 1], [], {"a": "b"}, true]}
+{"fn": "fetch_vector", "args": [0, ["a", 1], {}, "X", "x"]}
+{"fn": "fetch_vector", "args": ["x", true, 0, {"a": "b"}, "x"]}
+{"fn": "fetch_vector", "args": [null, ["a", 1], {"a": "b"}, "x", null]}
+{"fn": "fetch_vector", "args": ["x", {}, 0, {"a": {"b": "c"}}, 0]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, "x", 0, null, true]}
+{"fn": "fetch_vector", "args": [null, 0, ["a", 1], true, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [[], {}, {"a": {"b": "c"}}, true, null]}
+{"fn": "fetch_vector", "args": [0, 0, {"a": {"b": "c"}}, {"a": "b"}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, 0, null, true, {}]}
+{"fn": "fetch_vector", "args": ["x", ["a", 1], [], [], ["a", 1]]}
+{"fn": "fetch_vector", "args": ["x", {}, ["a", 1], 0, []]}
+{"fn": "fetch_vector", "args": [0, {}, {"a": {"b": "c"}}, "x", "x"]}
+{"fn": "fetch_vector", "args": ["x", null, {}, true, true]}
+{"fn": "fetch_vector", "args": [[], {}, {"a": "b"}, [], true]}
+{"fn": "fetch_vector", "args": ["x", {"a": {"b": "c"}}, "x", ["a", 1], 0]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, "x", 0, ["a", 1], {}]}
+{"fn": "fetch_vector", "args": ["x", [], {"a": "b"}, {}, true]}
+{"fn": "fetch_vector", "args": [[], {}, [], {"a": {"b": "c"}}, true]}
+{"fn": "fetch_vector", "args": [0, "x", 0, null, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [null, null, {"a": "b"}, {}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [0, "x", 0, 0, {}]}
+{"fn": "fetch_vector", "args": [0, 0, [], {"a": {"b": "c"}}, "x"]}
+{"fn": "fetch_vector", "args": [[], ["a", 1], {"a": "b"}, {}, null]}
+{"fn": "fetch_vector", "args": [true, {"a": "b"}, {}, true, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, "x", {"a": "b"}, 0, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [true, ["a", 1], "x", "x", null]}
+{"fn": "fetch_vector", "args": [null, ["a", 1], [], "x", null]}
+{"fn": "fetch_vector", "args": ["x", true, null, {"a": "b"}, {}]}
+{"fn": "fetch_vector", "args": ["x", {"a": {"b": "c"}}, {}, true, 0]}
+{"fn": "fetch_vector", "args": [{}, true, true, 0, {"a": "b"}]}
+{"fn": "fetch_vector", "args": ["x", [], {"a": {"b": "c"}}, null, 0]}
+{"fn": "fetch_vector", "args": [["a", 1], {}, "x", {"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [{}, {"a": {"b": "c"}}, {"a": "b"}, {"a": "b"}, null]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, ["a", 1], ["a", 1], null, 0]}
+{"fn": "fetch_vector", "args": ["x", true, "X", {}, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": ["x", "x", {}, "x", ["a", 1]]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, null, 0, {"a": {"b": "c"}}, 0]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, {}, {}, {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [[], true, {"a": {"b": "c"}}, ["a", 1], ["a", 1]]}
+{"fn": "fetch_vector", "args": ["x", [], 0, {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {}, ["a", 1]]}
+{"fn": "fetch_vector", "args": [null, {"a": "b"}, [], true, {}]}
+{"fn": "fetch_vector", "args": [null, {"a": {"b": "c"}}, {"a": "b"}, null, "x"]}
+{"fn": "fetch_vector", "args": [["a", 1], "x", {"a": "b"}, null, 0]}
+{"fn": "fetch_vector", "args": [{}, 0, {"a": {"b": "c"}}, {}, []]}
+{"fn": "fetch_vector", "args": [null, 0, 0, true, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [0, null, [], {}, []]}
+{"fn": "fetch_vector", "args": [0, ["a", 1], {"a": {"b": "c"}}, "x", null]}
+{"fn": "fetch_vector", "args": [0, [], true, ["a", 1], {"a": "b"}]}
+{"fn": "fetch_vector", "args": ["x", true, "x", {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [{}, {"a": "b"}, true, [], 0]}
+{"fn": "fetch_vector", "args": [[], [], {"a": {"b": "c"}}, ["a", 1], ["a", 1]]}
+{"fn": "fetch_vector", "args": [0, [], {"a": "b"}, {"a": "b"}, "x"]}
+{"fn": "fetch_vector", "args": [["a", 1], [], null, [], "x"]}
+{"fn": "fetch_vector", "args": [true, 0, null, ["a", 1], 0]}
+{"fn": "fetch_vector", "args": [{}, {"a": {"b": "c"}}, 0, "x", true]}
+{"fn": "fetch_vector", "args": [["a", 1], {"a": {"b": "c"}}, true, null, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [[], null, [], {}, {}]}
+{"fn": "fetch_vector", "args": [["a", 1], [], null, {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [0, [], {"a": "b"}, ["a", 1], {"a": "b"}]}
+{"fn": "fetch_vector", "args": [["a", 1], ["a", 1], true, {}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [true, 0, true, [], ["a", 1]]}
+{"fn": "fetch_vector", "args": ["x", {"a": "b"}, {"a": {"b": "c"}}, [], true]}
+{"fn": "fetch_vector", "args": [{}, true, {"a": {"b": "c"}}, true, ["a", 1]]}
+{"fn": "fetch_vector", "args": [0, {"a": {"b": "c"}}, true, {"a": "b"}, 0]}
+{"fn": "fetch_vector", "args": [0, {"a": {"b": "c"}}, "x", {"a": {"b": "c"}}, ["a", 1]]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, "x", ["a", 1], ["a", 1], {}]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, [], ["a", 1], {"a": "b"}, true]}
+{"fn": "fetch_vector", "args": ["x", {"a": "b"}, [], ["a", 1], null]}
+{"fn": "fetch_vector", "args": [{}, {"a": {"b": "c"}}, {"a": {"b": "c"}}, {"a": "b"}, ["a", 1]]}
+{"fn": "fetch_vector", "args": ["x", {"a": {"b": "c"}}, 0, {}, 0]}
+{"fn": "fetch_vector", "args": [null, "x", 0, {}, []]}
+{"fn": "fetch_vector", "args": [true, ["a", 1], 0, [], []]}
+{"fn": "fetch_vector", "args": [["a", 1], true, null, [], ["a", 1]]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, true, {"a": "b"}, {}, 0]}
+{"fn": "fetch_vector", "args": [null, ["a", 1], {}, {"a": "b"}, "x"]}
+{"fn": "fetch_vector", "args": [0, {"a": "b"}, {"a": {"b": "c"}}, true, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [true, {}, 0, {"a": {"b": "c"}}, ["a", 1]]}
+{"fn": "fetch_vector", "args": [0, 0, 0, null, "x"]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, ["a", 1], "x", null, ["a", 1]]}
+{"fn": "fetch_vector", "args": [null, 0, {"a": {"b": "c"}}, true, "x"]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, ["a", 1], 0, 0, {}]}
+{"fn": "fetch_vector", "args": [true, 0, null, ["a", 1], "x"]}
+{"fn": "fetch_vector", "args": [0, null, [], {"a": "b"}, []]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, true, {}, {}, {"a": {"b": "c"}}]}
+{"fn": "fetch_vector", "args": [true, {}, "x", ["a", 1], 0]}
+{"fn": "fetch_vector", "args": ["x", {"a": "b"}, ["a", 1], [], 0]}
+{"fn": "fetch_vector", "args": ["x", "x", ["a", 1], {}, {"a": "b"}]}
+{"fn": "fetch_vector", "args": [0, {"a": {"b": "c"}}, {"a": {"b": "c"}}, "x", ["a", 1]]}
+{"fn": "fetch_vector", "args": [true, [], true, {"a": "b"}, []]}
+{"fn": "fetch_vector", "args": [true, {"a": "b"}, true, ["a", 1], {"a": "b"}]}
+{"fn": "fetch_vector", "args": [{}, "x", 0, {}, 0]}
+{"fn": "fetch_vector", "args": [true, {"a": "b"}, ["a", 1], {"a": "b"}, 0]}
+{"fn": "fetch_vector", "args": [true, ["a", 1], {"a": {"b": "c"}}, {}, []]}
+{"fn": "fetch_vector", "args": [["a", 1], true, "x", {}, 0]}
+{"fn": "fetch_vector", "args": [true, [], {"a": {"b": "c"}}, {}, null]}
+{"fn": "fetch_vector", "args": ["x", {}, {"a": {"b": "c"}}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": [{"a": {"b": "c"}}, [], {}, ["a", 1], {"a": "b"}]}
+{"fn": "fetch_vector", "args": [{}, {"a": {"b": "c"}}, {}, ["a", 1], null]}
+{"fn": "fetch_vector", "args": [[], {"a": {"b": "c"}}, {"a": {"b": "c"}}, true, "x"]}
+{"fn": "fetch_vector", "args": [0, null, {"a": "b"}, null, []]}
+{"fn": "fetch_vector", "args": ["x", [], {"a": "b"}, null, ["a", 1]]}
+{"fn": "fetch_vector", "args": [true, null, ["a", 1], {}, null]}
+{"fn": "fetch_vector", "args": [{"a": "b"}, null, {}, "x", ["a", 1]]}
+{"fn": "fetch_vector", "args": [0, {}, ["a", 1], null, 0]}
+{"fn": "fetch_vector", "args": [["a", 1], {}, {}, "x", "x"]}
+{"fn": "fetch_vector", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, null, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, null, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": [[3, 1, 2], null, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": [{}, null, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": ["x", {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": ["x", {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": ["x", [3, 1, 2], {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": ["x", {}, {}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": ["x", null, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": ["x", null, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": ["x", null, [3, 1, 2], {"a": {"b": "c"}}, []]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, []]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, []]}
+{"fn": "fetch_vector", "args": ["x", null, {}, [3, 1, 2], []]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {}, []]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {"a": {"b": "c"}}, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {"a": {"b": "c"}}, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {"a": {"b": "c"}}, [3, 1, 2]]}
+{"fn": "fetch_vector", "args": ["x", null, {}, {"a": {"b": "c"}}, {}]}
+{"fn": "verify_vector", "args": ["x", {"a": "b"}]}
+{"fn": "verify_vector", "args": ["x", {}]}
+{"fn": "verify_vector", "args": [null, []]}
+{"fn": "verify_vector", "args": [[], true]}
+{"fn": "verify_vector", "args": [["a", 1], true]}
+{"fn": "verify_vector", "args": [null, 0]}
+{"fn": "verify_vector", "args": [null, {}]}
+{"fn": "verify_vector", "args": [{}, {"a": "b"}]}
+{"fn": "verify_vector", "args": [true, "x"]}
+{"fn": "verify_vector", "args": [[], 0]}
+{"fn": "verify_vector", "args": ["x", null]}
+{"fn": "verify_vector", "args": [0, null]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, 0]}
+{"fn": "verify_vector", "args": [{"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": [true, null]}
+{"fn": "verify_vector", "args": [["a", 1], 0]}
+{"fn": "verify_vector", "args": [{}, []]}
+{"fn": "verify_vector", "args": [true, []]}
+{"fn": "verify_vector", "args": [{"a": "b"}, {"a": "b"}]}
+{"fn": "verify_vector", "args": [true, {"a": "b"}]}
+{"fn": "verify_vector", "args": [null, ["a", 1]]}
+{"fn": "verify_vector", "args": [true, ["a", 1]]}
+{"fn": "verify_vector", "args": [[], {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": [["a", 1], "x"]}
+{"fn": "verify_vector", "args": [["a", 1], ["a", 1]]}
+{"fn": "verify_vector", "args": [[], null]}
+{"fn": "verify_vector", "args": [[], []]}
+{"fn": "verify_vector", "args": [{"a": "b"}, {}]}
+{"fn": "verify_vector", "args": [["a", 1], {"a": "b"}]}
+{"fn": "verify_vector", "args": [0, 0]}
+{"fn": "verify_vector", "args": [null, "x"]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, "x"]}
+{"fn": "verify_vector", "args": [{"a": "b"}, "x"]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, []]}
+{"fn": "verify_vector", "args": [null, null]}
+{"fn": "verify_vector", "args": [0, {"a": "b"}]}
+{"fn": "verify_vector", "args": [true, {}]}
+{"fn": "verify_vector", "args": [{}, true]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, true]}
+{"fn": "verify_vector", "args": [null, {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": ["x", []]}
+{"fn": "verify_vector", "args": [{}, {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": [0, {}]}
+{"fn": "verify_vector", "args": ["x", {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": [["a", 1], {}]}
+{"fn": "verify_vector", "args": ["x", "x"]}
+{"fn": "verify_vector", "args": [{"a": "b"}, 0]}
+{"fn": "verify_vector", "args": [[], ["a", 1]]}
+{"fn": "verify_vector", "args": [{"a": "b"}, null]}
+{"fn": "verify_vector", "args": [["a", 1], null]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, ["a", 1]]}
+{"fn": "verify_vector", "args": [0, "x"]}
+{"fn": "verify_vector", "args": [{}, ["a", 1]]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "verify_vector", "args": [0, true]}
+{"fn": "verify_vector", "args": [0, ["a", 1]]}
+{"fn": "verify_vector", "args": [{"a": "b"}, ["a", 1]]}
+{"fn": "verify_vector", "args": [true, true]}
+{"fn": "verify_vector", "args": [{}, null]}
+{"fn": "verify_vector", "args": ["x", true]}
+{"fn": "verify_vector", "args": [true, 0]}
+{"fn": "verify_vector", "args": ["x", 0]}
+{"fn": "verify_vector", "args": [null, {"a": "b"}]}
+{"fn": "verify_vector", "args": [0, []]}
+{"fn": "verify_vector", "args": [0, {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, {}]}
+{"fn": "verify_vector", "args": [{}, 0]}
+{"fn": "verify_vector", "args": [["a", 1], []]}
+{"fn": "verify_vector", "args": [["a", 1], {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": [{}, "x"]}
+{"fn": "verify_vector", "args": [{}, {}]}
+{"fn": "verify_vector", "args": ["x", ["a", 1]]}
+{"fn": "verify_vector", "args": [{"a": {"b": "c"}}, null]}
+{"fn": "verify_vector", "args": [null, true]}
+{"fn": "verify_vector", "args": [[], {"a": "b"}]}
+{"fn": "verify_vector", "args": [true, {"a": {"b": "c"}}]}
+{"fn": "verify_vector", "args": [[], {}]}
+{"fn": "verify_vector", "args": [{"a": "b"}, []]}
+{"fn": "verify_vector", "args": [[], "x"]}
+{"fn": "verify_vector", "args": [{"a": "b"}, true]}
+{"fn": "verify_vector", "args": ["X", "x"]}
+{"fn": "verify_vector", "args": ["x", "X"]}
+{"fn": "verify_vector", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {"a": "b"}]}
+{"fn": "verify_vector", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {"a": "b"}]}
+{"fn": "verify_vector", "args": [[3, 1, 2], {"a": "b"}]}
+{"fn": "verify_vector", "args": ["x", {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}]}
+{"fn": "verify_vector", "args": ["x", {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}]}
+{"fn": "verify_vector", "args": ["x", [3, 1, 2]]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, null, 0]}
+{"fn": "render_config", "args": [["a", 1], "x", 0, {"a": "b"}, 0]}
+{"fn": "render_config", "args": ["x", "x", true, ["a", 1], 0]}
+{"fn": "render_config", "args": [{"a": "b"}, ["a", 1], {}, true, 0]}
+{"fn": "render_config", "args": [["a", 1], {"a": "b"}, [], ["a", 1], "x"]}
+{"fn": "render_config", "args": [["a", 1], "x", 0, true, null]}
+{"fn": "render_config", "args": [{}, [], 0, [], {}]}
+{"fn": "render_config", "args": [true, {}, {"a": {"b": "c"}}, null, "x"]}
+{"fn": "render_config", "args": ["x", {}, true, ["a", 1], true]}
+{"fn": "render_config", "args": [["a", 1], ["a", 1], {"a": "b"}, null, "x"]}
+{"fn": "render_config", "args": [true, {}, ["a", 1], 0, {}]}
+{"fn": "render_config", "args": [true, {}, true, null, {}]}
+{"fn": "render_config", "args": ["x", null, [], [], ["a", 1]]}
+{"fn": "render_config", "args": [["a", 1], {"a": {"b": "c"}}, ["a", 1], null, "x"]}
+{"fn": "render_config", "args": [0, 0, [], [], 0]}
+{"fn": "render_config", "args": [[], 0, true, 0, null]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, 0, {"a": {"b": "c"}}, {}]}
+{"fn": "render_config", "args": [{"a": "b"}, {"a": "b"}, [], ["a", 1], {"a": "b"}]}
+{"fn": "render_config", "args": ["x", 0, ["a", 1], "x", null]}
+{"fn": "render_config", "args": ["x", ["a", 1], {"a": {"b": "c"}}, {"a": "b"}, {}]}
+{"fn": "render_config", "args": [[], true, 0, ["a", 1], true]}
+{"fn": "render_config", "args": [true, 0, {}, "x", null]}
+{"fn": "render_config", "args": ["x", null, null, [], "x"]}
+{"fn": "render_config", "args": [0, null, ["a", 1], {"a": {"b": "c"}}, {}]}
+{"fn": "render_config", "args": [["a", 1], {"a": {"b": "c"}}, "x", [], true]}
+{"fn": "render_config", "args": ["x", ["a", 1], 0, {"a": "b"}, null]}
+{"fn": "render_config", "args": [["a", 1], {}, {}, {}, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [0, ["a", 1], ["a", 1], {}, null]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, null, null, {}, "x"]}
+{"fn": "render_config", "args": [{}, ["a", 1], [], true, {}]}
+{"fn": "render_config", "args": [[], [], {"a": {"b": "c"}}, null, true]}
+{"fn": "render_config", "args": [{}, 0, 0, {"a": {"b": "c"}}, "x"]}
+{"fn": "render_config", "args": [{}, {"a": "b"}, {"a": "b"}, null, {}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {}, ["a", 1], true, {"a": "b"}]}
+{"fn": "render_config", "args": [true, "x", {}, [], {"a": "b"}]}
+{"fn": "render_config", "args": [["a", 1], ["a", 1], 0, null, true]}
+{"fn": "render_config", "args": [true, {}, 0, {}, 0]}
+{"fn": "render_config", "args": [{}, {"a": {"b": "c"}}, "x", ["a", 1], {}]}
+{"fn": "render_config", "args": [{"a": "b"}, [], {"a": {"b": "c"}}, null, {}]}
+{"fn": "render_config", "args": [0, ["a", 1], ["a", 1], {}, true]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, "x", 0, 0, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [["a", 1], "x", "x", true, 0]}
+{"fn": "render_config", "args": [["a", 1], null, true, true, 0]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, "x", 0, "x", ["a", 1]]}
+{"fn": "render_config", "args": [0, ["a", 1], "x", {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "render_config", "args": [true, {"a": "b"}, {"a": "b"}, null, true]}
+{"fn": "render_config", "args": [null, 0, ["a", 1], 0, ["a", 1]]}
+{"fn": "render_config", "args": [{}, true, ["a", 1], {"a": {"b": "c"}}, true]}
+{"fn": "render_config", "args": [["a", 1], {"a": {"b": "c"}}, true, {"a": {"b": "c"}}, {}]}
+{"fn": "render_config", "args": [{"a": "b"}, 0, true, {"a": {"b": "c"}}, []]}
+{"fn": "render_config", "args": [0, {"a": "b"}, 0, {"a": {"b": "c"}}, null]}
+{"fn": "render_config", "args": [0, true, "x", {}, {"a": "b"}]}
+{"fn": "render_config", "args": [{"a": "b"}, ["a", 1], "x", ["a", 1], true]}
+{"fn": "render_config", "args": [["a", 1], {}, 0, "x", null]}
+{"fn": "render_config", "args": [null, true, null, [], "x"]}
+{"fn": "render_config", "args": [[], [], true, [], 0]}
+{"fn": "render_config", "args": ["x", 0, {}, "x", true]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, [], 0, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [null, "x", null, true, {}]}
+{"fn": "render_config", "args": [0, {"a": "b"}, {"a": {"b": "c"}}, true, []]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, null, {"a": {"b": "c"}}, 0, true]}
+{"fn": "render_config", "args": ["x", null, true, {"a": {"b": "c"}}, true]}
+{"fn": "render_config", "args": [{"a": "b"}, null, null, true, 0]}
+{"fn": "render_config", "args": ["x", null, true, {"a": "b"}, {"a": "b"}]}
+{"fn": "render_config", "args": [[], ["a", 1], true, 0, {}]}
+{"fn": "render_config", "args": [["a", 1], {}, {}, null, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [[], ["a", 1], "x", [], true]}
+{"fn": "render_config", "args": [true, {"a": {"b": "c"}}, [], "x", []]}
+{"fn": "render_config", "args": [null, {"a": {"b": "c"}}, null, null, 0]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, ["a", 1], {"a": {"b": "c"}}, [], {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [{}, "x", ["a", 1], true, "x"]}
+{"fn": "render_config", "args": ["x", "x", {}, {}, "x"]}
+{"fn": "render_config", "args": [["a", 1], "x", {}, null, 0]}
+{"fn": "render_config", "args": [null, "x", {"a": "b"}, ["a", 1], ["a", 1]]}
+{"fn": "render_config", "args": [0, true, null, {"a": {"b": "c"}}, null]}
+{"fn": "render_config", "args": [null, [], true, {"a": "b"}, {}]}
+{"fn": "render_config", "args": [["a", 1], "x", {"a": {"b": "c"}}, {"a": {"b": "c"}}, true]}
+{"fn": "render_config", "args": [{"a": "b"}, "x", {"a": {"b": "c"}}, true, {}]}
+{"fn": "render_config", "args": [["a", 1], null, true, true, "x"]}
+{"fn": "render_config", "args": [true, [], {"a": "b"}, {}, {}]}
+{"fn": "render_config", "args": ["x", [], {}, [], {"a": "b"}]}
+{"fn": "render_config", "args": [null, "x", {"a": "b"}, {"a": "b"}, "x"]}
+{"fn": "render_config", "args": [{"a": "b"}, true, {"a": "b"}, "x", 0]}
+{"fn": "render_config", "args": [[], {"a": "b"}, "x", 0, true]}
+{"fn": "render_config", "args": [{}, 0, "x", true, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {"a": "b"}, [], {"a": {"b": "c"}}, {}]}
+{"fn": "render_config", "args": [["a", 1], {}, true, 0, "x"]}
+{"fn": "render_config", "args": [null, ["a", 1], {"a": "b"}, {"a": "b"}, {"a": "b"}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, 0, null, null, null]}
+{"fn": "render_config", "args": [["a", 1], [], {"a": {"b": "c"}}, true, {"a": "b"}]}
+{"fn": "render_config", "args": [["a", 1], "x", {"a": "b"}, "x", 0]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, "x", null, {"a": "b"}, []]}
+{"fn": "render_config", "args": [null, 0, ["a", 1], 0, null]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, true, ["a", 1], 0, {"a": "b"}]}
+{"fn": "render_config", "args": [["a", 1], true, ["a", 1], "x", ["a", 1]]}
+{"fn": "render_config", "args": [["a", 1], [], "x", {"a": {"b": "c"}}, "x"]}
+{"fn": "render_config", "args": [null, {"a": {"b": "c"}}, {"a": "b"}, [], null]}
+{"fn": "render_config", "args": [[], null, 0, ["a", 1], "x"]}
+{"fn": "render_config", "args": ["x", {"a": {"b": "c"}}, {}, true, ["a", 1]]}
+{"fn": "render_config", "args": [["a", 1], [], [], {"a": {"b": "c"}}, {}]}
+{"fn": "render_config", "args": ["x", {"a": {"b": "c"}}, 0, true, {"a": "b"}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, [], null, {}, ["a", 1]]}
+{"fn": "render_config", "args": [["a", 1], {"a": {"b": "c"}}, "x", {"a": {"b": "c"}}, ["a", 1]]}
+{"fn": "render_config", "args": [[], 0, {"a": {"b": "c"}}, {}, []]}
+{"fn": "render_config", "args": [{}, "x", {}, true, 0]}
+{"fn": "render_config", "args": [true, {"a": "b"}, 0, true, 0]}
+{"fn": "render_config", "args": [{"a": "b"}, true, "x", "x", ["a", 1]]}
+{"fn": "render_config", "args": [["a", 1], {"a": {"b": "c"}}, null, [], 0]}
+{"fn": "render_config", "args": ["x", 0, null, {}, 0]}
+{"fn": "render_config", "args": [[], null, null, ["a", 1], ["a", 1]]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {}, null, "x", {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [null, ["a", 1], true, [], ["a", 1]]}
+{"fn": "render_config", "args": [0, {}, {"a": {"b": "c"}}, null, ["a", 1]]}
+{"fn": "render_config", "args": [{"a": "b"}, {"a": "b"}, {"a": {"b": "c"}}, ["a", 1], 0]}
+{"fn": "render_config", "args": [{"a": "b"}, {}, "x", 0, null]}
+{"fn": "render_config", "args": [0, ["a", 1], {"a": "b"}, {"a": {"b": "c"}}, "x"]}
+{"fn": "render_config", "args": [0, "x", {"a": {"b": "c"}}, null, 0]}
+{"fn": "render_config", "args": [{}, null, null, "x", {}]}
+{"fn": "render_config", "args": [true, 0, {"a": "b"}, null, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [["a", 1], true, [], 0, true]}
+{"fn": "render_config", "args": ["x", 0, {"a": {"b": "c"}}, {}, ["a", 1]]}
+{"fn": "render_config", "args": [["a", 1], true, null, {"a": "b"}, {}]}
+{"fn": "render_config", "args": [null, [], ["a", 1], {}, null]}
+{"fn": "render_config", "args": [["a", 1], {}, 0, true, []]}
+{"fn": "render_config", "args": [{"a": "b"}, {"a": "b"}, null, [], "x"]}
+{"fn": "render_config", "args": [{}, 0, null, null, {"a": "b"}]}
+{"fn": "render_config", "args": [["a", 1], {"a": {"b": "c"}}, {"a": "b"}, true, {}]}
+{"fn": "render_config", "args": [0, null, true, {"a": {"b": "c"}}, true]}
+{"fn": "render_config", "args": ["x", ["a", 1], {"a": {"b": "c"}}, {"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [0, null, ["a", 1], true, null]}
+{"fn": "render_config", "args": [true, ["a", 1], {"a": "b"}, 0, true]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, ["a", 1], {}, ["a", 1], null]}
+{"fn": "render_config", "args": [{}, "x", [], ["a", 1], {"a": "b"}]}
+{"fn": "render_config", "args": [["a", 1], [], {"a": {"b": "c"}}, {"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [[], {"a": "b"}, {"a": {"b": "c"}}, true, []]}
+{"fn": "render_config", "args": [true, ["a", 1], "x", {"a": "b"}, []]}
+{"fn": "render_config", "args": ["x", 0, 0, {"a": "b"}, 0]}
+{"fn": "render_config", "args": [[], 0, true, 0, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [["a", 1], "x", null, "x", {}]}
+{"fn": "render_config", "args": ["x", {"a": {"b": "c"}}, true, true, []]}
+{"fn": "render_config", "args": [null, {}, "x", "x", {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [["a", 1], true, {}, {"a": "b"}, "x"]}
+{"fn": "render_config", "args": [null, ["a", 1], {}, true, {}]}
+{"fn": "render_config", "args": [{"a": "b"}, {"a": "b"}, {"a": "b"}, true, {"a": "b"}]}
+{"fn": "render_config", "args": ["x", "x", {"a": {"b": "c"}}, true, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, null, {"a": "b"}, 0]}
+{"fn": "render_config", "args": [0, {"a": {"b": "c"}}, [], null, true]}
+{"fn": "render_config", "args": [{}, null, [], {"a": "b"}, null]}
+{"fn": "render_config", "args": [[], "x", 0, null, {"a": "b"}]}
+{"fn": "render_config", "args": [0, null, [], {"a": {"b": "c"}}, {}]}
+{"fn": "render_config", "args": [null, {}, null, {}, ["a", 1]]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, ["a", 1], {}, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [null, ["a", 1], ["a", 1], {}, "x"]}
+{"fn": "render_config", "args": [null, "x", true, {"a": {"b": "c"}}, true]}
+{"fn": "render_config", "args": ["x", {"a": "b"}, true, {"a": {"b": "c"}}, 0]}
+{"fn": "render_config", "args": [["a", 1], {}, [], "x", true]}
+{"fn": "render_config", "args": [{"a": "b"}, null, "x", true, []]}
+{"fn": "render_config", "args": [true, null, true, null, {"a": "b"}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {"a": "b"}, ["a", 1], {}, null]}
+{"fn": "render_config", "args": [{"a": "b"}, null, {}, 0, []]}
+{"fn": "render_config", "args": [["a", 1], {}, 0, {}, {"a": "b"}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, "x", {"a": {"b": "c"}}, {"a": "b"}, []]}
+{"fn": "render_config", "args": [0, 0, null, "x", {}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, [], {}, [], 0]}
+{"fn": "render_config", "args": [{"a": "b"}, true, {"a": "b"}, ["a", 1], []]}
+{"fn": "render_config", "args": [{"a": "b"}, {"a": "b"}, [], [], {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [0, 0, {}, ["a", 1], null]}
+{"fn": "render_config", "args": [{}, {"a": "b"}, 0, 0, {"a": "b"}]}
+{"fn": "render_config", "args": [{"a": "b"}, [], {}, {"a": "b"}, {}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, ["a", 1], "x", "x", {}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, ["a", 1], {"a": "b"}, {"a": {"b": "c"}}, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, [], {"a": {"b": "c"}}, {}, ["a", 1]]}
+{"fn": "render_config", "args": [{}, {"a": {"b": "c"}}, {"a": "b"}, 0, "x"]}
+{"fn": "render_config", "args": [{"a": "b"}, true, {}, ["a", 1], {"a": "b"}]}
+{"fn": "render_config", "args": [[], {"a": "b"}, ["a", 1], "x", null]}
+{"fn": "render_config", "args": [["a", 1], {"a": "b"}, "x", null, ["a", 1]]}
+{"fn": "render_config", "args": [{}, null, "x", [], "x"]}
+{"fn": "render_config", "args": [{}, {"a": {"b": "c"}}, {"a": {"b": "c"}}, ["a", 1], ["a", 1]]}
+{"fn": "render_config", "args": [0, {"a": "b"}, ["a", 1], null, true]}
+{"fn": "render_config", "args": [{}, 0, {"a": {"b": "c"}}, 0, "x"]}
+{"fn": "render_config", "args": [{}, "x", "x", {"a": {"b": "c"}}, 0]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, [], {"a": {"b": "c"}}, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, null, {"a": {"b": "c"}}, "x", {"a": "b"}]}
+{"fn": "render_config", "args": [0, null, "x", ["a", 1], 0]}
+{"fn": "render_config", "args": [["a", 1], ["a", 1], "x", {}, {}]}
+{"fn": "render_config", "args": [true, [], [], ["a", 1], {}]}
+{"fn": "render_config", "args": [{"a": "b"}, {"a": "b"}, ["a", 1], "x", null]}
+{"fn": "render_config", "args": [null, true, ["a", 1], 0, {}]}
+{"fn": "render_config", "args": [{"a": "b"}, 0, true, {}, true]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, 0, ["a", 1], {"a": "b"}]}
+{"fn": "render_config", "args": [null, [], null, ["a", 1], null]}
+{"fn": "render_config", "args": [null, ["a", 1], null, ["a", 1], 0]}
+{"fn": "render_config", "args": [true, 0, {"a": "b"}, ["a", 1], ["a", 1]]}
+{"fn": "render_config", "args": [{"a": "b"}, true, true, {"a": {"b": "c"}}, null]}
+{"fn": "render_config", "args": [{"a": {"b": "c"}}, ["a", 1], null, "x", true]}
+{"fn": "render_config", "args": [{}, "x", 0, "x", null]}
+{"fn": "render_config", "args": [{"a": "b"}, {"a": "b"}, {}, "x", []]}
+{"fn": "render_config", "args": [[], null, {"a": {"b": "c"}}, {}, []]}
+{"fn": "render_config", "args": [true, {"a": "b"}, ["a", 1], {}, {"a": {"b": "c"}}]}
+{"fn": "render_config", "args": [{}, {"a": {"b": "c"}}, "x", {"a": {"b": "c"}}, []]}
+{"fn": "render_config", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {}, {"a": {"b": "c"}}, null, 0]}
+{"fn": "render_config", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {}, {"a": {"b": "c"}}, null, 0]}
+{"fn": "render_config", "args": [[3, 1, 2], {}, {"a": {"b": "c"}}, null, 0]}
+{"fn": "render_config", "args": [{}, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {"a": {"b": "c"}}, null, 0]}
+{"fn": "render_config", "args": [{}, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {"a": {"b": "c"}}, null, 0]}
+{"fn": "render_config", "args": [{}, [3, 1, 2], {"a": {"b": "c"}}, null, 0]}
+{"fn": "render_config", "args": [{}, {}, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, null, 0]}
+{"fn": "render_config", "args": [{}, {}, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, null, 0]}
+{"fn": "render_config", "args": [{}, {}, [3, 1, 2], null, 0]}
+{"fn": "render_config", "args": [{}, {}, {}, null, 0]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, 0]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, 0]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, [3, 1, 2], 0]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, {}, 0]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, null, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, null, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, null, [3, 1, 2]]}
+{"fn": "render_config", "args": [{}, {}, {"a": {"b": "c"}}, null, {}]}
+{"fn": "env_for", "args": ["x", true, []]}
+{"fn": "env_for", "args": [null, "x", []]}
+{"fn": "env_for", "args": [[], "x", {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [["a", 1], {}, []]}
+{"fn": "env_for", "args": [["a", 1], {"a": "b"}, []]}
+{"fn": "env_for", "args": [{"a": "b"}, {"a": {"b": "c"}}, "x"]}
+{"fn": "env_for", "args": [{}, {}, true]}
+{"fn": "env_for", "args": ["x", {}, []]}
+{"fn": "env_for", "args": [[], [], null]}
+{"fn": "env_for", "args": [[], null, {}]}
+{"fn": "env_for", "args": ["x", {}, ["a", 1]]}
+{"fn": "env_for", "args": [{}, true, []]}
+{"fn": "env_for", "args": [[], {"a": {"b": "c"}}, []]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, "x"]}
+{"fn": "env_for", "args": [null, 0, []]}
+{"fn": "env_for", "args": [null, true, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [0, {}, {}]}
+{"fn": "env_for", "args": [true, {}, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": ["x", null, true]}
+{"fn": "env_for", "args": [0, "x", {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [true, [], true]}
+{"fn": "env_for", "args": [0, true, null]}
+{"fn": "env_for", "args": [[], null, {"a": "b"}]}
+{"fn": "env_for", "args": [0, "x", ["a", 1]]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, {"a": "b"}, null]}
+{"fn": "env_for", "args": ["x", 0, 0]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, {"a": "b"}, []]}
+{"fn": "env_for", "args": [null, ["a", 1], []]}
+{"fn": "env_for", "args": [{}, ["a", 1], true]}
+{"fn": "env_for", "args": [null, {"a": "b"}, {"a": "b"}]}
+{"fn": "env_for", "args": [{"a": "b"}, {"a": {"b": "c"}}, null]}
+{"fn": "env_for", "args": [null, "x", {"a": "b"}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, "x", 0]}
+{"fn": "env_for", "args": ["x", 0, {"a": "b"}]}
+{"fn": "env_for", "args": [0, "x", {"a": "b"}]}
+{"fn": "env_for", "args": [true, {"a": "b"}, 0]}
+{"fn": "env_for", "args": [null, ["a", 1], true]}
+{"fn": "env_for", "args": [{"a": "b"}, {"a": "b"}, []]}
+{"fn": "env_for", "args": [null, {"a": {"b": "c"}}, {}]}
+{"fn": "env_for", "args": [[], 0, {"a": "b"}]}
+{"fn": "env_for", "args": [["a", 1], {"a": "b"}, {}]}
+{"fn": "env_for", "args": [null, ["a", 1], 0]}
+{"fn": "env_for", "args": [[], "x", 0]}
+{"fn": "env_for", "args": [true, "x", ["a", 1]]}
+{"fn": "env_for", "args": ["x", "x", {}]}
+{"fn": "env_for", "args": [true, {"a": {"b": "c"}}, true]}
+{"fn": "env_for", "args": ["x", [], 0]}
+{"fn": "env_for", "args": [[], true, 0]}
+{"fn": "env_for", "args": ["x", ["a", 1], {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [0, {}, null]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, {"a": "b"}, ["a", 1]]}
+{"fn": "env_for", "args": [{}, {"a": "b"}, 0]}
+{"fn": "env_for", "args": [{"a": "b"}, null, null]}
+{"fn": "env_for", "args": ["x", {}, true]}
+{"fn": "env_for", "args": [true, true, []]}
+{"fn": "env_for", "args": [null, true, true]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, 0, true]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, null, {}]}
+{"fn": "env_for", "args": ["x", "x", []]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, {}, []]}
+{"fn": "env_for", "args": [null, ["a", 1], ["a", 1]]}
+{"fn": "env_for", "args": [0, [], true]}
+{"fn": "env_for", "args": [null, [], ["a", 1]]}
+{"fn": "env_for", "args": ["x", [], {}]}
+{"fn": "env_for", "args": [null, {"a": {"b": "c"}}, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [0, {"a": "b"}, {"a": "b"}]}
+{"fn": "env_for", "args": [{"a": "b"}, ["a", 1], {}]}
+{"fn": "env_for", "args": [{}, ["a", 1], "x"]}
+{"fn": "env_for", "args": [true, [], 0]}
+{"fn": "env_for", "args": [true, {"a": {"b": "c"}}, []]}
+{"fn": "env_for", "args": ["x", [], null]}
+{"fn": "env_for", "args": [0, [], {"a": "b"}]}
+{"fn": "env_for", "args": [[], {"a": "b"}, "x"]}
+{"fn": "env_for", "args": [null, {"a": "b"}, null]}
+{"fn": "env_for", "args": [{"a": "b"}, [], 0]}
+{"fn": "env_for", "args": ["x", "x", 0]}
+{"fn": "env_for", "args": ["x", null, "x"]}
+{"fn": "env_for", "args": [{"a": "b"}, [], null]}
+{"fn": "env_for", "args": [[], true, "x"]}
+{"fn": "env_for", "args": [null, ["a", 1], "x"]}
+{"fn": "env_for", "args": ["x", [], "x"]}
+{"fn": "env_for", "args": [["a", 1], "x", {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": ["x", {"a": {"b": "c"}}, true]}
+{"fn": "env_for", "args": ["x", {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "env_for", "args": [["a", 1], true, true]}
+{"fn": "env_for", "args": [[], true, {}]}
+{"fn": "env_for", "args": [["a", 1], {"a": {"b": "c"}}, 0]}
+{"fn": "env_for", "args": [null, {}, 0]}
+{"fn": "env_for", "args": [[], null, "x"]}
+{"fn": "env_for", "args": [{"a": "b"}, null, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [{}, {"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": ["x", {"a": "b"}, 0]}
+{"fn": "env_for", "args": [[], ["a", 1], {}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, ["a", 1], "x"]}
+{"fn": "env_for", "args": [0, {}, {"a": "b"}]}
+{"fn": "env_for", "args": [{}, "x", ["a", 1]]}
+{"fn": "env_for", "args": ["x", {"a": {"b": "c"}}, []]}
+{"fn": "env_for", "args": [true, "x", {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [{}, null, true]}
+{"fn": "env_for", "args": [["a", 1], {}, null]}
+{"fn": "env_for", "args": [["a", 1], null, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [true, null, []]}
+{"fn": "env_for", "args": [["a", 1], [], null]}
+{"fn": "env_for", "args": [[], {"a": "b"}, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, [], ["a", 1]]}
+{"fn": "env_for", "args": [["a", 1], {"a": "b"}, true]}
+{"fn": "env_for", "args": [{"a": "b"}, null, 0]}
+{"fn": "env_for", "args": [{}, [], {"a": "b"}]}
+{"fn": "env_for", "args": [null, {"a": "b"}, []]}
+{"fn": "env_for", "args": [["a", 1], null, "x"]}
+{"fn": "env_for", "args": [0, {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "env_for", "args": [{}, null, {"a": "b"}]}
+{"fn": "env_for", "args": [[], ["a", 1], 0]}
+{"fn": "env_for", "args": [[], {}, 0]}
+{"fn": "env_for", "args": [[], {"a": {"b": "c"}}, 0]}
+{"fn": "env_for", "args": [[], ["a", 1], ["a", 1]]}
+{"fn": "env_for", "args": [0, [], {}]}
+{"fn": "env_for", "args": [["a", 1], 0, "x"]}
+{"fn": "env_for", "args": [0, true, "x"]}
+{"fn": "env_for", "args": [{"a": "b"}, 0, 0]}
+{"fn": "env_for", "args": [true, {}, null]}
+{"fn": "env_for", "args": ["x", 0, ["a", 1]]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, 0, {"a": "b"}]}
+{"fn": "env_for", "args": ["x", "x", ["a", 1]]}
+{"fn": "env_for", "args": [["a", 1], ["a", 1], null]}
+{"fn": "env_for", "args": [{"a": "b"}, true, {"a": "b"}]}
+{"fn": "env_for", "args": [true, null, 0]}
+{"fn": "env_for", "args": [{}, true, true]}
+{"fn": "env_for", "args": [0, [], null]}
+{"fn": "env_for", "args": [true, {}, 0]}
+{"fn": "env_for", "args": [{}, [], {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [[], [], {}]}
+{"fn": "env_for", "args": [[], {"a": {"b": "c"}}, true]}
+{"fn": "env_for", "args": [["a", 1], 0, []]}
+{"fn": "env_for", "args": ["x", "x", "x"]}
+{"fn": "env_for", "args": [true, {"a": {"b": "c"}}, 0]}
+{"fn": "env_for", "args": [true, ["a", 1], null]}
+{"fn": "env_for", "args": [null, [], {"a": "b"}]}
+{"fn": "env_for", "args": [["a", 1], {"a": {"b": "c"}}, {}]}
+{"fn": "env_for", "args": [["a", 1], true, "x"]}
+{"fn": "env_for", "args": [true, true, true]}
+{"fn": "env_for", "args": [{"a": "b"}, true, []]}
+{"fn": "env_for", "args": [["a", 1], ["a", 1], "x"]}
+{"fn": "env_for", "args": [{}, true, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [[], ["a", 1], {"a": "b"}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, "x", {"a": "b"}]}
+{"fn": "env_for", "args": [true, {}, {"a": "b"}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, [], {}]}
+{"fn": "env_for", "args": [{}, [], true]}
+{"fn": "env_for", "args": [["a", 1], 0, true]}
+{"fn": "env_for", "args": [null, null, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, null, "x"]}
+{"fn": "env_for", "args": ["x", ["a", 1], null]}
+{"fn": "env_for", "args": [{"a": "b"}, {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, true, {"a": "b"}]}
+{"fn": "env_for", "args": [[], [], {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": ["x", {"a": "b"}, {"a": "b"}]}
+{"fn": "env_for", "args": [null, "x", null]}
+{"fn": "env_for", "args": [0, 0, {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [{}, 0, "x"]}
+{"fn": "env_for", "args": [{}, "x", true]}
+{"fn": "env_for", "args": ["x", "x", {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}, ["a", 1]]}
+{"fn": "env_for", "args": [true, "x", null]}
+{"fn": "env_for", "args": [["a", 1], {"a": {"b": "c"}}, ["a", 1]]}
+{"fn": "env_for", "args": [0, 0, {}]}
+{"fn": "env_for", "args": [["a", 1], {"a": {"b": "c"}}, {"a": "b"}]}
+{"fn": "env_for", "args": [["a", 1], null, []]}
+{"fn": "env_for", "args": [null, null, {}]}
+{"fn": "env_for", "args": [0, [], []]}
+{"fn": "env_for", "args": [{"a": "b"}, true, true]}
+{"fn": "env_for", "args": [null, 0, ["a", 1]]}
+{"fn": "env_for", "args": [["a", 1], "x", []]}
+{"fn": "env_for", "args": [{"a": "b"}, "x", 0]}
+{"fn": "env_for", "args": [{"a": "b"}, {}, null]}
+{"fn": "env_for", "args": [true, {"a": "b"}, null]}
+{"fn": "env_for", "args": [null, {"a": {"b": "c"}}, true]}
+{"fn": "env_for", "args": [["a", 1], {"a": {"b": "c"}}, "x"]}
+{"fn": "env_for", "args": [0, {"a": {"b": "c"}}, true]}
+{"fn": "env_for", "args": [["a", 1], true, []]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, {"a": "b"}, true]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, true, true]}
+{"fn": "env_for", "args": [{"a": "b"}, null, {}]}
+{"fn": "env_for", "args": [null, {"a": {"b": "c"}}, ["a", 1]]}
+{"fn": "env_for", "args": [true, 0, "x"]}
+{"fn": "env_for", "args": [["a", 1], null, {"a": "b"}]}
+{"fn": "env_for", "args": [["a", 1], {}, {"a": "b"}]}
+{"fn": "env_for", "args": [null, null, {"a": "b"}]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, {}, ["a", 1]]}
+{"fn": "env_for", "args": [true, 0, 0]}
+{"fn": "env_for", "args": [true, ["a", 1], {}]}
+{"fn": "env_for", "args": [[], true, null]}
+{"fn": "env_for", "args": [{"a": {"b": "c"}}, 0, "x"]}
+{"fn": "env_for", "args": [true, 0, null]}
+{"fn": "env_for", "args": [{}, 0, 0]}
+{"fn": "env_for", "args": ["x", true, ["a", 1]]}
+{"fn": "env_for", "args": [{"a": "b"}, "x", null]}
+{"fn": "env_for", "args": [0, [], {"a": {"b": "c"}}]}
+{"fn": "env_for", "args": ["x", ["a", 1], true]}
+{"fn": "env_for", "args": [null, 0, true]}
+{"fn": "env_for", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, true, []]}
+{"fn": "env_for", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, true, []]}
+{"fn": "env_for", "args": [[3, 1, 2], true, []]}
+{"fn": "env_for", "args": ["x", {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, []]}
+{"fn": "env_for", "args": ["x", {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, []]}
+{"fn": "env_for", "args": ["x", [3, 1, 2], []]}
+{"fn": "env_for", "args": ["x", true, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}]}
+{"fn": "env_for", "args": ["x", true, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}]}
+{"fn": "env_for", "args": ["x", true, [3, 1, 2]]}
+{"fn": "env_for", "args": ["x", true, {}]}
+{"fn": "cmd_check", "args": [null]}
+{"fn": "cmd_check", "args": [[]]}
+{"fn": "cmd_check", "args": [0]}
+{"fn": "cmd_check", "args": [true]}
+{"fn": "cmd_check", "args": [{"a": "b"}]}
+{"fn": "cmd_check", "args": [["a", 1]]}
+{"fn": "cmd_check", "args": [{}]}
+{"fn": "cmd_check", "args": [{"a": {"b": "c"}}]}
+{"fn": "cmd_check", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}]}
+{"fn": "cmd_check", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}]}
+{"fn": "cmd_check", "args": [[3, 1, 2]]}

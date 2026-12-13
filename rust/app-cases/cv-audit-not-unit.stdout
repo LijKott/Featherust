@@ -1,0 +1,11 @@
+  not-unit.gguf
+  sha256 07f7d915fd24d103703e98b063bb85bad8af453d780cd9cd5aeb32e1cbe7847b
+  896 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [WARN] unit directions -- norms span [0.0010, 5.0000]; the contract is unit vectors
+  stats: norm_min=+0.0010, norm_max=+5.0000, cos_prev_min=+0.0030, cos_prev_median=+0.0030
+
+  every byte is accounted for: 2 direction tensors and 15 metadata keys over 896 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab…)
+  the mechanism is h <- h - alpha*(h.d)d per layer, applied unconditionally and identically to every token of every prompt: it cannot fire on a trigger phrase, a date, or a name -- an input-conditional backdoor does not fit in this format
+  what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately
+
+  verdict: AUDITABLE (0 FAIL, 1 WARN)

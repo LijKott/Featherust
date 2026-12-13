@@ -1,0 +1,5 @@
+{"type": "message", "id": "a1", "parentId": null, "timestamp": "2026-10-08T16:00:00Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "ok"}], "api": "openai-completions", "provider": "weightless", "model": "glm53-flash-tp4", "usage": {"input": 10, "output": 2, "cacheRead": 0, "cacheWrite": 0, "totalTokens": 12, "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "total": 0}}, "stopReason": "toolUse"}}
+{"type":"message","timestamp":"2026-10-08T16:05:00Z","message":{"role":"user","content":"café ÿ"}}
+þþ not json
+
+{"type": "message", "id": "a2", "parentId": "a1", "timestamp": "2026-10-08T16:07:00Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "ok"}], "api": "openai-completions", "provider": "weightless", "model": "glm53-flash-tp4", "usage": {"input": 20, "output": 4, "cacheRead": 0, "cacheWrite": 0, "totalTokens": 36, "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "total": 0}}, "stopReason": "toolUse"}}

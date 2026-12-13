@@ -1,0 +1,7 @@
+#!/bin/sh
+# Fake recipe CLI (spark-ds41f): echoes what it was asked to do.
+echo "[spark] $*"
+case "$*" in
+  doctor) echo "doctor: 4/4 nodes ok, vector sha256 24e97d41a9a4f77a ok" ;;
+  *"cluster start"*) echo "fold-site steering active: alpha=2.000 layers=27"; echo "cluster up" ;;
+esac

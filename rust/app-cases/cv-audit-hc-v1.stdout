@@ -1,0 +1,9 @@
+  hc-v1.gguf
+  sha256 bc07124aa24e1ead397dc87e49df2c5f6f05e1f8b21f1b07576b856ae78e9fb3
+  864 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] hc fold site requires spec_version 3 -- hook 'hc_fold_pre_engram', version 1
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

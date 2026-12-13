@@ -1,0 +1,28 @@
+#!/bin/sh
+# Fake git for the lane cases: logs its argv and makes a recipe checkout on clone.
+# FAKE_GIT_FAIL=<subcommand> makes that subcommand fail like git does.
+here=$(dirname "$0")
+sub=$1
+[ "$1" = "-C" ] && sub=$3
+# rev-parse prints only the revision, as git does.
+[ "$sub" = "rev-parse" ] || echo "[fake git] $*"
+if [ -n "$FAKE_GIT_FAIL" ] && [ "$FAKE_GIT_FAIL" = "$sub" ]; then
+  echo "fatal: unable to access 'https://github.com/': Could not resolve host: github.com" >&2
+  exit 128
+fi
+case "$sub" in
+  clone)
+    for a; do url=$dest; dest=$a; done
+    name=$(basename "$url")
+    case "$name" in
+      spark-ds41f) recipe=spark-ds41f ;;
+      DeepSeek-V4.1-Flash-1017-Dual-Spark) recipe=x00byte-dual-spark ;;
+      GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE) recipe=ringside-glm53 ;;
+      *) echo "fatal: repository '$url' not found" >&2; exit 128 ;;
+    esac
+    echo "Cloning into '$dest'..."
+    mkdir -p "$dest/.git" && cp -R "$here/../recipes/$recipe/." "$dest/" && echo "ref: refs/heads/main" > "$dest/.git/HEAD"
+    ;;
+  rev-parse) echo "c6e14b10f3a2d9e8b7c6a5f4e3d2c1b0a9f8e7d6" ;;
+esac
+exit 0

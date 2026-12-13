@@ -1,0 +1,11 @@
+  scales-python-syntax.gguf
+  sha256 5bf6b3780c93a63f1f151f03eb93003c6db2952aa041cf26abd1cc681cba2010
+  992 bytes, 2 direction tensors (2 total), 17 metadata keys
+  [FAIL] alphas finite -- effective alpha range [-inf, +21.000]
+  [WARN] alphas non-negative -- effective alpha goes negative (-inf): that ADDS the feature rather than removing it
+  [WARN] alphas in the published band -- max effective alpha +21.000 exceeds the published band (+/-4): the projection reflects and amplifies; check the model card
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 2 WARN)

@@ -1,0 +1,10 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+qwen38 exists but http://lane.test:8078/v1 does not answer — removing the stale container and rebooting
+park: remove stale qwen38 on lane.test
+assets: skipped (--skip-assets)
+deploy: prepare tester@lane.test:dspark-deploy/
+deploy: sync serve script + env
+deploy: sync steering hotfix
+deploy: boot the container
+boot started

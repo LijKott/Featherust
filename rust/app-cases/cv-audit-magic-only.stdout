@@ -1,0 +1,6 @@
+  magic-only.gguf
+  [FAIL] parse -- truncated GGUF: header needs 4 byte(s) at offset 4, file is 4 bytes
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

@@ -1,0 +1,1 @@
+  error: truncated GGUF: shape of 'direction.1' needs 17179869184 byte(s) at offset 47, file is 47 bytes

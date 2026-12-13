@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-a", "--bench", "--save-baseline"]
+env.add.WEIGHTLESS_DASH_BASELINES = "bases/dash.json"
+status.code = 2
+fs.sandbox = true

@@ -1,0 +1,8 @@
+usage: captain-vector export [-h] --out PATH.safetensors file
+
+positional arguments:
+  file                  control-vector GGUF
+
+options:
+  -h, --help            show this help message and exit
+  --out PATH.safetensors

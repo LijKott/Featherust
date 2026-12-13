@@ -1,0 +1,9 @@
+  dir-scales-count.gguf
+  sha256 d713fc8e4a43c5581edbe9c1332a2b3b281c271f15aab760ac9d308c3ab348d2
+  1056 bytes, 4 direction tensors (4 total), 16 metadata keys
+  [FAIL] alpha keys -- glp.dir_scales has 3 entries but glp.rank is 2
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+1.0000, cos_prev_median=+1.0000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

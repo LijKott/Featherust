@@ -1,0 +1,20 @@
+{
+  "file": "stra\u00dfe",
+  "path": "stra\u00dfe",
+  "checks": [
+    {
+      "level": "FAIL",
+      "check": "parse",
+      "detail": "[Errno 2] No such file or directory: 'stra\u00dfe'"
+    }
+  ],
+  "stats": {},
+  "verdict": {
+    "ok": false,
+    "fails": 1,
+    "warns": 0,
+    "statements": [
+      "the file does not parse as a bounds-checked GGUF v3; refuse it"
+    ]
+  }
+}

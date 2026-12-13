@@ -1,0 +1,6 @@
+bin.name = "weightless"
+args = ["task", "s.jsonl"]
+env.add.HOME = "rust/app-fixtures/task/homes/absent"
+status.code = 0
+fs.sandbox = true
+fs.base = "task-session-bare-name.in"

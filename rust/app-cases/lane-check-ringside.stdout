@@ -1,0 +1,2 @@
+  $ python3 fabric/preflight_tp4.py --rank 0
+[preflight] --rank 0: ring ok

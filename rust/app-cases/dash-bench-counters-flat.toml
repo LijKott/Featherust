@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-a", "--bench", "--out", "out/run.json", "--wave", "2"]
+status.code = 2
+fs.sandbox = true
+fs.base = "dash-bench-counters-flat.in"

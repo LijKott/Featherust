@@ -1,0 +1,14 @@
+lane up: ringside-glm53 @ main
+  $ git clone --depth 50 --branch main https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE home/.cache/weightless-lanes/ringside-glm53
+[fake git] clone --depth 50 --branch main https://github.com/othexmr/GLM-5.3-Flash-NVFP4-2x-4x-DGX-Sparks-RiNGSiDE home/.cache/weightless-lanes/ringside-glm53
+Cloning into 'home/.cache/weightless-lanes/ringside-glm53'...
+  $ git -C home/.cache/weightless-lanes/ringside-glm53 rev-parse HEAD
+c6e14b10f3a2d9e8b7c6a5f4e3d2c1b0a9f8e7d6
+  pinned: c6e14b10f3a2
+  $ python3 -B launch/options/weightless/prepare.py --out home/.cache/weightless-lanes/ringside-glm53/.weightless
+[prepare] wrote home/.cache/weightless-lanes/ringside-glm53/.weightless/receipt.json
+  $ python3 fabric/preflight_tp4.py --rank 0
+[preflight] --rank 0: ring ok
+  $ launch/up.sh --profile tp4 --site site.env --go
+[up.sh] --profile tp4 --site site.env --go
+  verify: boot line 'weightless GLP steering active' ABSENT — the boot is stock

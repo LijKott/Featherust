@@ -1,0 +1,19 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+validating the steering patch:
+steering patch structure green
+assets: download model weights: unsloth/Qwen3.8-27B-NVFP4
+assets: pull Docker image on head: ghcr.io/drowzeys/keys-vllm-027-gb10-qwen38:mtp3-20260813
+assets: stage mounted model directory on head: /home/tester/models-local-qwen38/Qwen3.8-27B-NVFP4
+assets: download GLP vector on head: msuiche/Qwen3.8-27B-abliterated-cyber-GLP-49
+assets: stage Qwen vector in the /models mount
+deploy: prepare tester@localhost:dspark-deploy/
+deploy: sync serve script + env
+deploy: sync steering hotfix
+deploy: boot the container
+waiting for qwen38-nvfp4 on http://localhost:8078/v1 ...
+serving qwen38-nvfp4 on http://localhost:8078/v1
+configured provider 'weightless' in rust/app-fixtures/setup/home/bare/.omp/agent/models.yml (all local lanes)
+configured hermes (model qwen38-nvfp4) in rust/app-fixtures/setup/home/bare/.hermes/config.yaml
+hermes on localhost set to qwen38-nvfp4 (131,072 ctx)
+lane watchdog armed on localhost

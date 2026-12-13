@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-gone", "--json", "--interval", "0.001"]
+status.code = 1
+fs.sandbox = true

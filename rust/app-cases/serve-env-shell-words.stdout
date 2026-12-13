@@ -1,0 +1,9 @@
+== weightless serve ==
+Nemotron-3.5-Lightning TP=1 — single DGX Spark, NVFP4
+assets: download model weights: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
+assets: pull Docker image on head: vllm/vllm openai:v0.28.0
+deploy: prepare tester@lane.test:nemotron35-glp/ (repo-shaped: recipe + patches)
+deploy: sync serve script + env
+deploy: sync steering hotfix
+deploy: boot the container
+boot started

@@ -1,0 +1,8 @@
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [docker ps --format '{{.Names}}']
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [mkdir -p ~/.cache/weightless && touch ~/.cache/weightless/lane-switch.lock]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [docker rm -f qwen38]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [ss -tln | grep -q ':8078 ' && echo BUSY || true]
+ssh [tester@lane.test] [mkdir -p dspark-deploy/lanes/qwen dspark-deploy/patches]
+scp [[CWD]/rust/app-fixtures/setup/root/lanes/qwen/serve-qwen38.sh] [[CWD]/rust/app-fixtures/setup/root/lanes/qwen/.env.qwen] [tester@lane.test:dspark-deploy/lanes/qwen/]
+scp [[CWD]/rust/app-fixtures/setup/root/patches/hotfix-qwen38-steering-projective.py] [tester@lane.test:dspark-deploy/patches/]
+ssh [tester@lane.test] [bash dspark-deploy/lanes/qwen/serve-qwen38.sh]

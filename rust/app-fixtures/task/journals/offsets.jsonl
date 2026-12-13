@@ -1,0 +1,9 @@
+{"type":"session","timestamp":"2026-10-08T18:00:00+02:00"}
+{"type":"message","id":"a1","parentId":null,"timestamp":"2026-10-08T16:00:30.5+00:00","message":{"role":"assistant","content":[{"type":"text","text":"ok"}],"api":"openai-completions","provider":"weightless","model":"glm53-flash-tp4","usage":{"input":10,"output":1,"cacheRead":0,"cacheWrite":0,"totalTokens":11,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"toolUse"}}
+{"type":"note","timestamp":"not a time"}
+{"type":"note","timestamp":1759939200}
+{"type":"note","timestamp":null}
+{"type":"note"}
+{"type":"message","id":"a2","parentId":"a1","timestamp":"2026-10-08 12:01:00-04:00","message":{"role":"assistant","content":[{"type":"text","text":"ok"}],"api":"openai-completions","provider":"weightless","model":"glm53-flash-tp4","usage":{"input":20,"output":2,"cacheRead":0,"cacheWrite":0,"totalTokens":33,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"toolUse"}}
+{"type":"message","id":"a3","parentId":"a2","timestamp":"20261008T160230Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}],"api":"openai-completions","provider":"weightless","model":"glm53-flash-tp4","usage":{"input":30,"output":3,"cacheRead":0,"cacheWrite":0,"totalTokens":66,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"toolUse"}}
+{"type":"message","id":"a4","parentId":"a3","timestamp":"2026-W41-4T16:03:00.123456789+0000","message":{"role":"assistant","content":[{"type":"text","text":"ok"}],"api":"openai-completions","provider":"weightless","model":"glm53-flash-tp4","usage":{"input":40,"output":4,"cacheRead":0,"cacheWrite":0,"totalTokens":110,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"toolUse"}}

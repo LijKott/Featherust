@@ -1,0 +1,10 @@
+usage: task.py [-h] [--all] [session]
+
+Token/time usage of an omp agent session.
+
+positional arguments:
+  session     session .jsonl (default: most recently active)
+
+options:
+  -h, --help  show this help message and exit
+  --all       one block per session active today

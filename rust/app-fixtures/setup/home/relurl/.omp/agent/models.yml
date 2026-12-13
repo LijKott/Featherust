@@ -1,0 +1,3 @@
+providers:
+  weightless:
+    baseUrl: "/v1"

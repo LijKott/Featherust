@@ -1,0 +1,6 @@
+  huge-rank.gguf
+  [FAIL] parse -- truncated GGUF: shape of 'direction.1' needs 17179869184 byte(s) at offset 47, file is 47 bytes
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

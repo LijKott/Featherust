@@ -1,0 +1,5 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+assets: download model weights: unsloth/Qwen3.8-27B-NVFP4
+assets: pull Docker image on head: ghcr.io/drowzeys/keys-vllm-027-gb10-qwen38:mtp3-20260813
+FAILED (3): pull Docker image on head: ghcr.io/drowzeys/keys-vllm-027-gb10-qwen38:mtp3-20260813 — switch aborted

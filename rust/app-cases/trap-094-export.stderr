@@ -1,0 +1,2 @@
+usage: captain-vector export [-h] --out PATH.safetensors file
+captain-vector export: error: unrecognized arguments: --json

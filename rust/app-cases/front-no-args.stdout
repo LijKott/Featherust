@@ -1,0 +1,33 @@
+weightless — one front door for the toolkit.
+
+    python3 weightless.py                 interactive setup wizard (default)
+    python3 weightless.py setup           same wizard: lane → env → deploy → clients
+    python3 weightless.py serve <lane>    switch the rig to a lane, non-interactive
+    python3 weightless.py dash [url]      live lane metrics (scripts/dash.py)
+    python3 weightless.py task            token/time usage of the active omp session
+    python3 weightless.py test            endpoint smoke suite (tests/smoke/run.sh)
+    python3 weightless.py validate f.gguf GLP spec check on a control-vector GGUF
+    python3 weightless.py inspect f.gguf  metadata + per-layer stats of a GLP GGUF
+    python3 weightless.py export f.gguf --out v.safetensors
+                                          direction tensors as .safetensors
+    python3 weightless.py audit f.gguf    supply-chain audit: prove the file is
+                                          the complete delta, nothing hidden
+    python3 weightless.py bake f.gguf --base <model> --out <dir>
+                                          fold the vector into a PEFT LoRA adapter
+
+Stdlib only. Each subcommand execs the real script with the remaining
+arguments, so the scripts keep working standalone and there is exactly one
+implementation of each feature.
+
+commands:
+  setup  interactive setup wizard: lane pick → env → deploy → omp/hermes + tests
+  serve  switch the rig to a lane, non-interactive: serve <name|#> [--skip-assets] [--skip-wait] (cloud lanes: Modal deploy)
+  dash   live metrics for a serving lane (prefill/decode, queue, KV, spec decode); --bench runs an active, counter-isolated benchmark
+  task   token/time usage of an omp agent session (active task, or --all)
+  test   endpoint smoke suite against the configured base URL
+  validate GLP spec check on a control-vector GGUF (exit 1 on FAIL)
+  inspect metadata and per-layer stats of a control-vector GGUF [--json] [--topk N]
+  export export direction tensors as .safetensors (--out required)
+  audit  supply-chain audit of a control-vector GGUF [--json] [--expect-sha256 HEX]
+  bake   bake a GGUF vector into a rank-1 PEFT LoRA adapter (--base/--out required)
+  lane   deploy a third-party recipe with GLP: lane list | up <name> [--vector F] [--dry-run] | check <name>

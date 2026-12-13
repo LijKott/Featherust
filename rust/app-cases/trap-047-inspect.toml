@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "straße", "--json"]
+status.code = 1
+fs.sandbox = true

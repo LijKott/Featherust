@@ -1,0 +1,6 @@
+  legacy.gguf
+  note: no glp.* metadata -- legacy llama.cpp control vector; reporting tensors only
+  2 steered layers (2 direction tensors), layers 1..2, n_embd 4, rank 1
+  layer     norm  cos(prev)   top dims by |value|
+      1   1.0000          -   0:+0.500 1:+0.500 2:+0.500 3:+0.500
+      2   1.0000    +0.5000   0:+1.000 1:+0.000 2:+0.000 3:+0.000

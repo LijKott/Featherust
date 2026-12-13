@@ -1,0 +1,9 @@
+  rank-neg.gguf
+  sha256 00e4ad3655e3c5ad7fa3c024d6bb936baee413d58f796fb02e7eafcc58ecbd51
+  896 bytes, 2 direction tensors (2 total), 15 metadata keys
+  [FAIL] alpha keys -- glp.dir_scales has 0 entries but glp.rank is -1
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  refuse this file: the checks above break the audit's core claims
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

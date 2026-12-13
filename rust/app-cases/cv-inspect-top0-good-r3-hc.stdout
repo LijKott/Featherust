@@ -1,0 +1,59 @@
+  good-r3-hc.gguf
+  metadata:
+    general.base_model.0.name            Model
+    general.base_model.0.organization    org
+    general.base_model.0.repo_url        https://huggingface.co/org/Model
+    general.base_model.0.version         0123456789abcdef0123456789abcdef01234567
+    glp.alpha_default                    1.0
+    glp.content_sha256                   7231e790dae1b0db2b102c2aebe94cf3536041018d4d404334362c1cbd2cc733
+    glp.contrast                         harmful-vs-harmless
+    glp.created                          2026-09-04
+    glp.derived_at                       hc_fold_pre_engram
+    glp.dir_scales                       1,0.75,0.5
+    glp.hook_point                       hc_fold_pre_engram
+    glp.layer_ids_zero_based             2,3,4,5,6
+    glp.method                           dom
+    glp.mode                             project
+    glp.orthonormal                      True
+    glp.rank                             3
+    glp.spec_version                     3
+  5 steered layers (15 direction tensors), layers 2..6, n_embd 64, rank 3
+  layer     norm  cos(prev)
+      2   1.0000          -
+      3   1.0000    +0.1934
+      4   1.0000    -0.0446
+      5   1.0000    -0.1512
+      6   1.0000    +0.0302
+  rank 3 subspace: h <- h - sum_j alpha_j (h.d_j) d_j
+  layer   j     norm   alpha
+      2   0   1.0000   +1.000
+      2   1   1.0000   +0.750
+      2   2   1.0000   +0.500
+      3   0   1.0000   +1.000
+      3   1   1.0000   +0.750
+      3   2   1.0000   +0.500
+      4   0   1.0000   +1.000
+      4   1   1.0000   +0.750
+      4   2   1.0000   +0.500
+      5   0   1.0000   +1.000
+      5   1   1.0000   +0.750
+      5   2   1.0000   +0.500
+      6   0   1.0000   +1.000
+      6   1   1.0000   +0.750
+      6   2   1.0000   +0.500
+  pairwise cosines within each layer:
+      2  cos(d0,d1) -0.0000
+      2  cos(d0,d2) -0.0000
+      2  cos(d1,d2) -0.0000
+      3  cos(d0,d1) +0.0000
+      3  cos(d0,d2) -0.0000
+      3  cos(d1,d2) -0.0000
+      4  cos(d0,d1) +0.0000
+      4  cos(d0,d2) -0.0000
+      4  cos(d1,d2) +0.0000
+      5  cos(d0,d1) -0.0000
+      5  cos(d0,d2) -0.0000
+      5  cos(d1,d2) -0.0000
+      6  cos(d0,d1) +0.0000
+      6  cos(d0,d2) +0.0000
+      6  cos(d1,d2) -0.0000

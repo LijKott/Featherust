@@ -1,0 +1,6 @@
+journals  ·  no-timestamps.jsonl
+  elapsed ?   2 model calls
+  input    1.5k fresh   output 6
+  cache    0 read   0 written
+  context  7 tok (0% of 1.0M)
+

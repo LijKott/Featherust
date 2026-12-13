@@ -1,0 +1,6 @@
+  ılık ırmak
+  [FAIL] parse -- [Errno 2] No such file or directory: 'ılık ırmak'
+
+  the file does not parse as a bounds-checked GGUF v3; refuse it
+
+  verdict: REFUSE (1 FAIL, 0 WARN)

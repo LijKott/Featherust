@@ -1,0 +1,6 @@
+journals  ·  partial-tail.jsonl
+  elapsed 0:10:51   4 model calls
+  input    9.2k fresh   output 1.3k
+  cache    66.4k read   4.1k written
+  context  20.7k tok (2% of 1.0M)
+

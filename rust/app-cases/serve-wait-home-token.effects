@@ -1,0 +1,2 @@
+http GET http://localhost:8888/v1/models
+http GET http://localhost:8888/v1/models

@@ -1,0 +1,27 @@
+  [WARN] no glp.mode: legacy additive llama.cpp control vector. Checking tensor conventions only.
+  [note] no glp.derived_at (pre-0.1.1 export): assumed == hook_point
+  [PASS] glp.rank > 1 requires glp.spec_version 2
+  [PASS] glp.dir_scales requires glp.spec_version 2
+  [PASS] glp.layer_scales requires glp.spec_version 2
+  [FAIL] general.base_model.0.name = MISSING
+  [FAIL] general.base_model.0.organization = MISSING
+  [FAIL] general.base_model.0.version = MISSING
+  [FAIL] general.base_model.0.repo_url = MISSING
+  [FAIL] glp.method = MISSING
+  [FAIL] glp.contrast = MISSING
+  [FAIL] glp.created = MISSING
+  [PASS] direction.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.1: dtype F32
+  [PASS] direction.1: 1-D (shape (4,))
+  [PASS] direction.1: n_embd 4 (uniform 4)
+  [PASS] direction.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.2: dtype F32
+  [PASS] direction.2: 1-D (shape (4,))
+  [PASS] direction.2: n_embd 4 (uniform 4)
+  [PASS] 2 steered layers
+  [PASS] layer 1: directions 0..0 contiguous
+  [PASS] layer 2: directions 0..0 contiguous
+  [PASS] uniform direction count across layers
+  [PASS] glp.dir_scales / glp.layer_scales parse
+
+  legacy-dose.gguf: 7 FAIL, 1 WARN

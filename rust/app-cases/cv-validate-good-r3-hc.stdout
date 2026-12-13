@@ -1,0 +1,92 @@
+  [PASS] glp.mode = 'project'
+  [PASS] glp.spec_version = 3
+  [PASS] glp.hook_point = 'hc_fold_pre_engram'
+  [PASS] glp.derived_at = 'hc_fold_pre_engram'
+  [PASS] glp.alpha_default present
+  [PASS] glp.rank present
+  [PASS] glp.orthonormal present
+  [note] glp.rank = 3: subspace projection -- readers that implement rank 1 only must refuse this file
+  [PASS] glp.hook_point = 'hc_fold_pre_engram' requires glp.spec_version 3 (hc fold site), file carries 3
+  [PASS] glp.orthonormal = true (required for rank > 1: per-direction alphas only commute on an orthonormal basis)
+  [PASS] general.base_model.0.name = Model
+  [PASS] general.base_model.0.organization = org
+  [PASS] general.base_model.0.version = 0123456789abcdef0123456789abcdef01234567
+  [PASS] general.base_model.0.repo_url = https://huggingface.co/org/Model
+  [PASS] commit pin is a full 40-hex sha (0123456789ab…)
+  [PASS] glp.method = dom
+  [PASS] glp.contrast = harmful-vs-harmless
+  [PASS] glp.created = 2026-09-04
+  [PASS] direction.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.2: dtype F32
+  [PASS] direction.2: 1-D (shape (64,))
+  [PASS] direction.2: n_embd 64 (uniform 64)
+  [PASS] direction.2.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.2.1: dtype F32
+  [PASS] direction.2.1: 1-D (shape (64,))
+  [PASS] direction.2.1: n_embd 64 (uniform 64)
+  [PASS] direction.2.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.2.2: dtype F32
+  [PASS] direction.2.2: 1-D (shape (64,))
+  [PASS] direction.2.2: n_embd 64 (uniform 64)
+  [PASS] direction.3: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.3: dtype F32
+  [PASS] direction.3: 1-D (shape (64,))
+  [PASS] direction.3: n_embd 64 (uniform 64)
+  [PASS] direction.3.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.3.1: dtype F32
+  [PASS] direction.3.1: 1-D (shape (64,))
+  [PASS] direction.3.1: n_embd 64 (uniform 64)
+  [PASS] direction.3.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.3.2: dtype F32
+  [PASS] direction.3.2: 1-D (shape (64,))
+  [PASS] direction.3.2: n_embd 64 (uniform 64)
+  [PASS] direction.4: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.4: dtype F32
+  [PASS] direction.4: 1-D (shape (64,))
+  [PASS] direction.4: n_embd 64 (uniform 64)
+  [PASS] direction.4.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.4.1: dtype F32
+  [PASS] direction.4.1: 1-D (shape (64,))
+  [PASS] direction.4.1: n_embd 64 (uniform 64)
+  [PASS] direction.4.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.4.2: dtype F32
+  [PASS] direction.4.2: 1-D (shape (64,))
+  [PASS] direction.4.2: n_embd 64 (uniform 64)
+  [PASS] direction.5: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.5: dtype F32
+  [PASS] direction.5: 1-D (shape (64,))
+  [PASS] direction.5: n_embd 64 (uniform 64)
+  [PASS] direction.5.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.5.1: dtype F32
+  [PASS] direction.5.1: 1-D (shape (64,))
+  [PASS] direction.5.1: n_embd 64 (uniform 64)
+  [PASS] direction.5.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.5.2: dtype F32
+  [PASS] direction.5.2: 1-D (shape (64,))
+  [PASS] direction.5.2: n_embd 64 (uniform 64)
+  [PASS] direction.6: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.6: dtype F32
+  [PASS] direction.6: 1-D (shape (64,))
+  [PASS] direction.6: n_embd 64 (uniform 64)
+  [PASS] direction.6.1: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.6.1: dtype F32
+  [PASS] direction.6.1: 1-D (shape (64,))
+  [PASS] direction.6.1: n_embd 64 (uniform 64)
+  [PASS] direction.6.2: direction.0 is invalid (llama.cpp rejects it)
+  [PASS] direction.6.2: dtype F32
+  [PASS] direction.6.2: 1-D (shape (64,))
+  [PASS] direction.6.2: n_embd 64 (uniform 64)
+  [PASS] 5 steered layers
+  [PASS] layer 2: directions 0..2 contiguous
+  [PASS] layer 3: directions 0..2 contiguous
+  [PASS] layer 4: directions 0..2 contiguous
+  [PASS] layer 5: directions 0..2 contiguous
+  [PASS] layer 6: directions 0..2 contiguous
+  [PASS] uniform direction count across layers
+  [PASS] tensor count matches glp.rank = 3
+  [PASS] orthonormal basis (max |cos| 9.86e-09, layer 4 cos(d1,d2))
+  [PASS] glp.dir_scales / glp.layer_scales parse
+  [PASS] glp.layer_ids_zero_based matches tensor names
+  [PASS] glp.content_sha256 recomputes from tensor bytes
+
+  good-r3-hc.gguf: 0 FAIL, 0 WARN

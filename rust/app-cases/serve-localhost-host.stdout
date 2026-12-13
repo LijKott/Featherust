@@ -1,0 +1,13 @@
+== weightless serve ==
+GLM-5.3-Flash TP=4 serving — 4x DGX Spark, day-0 image
+assets: skipped (--skip-assets)
+deploy: prepare tester@localhost:dspark-glm53/
+deploy: sync env + recipe files
+deploy: sync steering hotfix + extra patches
+deploy: drop page caches on all nodes (skippable)
+deploy: boot the stack (start script syncs the worker itself)
+waiting for glm53-flash on http://localhost:8080/v1 ...
+serving glm53-flash on http://localhost:8080/v1
+configured provider 'weightless' in rust/app-fixtures/setup/home/nohost/.omp/agent/models.yml (all local lanes)
+configured hermes (model glm53-flash) in rust/app-fixtures/setup/home/nohost/.hermes/config.yaml
+lane watchdog armed on localhost

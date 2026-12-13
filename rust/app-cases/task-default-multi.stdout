@@ -1,0 +1,6 @@
+--home-op-work-weightless--  ·  0199c400-1111-7a10-9e1f-000000000001.jsonl
+  elapsed 0:07:34   3 model calls
+  input    5.8k fresh   output 831
+  cache    49.9k read   2.0k written
+  context  19.9k tok (2% of 1.0M)
+

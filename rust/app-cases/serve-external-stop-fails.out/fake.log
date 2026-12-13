@@ -1,0 +1,3 @@
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [docker ps --format '{{.Names}}']
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [mkdir -p ~/.cache/weightless && touch ~/.cache/weightless/lane-switch.lock]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@lane.test] [cd ~/miaai-v41-exl3 && PATH=$HOME/.local/bin:$PATH ./start.sh stop]

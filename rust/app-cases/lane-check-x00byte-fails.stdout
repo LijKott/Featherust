@@ -1,0 +1,2 @@
+  $ python3 scripts/cluster.py check
+[cluster.py] check GLP_FILE=None GLP_ALPHA=None NO_DRAFTS=None

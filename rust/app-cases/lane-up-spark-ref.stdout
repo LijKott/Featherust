@@ -1,0 +1,14 @@
+lane up: spark-ds41f @ glp-specv3-steerfix-2
+  $ git clone --depth 50 --branch glp-specv3-steerfix-2 https://github.com/msuiche/spark-ds41f home/.cache/weightless-lanes/spark-ds41f
+[fake git] clone --depth 50 --branch glp-specv3-steerfix-2 https://github.com/msuiche/spark-ds41f home/.cache/weightless-lanes/spark-ds41f
+Cloning into 'home/.cache/weightless-lanes/spark-ds41f'...
+  $ git -C home/.cache/weightless-lanes/spark-ds41f rev-parse HEAD
+c6e14b10f3a2d9e8b7c6a5f4e3d2c1b0a9f8e7d6
+  pinned: c6e14b10f3a2
+  $ bin/spark doctor
+[spark] doctor
+doctor: 4/4 nodes ok, vector sha256 24e97d41a9a4f77a ok
+  $ bin/spark --cluster-config config/cluster.json cluster start --apply
+[spark] --cluster-config config/cluster.json cluster start --apply
+fold-site steering active: alpha=2.000 layers=27
+cluster up
