@@ -18,3 +18,4 @@ for f in rust/app-inputs/*.effects; do
 done
 RUST_ANYTHING_ALLOW_DROPPED=1 rust-anything app record . --name weightless --inputs "$all" "${args[@]}" "$@" -- python3 weightless/weightless.py
 rm -f "$all"
+rust/cases-git.sh pack
