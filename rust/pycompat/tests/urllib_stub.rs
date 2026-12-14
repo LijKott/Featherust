@@ -303,17 +303,15 @@ fn urllib_matches_cpython() {
     };
     let exe = std::env::current_exe().unwrap_or_default();
     let certs = gen_dir().join("certs");
-    // The OpenSSL the fixture was recorded with, and the one this test links.
-    let recorded_ssl = fixtures["openssl_major_minor"]
-        .as_str()
-        .unwrap_or("")
-        .to_string();
-    let n = openssl::version::number();
-    let runtime_ssl = format!("{}.{}", (n >> 28) & 0xf, (n >> 20) & 0xff);
+    // The OpenSSL the fixture was recorded with, and the one this test links. Which
+    // error OpenSSL raises for a broken handshake changes between builds, even within
+    // one minor version, so openssl_dependent scenarios are exact only on the same build.
+    let recorded_ssl = fixtures["openssl"].as_str().unwrap_or("").to_string();
+    let runtime_ssl = openssl::version::version().to_string();
     let same_ssl = recorded_ssl == runtime_ssl;
     if !same_ssl {
         println!(
-            "OpenSSL {runtime_ssl} here, fixture recorded with {recorded_ssl}: \
+            "{runtime_ssl} here, fixture recorded with {recorded_ssl}: \
              openssl_dependent scenarios are checked for class and message shape only"
         );
     }

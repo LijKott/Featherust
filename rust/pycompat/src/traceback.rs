@@ -278,10 +278,28 @@ fn final_line(msg: &str, theme: &Theme) -> String {
     }
 }
 
+/// The CPython 3.14 modules whose frames the ports print, compiled in (stdlib/README.md),
+/// so their source lines do not depend on the Python installed where the binary runs.
+fn embedded_stdlib(file: &str) -> Option<&'static str> {
+    let rel = file.strip_prefix(STDLIB)?.strip_prefix('/')?;
+    Some(match rel {
+        "json/decoder.py" => include_str!("../stdlib/json/decoder.py"),
+        "json/__init__.py" => include_str!("../stdlib/json/__init__.py"),
+        "shlex.py" => include_str!("../stdlib/shlex.py"),
+        "subprocess.py" => include_str!("../stdlib/subprocess.py"),
+        "re/__init__.py" => include_str!("../stdlib/re/__init__.py"),
+        _ => return None,
+    })
+}
+
 /// `linecache.getline(file, n)` (`""` when unreadable).
 fn getline(file: &str, n: usize) -> String {
-    let Ok(bytes) = std::fs::read(Path::new(file)) else {
-        return String::new();
+    let bytes = match embedded_stdlib(file) {
+        Some(text) => text.as_bytes().to_vec(),
+        None => match std::fs::read(Path::new(file)) {
+            Ok(b) => b,
+            Err(_) => return String::new(),
+        },
     };
     let Ok(text) = String::from_utf8(bytes) else {
         return String::new();
