@@ -13,3 +13,8 @@ Inputs: rust/app-inputs/*.jsonl (one file per unit), fixtures in rust/app-fixtur
 | setup.py | setup, serve | rust/setup-rs | open |
 
 Out of scope (ADR-001): plugins/, patches/, lanes/*/files, glp.py, captain_vector derivation, scripts other than dash/task/lane.
+
+## Status (2026-12-14)
+All units ported and wired; 1269/1269 app cases pass, fallback 0%; CI green on Linux and macOS.
+Independent reviews done; fixes landed. Remaining before `app lift`: the obligation registry
+(rust/OBLIGATIONS-TODO.md) needs the user's waive/attest/bind decisions.

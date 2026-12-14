@@ -34,13 +34,14 @@ system ncursesw.
 
 ## How it is checked
 
-- **1023 recorded cases** (`rust/app-cases/`): 725 written by hand covering every
-  command, flag and error path we could reach, plus 298 generated edge cases (Unicode,
-  odd numbers, paths). Each was recorded from upstream under Python 3.14, twice, and
+- **1269 recorded cases** (`rust/app-cases/`): 971 written by hand covering every
+  command, flag and error path we could reach (crash tracebacks included), plus 298
+  generated edge cases (Unicode, odd numbers, paths). Each was recorded from upstream under Python 3.14, twice, and
   the Rust binary must reproduce stdout, stderr, exit code, files written and HTTP
   requests sent. Network calls go to a recording sink with canned replies; ssh, git and
-  docker are fake executables that log their arguments. Result: **1023/1023 pass**, 0%
-  falling back to Python.
+  docker are fake executables that log their arguments. Result: **1269/1269 pass** on
+  Linux, 0% falling back to Python; on macOS the six cases whose recorded text is
+  Linux-specific (errno wording, file names macOS cannot create) are allowed to differ.
 
   ```sh
   rust-anything app replay . --build rust/app/target/release/weightless
@@ -50,6 +51,11 @@ system ncursesw.
 - **rust/pycompat** reproduces the pieces of CPython 3.14 the scripts lean on (argparse
   help and errors, json.dumps, float repr and format specs, difflib, shlex, textwrap),
   checked against ~50,000 recorded Python outputs.
+- **rust/pycompat::urllib** is a port of CPython's urllib.request/http.client (proxies,
+  redirects, chunking, timeouts, TLS); 166 socket-level scenarios match recorded Python
+  output, request bytes included.
+- Two independent reviews compared each port with the original line by line; every
+  confirmed difference was fixed and turned into a case.
 - Checked by hand only: the curses TUI, the `--plain` wizard and dash's live view,
   compared screen by screen with upstream in a pty.
 
@@ -74,9 +80,11 @@ system ncursesw.
   in the bindings, not the port: they cannot hand back a Python `datetime`,
   `CompletedProcess` or `urllib.error.URLError`, or an int default. The same values
   match in the app cases.
-- Not reproduced: the full Python traceback of crashes the original has on a few
-  malformed inputs (the last line and exit code match); https without a proxy (no TLS
-  client); a 64-bit limit where Python ints are unbounded.
+- Known gaps: deep wizard crash paths print shortened tracebacks; FTP stops after the
+  greeting; non-ASCII hostnames use UTS 46 rather than Python's IDNA 2003; tracebacks
+  through the standard library name `/usr/lib/python3.14`, where the recording was made;
+  TLS uses OpenSSL on Linux (configured like Python's default context) and the system
+  TLS on macOS, so a few handshake error texts depend on the OpenSSL build.
 - Upstream bugs kept on purpose: the TUI crashes on terminals with fewer than 100
   colours; `serve dsv41-exl3` selects the blocked lane; help mentions cloud lanes that
   do not exist.
