@@ -1398,7 +1398,7 @@
     "task-marker-object-as-message",
     "task-marker-num-as-input",
     "task-home-glob-brackets",
-    "task-home-glob-star",
+    "task-home-glob-bracket",
     "task-home-glob-question",
     "task-home-glob-unclosed",
     "task-tb-broken-symlink-default",

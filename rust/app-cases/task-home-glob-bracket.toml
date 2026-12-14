@@ -1,6 +1,6 @@
 bin.name = "weightless"
 args = ["task"]
-env.add.HOME = "h*x"
+env.add.HOME = "h[a]x"
 status.code = 0
 fs.sandbox = true
-fs.base = "task-home-glob-star.in"
+fs.base = "task-home-glob-bracket.in"

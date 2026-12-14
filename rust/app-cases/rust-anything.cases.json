@@ -3728,16 +3728,16 @@
       "digest": "e326d9979191b3093cf452cc4a11ff9946280f8d0ff68b0135d1208492d9303a",
       "wild": []
     },
+    "task-home-glob-bracket": {
+      "digest": "a6fe0966657b3a86241a978a5caf52faadf3e55e67ccdd00798c13197c6f06c9",
+      "wild": []
+    },
     "task-home-glob-brackets": {
       "digest": "dd013cd66161a3c6c23f74bfbbbc9690e6348fa93e69aef71bdda1ed2840f2e4",
       "wild": []
     },
     "task-home-glob-question": {
       "digest": "2b0936176fc1f34f047c47278a6efb0e3c9d491c78d5d5b0fe403495c87dbd96",
-      "wild": []
-    },
-    "task-home-glob-star": {
-      "digest": "ce234fac2be847413c609da8650c40fa77c45248fa7e965611a1bbdc736bcc2e",
       "wild": []
     },
     "task-home-glob-unclosed": {
