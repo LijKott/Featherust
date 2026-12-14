@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Replay every case against the build. The cases were recorded on Linux; on macOS
-four of them hold Linux's errno/getaddrinfo text (ECONNREFUSED 111, EAI_NONAME -2),
-which Python on macOS prints differently, so exactly those may differ there."""
+"""Replay every case against the build. The cases were recorded on Linux. On macOS
+these may differ, and only these: four hold Linux's errno/getaddrinfo text
+(ECONNREFUSED 111, EAI_NONAME -2), which Python on macOS words differently, and two
+read a fixture whose file names are not valid UTF-8, which macOS cannot create."""
 import json, subprocess, sys
 
-MACOS_OS_TEXT = {"dash-once-dns-failure", "dash-once-no-proxy-star", "dash-once-refused",
+MACOS_OS_TEXT = {"task-tb-nonutf8-slug-strict-stdout", "task-nonutf8-slug-c-locale",
+                 "dash-once-dns-failure", "dash-once-no-proxy-star", "dash-once-refused",
                  "dash-env-http-proxy-empty"}
 out = subprocess.run(["rust-anything", "app", "replay", ".", "--build",
                       "rust/app/target/release/weightless", "--json"],

@@ -5,3 +5,5 @@ __pycache__/
 *.so
 rust/*/.rust-anything/record-part.jsonl
 rust/*/.rust-anything/record-inputs.json
+rust/app-fixtures/task/homes/nonutf8/.omp/agent/sessions/*
+rust/app-cases/files/rust/app-fixtures/task/homes/nonutf8/.omp/agent/sessions/*
