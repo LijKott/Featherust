@@ -1,4 +1,4 @@
 bin.name = "weightless"
-args = ["dash", "https://lane.test:8443/dash-a", "--once", "--interval", "-0.0"]
+args = ["dash", "http://lane.test:8000/dash-old", "--once", "--interval", "-0.0"]
 status.code = 2
 fs.sandbox = true

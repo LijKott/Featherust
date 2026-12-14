@@ -1,5 +1,4 @@
 bin.name = "weightless"
-args = ["dash", "héllo wörld", "--bench", "--save-baseline"]
-env.add.WEIGHTLESS_DASH_BASELINES = "bases/dash.json"
+args = ["dash", "héllo wörld", "--bench"]
 status.code = 2
 fs.sandbox = true

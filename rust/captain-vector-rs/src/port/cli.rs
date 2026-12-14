@@ -4,6 +4,7 @@
 
 use super::obj::{Obj, PyErr, s};
 use pycompat::argparse::{Arg, ArgumentParser, Exit, Type};
+use pycompat::traceback::{Kind, Site};
 use std::io::Write;
 
 /// `argv` is what follows `weightless`: the command name, then its arguments.
@@ -32,11 +33,10 @@ fn err(text: &str) {
 }
 
 /// An exception the original does not catch: Python prints a traceback and exits 1.
-fn uncaught(e: &PyErr) -> i32 {
-    err(&format!(
-        "Traceback (most recent call last):\n  File \"captain_vector.py\"\n{}\n",
-        e.render()
-    ));
+/// `e` has its frames up to the function `main()` called; this adds `<module>`.
+fn uncaught(e: PyErr) -> i32 {
+    let e = e.at("<module>", Site::find(3430, "main()", Kind::Call));
+    err(&pycompat::traceback::report(&e.full()));
     1
 }
 
@@ -276,7 +276,10 @@ fn validate_cmd(rest: &[String]) -> i32 {
         out(&text);
         return match res {
             Ok(code) => code,
-            Err(e) => uncaught(&e),
+            Err(e) => uncaught(e.at(
+                "main",
+                Site::find(3070, "validate_gguf(a.validate)", Kind::Call),
+            )),
         };
     }
     for req in ["model", "harmful", "harmless", "out"] {
@@ -346,18 +349,27 @@ fn file_cmd(cmd: &str, argv: &[String]) -> i32 {
     };
     let file = s(&a.get_str("file").unwrap_or_default());
     let json = a.get_bool("json");
+    let fc = |line: usize, seg: &'static str| {
+        super::obj::frame("_file_cmd", Site::find(line, seg, Kind::Call))
+    };
     let res: Result<i32, PyErr> = (|| match cmd {
         "inspect" => {
-            let rep = super::inspect(&file, a.get_int("topk").unwrap_or(5))?;
-            let text = render(&rep, json, super::format_inspect_obj)?;
+            let rep = super::inspect(&file, a.get_int("topk").unwrap_or(5))
+                .map_err(fc(2217, "inspect_gguf(a.file, topk=a.topk)"))?;
+            let text = render(&rep, json, super::format_inspect_obj)
+                .map_err(fc(2218, "format_inspect(rep)"))?;
             out(&format!("{text}\n"));
             Ok(0)
         }
         "audit" => {
             let want = a.get_str("expect_sha256").unwrap_or_default();
             let want = (!want.is_empty()).then(|| s(&want));
-            let rep = super::audit(&file, want.as_ref())?;
-            let text = render(&rep, json, super::format_audit_obj)?;
+            let rep = super::audit(&file, want.as_ref()).map_err(fc(
+                2220,
+                "audit_gguf(a.file, expect_sha256=a.expect_sha256 or None)",
+            ))?;
+            let text = render(&rep, json, super::format_audit_obj)
+                .map_err(fc(2221, "format_audit(rep)"))?;
             out(&format!("{text}\n"));
             let fails = rep.get("verdict")?.get("fails")?;
             Ok(i32::from(fails.truthy()))
@@ -382,7 +394,10 @@ fn file_cmd(cmd: &str, argv: &[String]) -> i32 {
             err(&format!("  error: {}\n", e.msg));
             1
         }
-        Err(e) => uncaught(&e),
+        Err(e) => uncaught(e.at(
+            "main",
+            Site::find(2968, "_file_cmd(sys.argv[1], sys.argv[2:])", Kind::Call),
+        )),
     }
 }
 

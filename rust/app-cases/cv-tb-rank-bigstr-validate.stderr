@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3430, in <module>
+    main()
+    ~~~~^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3070, in main
+    sys.exit(validate_gguf(a.validate))
+             ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 1175, in validate_gguf
+    glp_alphas(meta, sorted(grouped))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 893, in glp_alphas
+    scales = [float(x) for x in raw.split(",")] if raw else [1.0] * k
+                                                            ~~~~~~^~~
+OverflowError: cannot fit 'int' into an index-sized integer

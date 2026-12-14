@@ -1,0 +1,7 @@
+  [PASS] glp.mode = 'project'
+  [FAIL] glp.spec_version = inf (unrecognised: readers must refuse)
+  [PASS] glp.hook_point = 'hc_fold_pre_engram'
+  [PASS] glp.derived_at = 'hc_fold_pre_engram'
+  [PASS] glp.alpha_default present
+  [PASS] glp.rank present
+  [PASS] glp.orthonormal present

@@ -253,12 +253,48 @@ fn decimal_value(c: char) -> Option<u32> {
     if d <= 9 { Some(d) } else { None }
 }
 
-/// Python `float(s)`.
+/// Python `float(s)` for a str: non-ASCII Unicode whitespace and decimal digits are first
+/// mapped to ASCII (any other non-ASCII char fails), underscores are allowed only between
+/// digits, surrounding whitespace is stripped, then `inf`/`infinity`/`nan` (any case,
+/// optional sign) or a decimal literal with optional exponent.
 pub fn py_float(s: &str) -> Option<f64> {
-    let t = strip_py_ws(s);
-    let (neg, body) = match t.chars().next() {
-        Some('-') => (true, &t[1..]),
-        Some('+') => (false, &t[1..]),
+    let mut t = String::with_capacity(s.len());
+    for c in s.chars() {
+        // _PyUnicode_TransformDecimalAndSpaceToASCII: ASCII (below DEL) is kept as is.
+        if (c as u32) < 127 {
+            t.push(c);
+        } else if crate::pyint::is_space(c) {
+            t.push(' ');
+        } else {
+            let d = crate::pyint::decimal_value(c)?;
+            t.push(char::from(b'0' + d as u8));
+        }
+    }
+    if t.contains('_') {
+        let mut out = String::with_capacity(t.len());
+        let mut prev = '\0';
+        for c in t.chars() {
+            if c == '_' {
+                if !prev.is_ascii_digit() {
+                    return None;
+                }
+            } else {
+                if prev == '_' && !c.is_ascii_digit() {
+                    return None;
+                }
+                out.push(c);
+            }
+            prev = c;
+        }
+        if prev == '_' {
+            return None;
+        }
+        t = out;
+    }
+    let t = t.trim_matches(|c| matches!(c, ' ' | '\t' | '\n' | '\x0b' | '\x0c' | '\r'));
+    let (neg, body) = match t.as_bytes().first() {
+        Some(b'-') => (true, &t[1..]),
+        Some(b'+') => (false, &t[1..]),
         _ => (false, t),
     };
     let lower = body.to_ascii_lowercase();
@@ -267,45 +303,51 @@ pub fn py_float(s: &str) -> Option<f64> {
     } else if lower == "nan" {
         f64::NAN
     } else {
-        let b = strip_underscores(body, |c| c.is_ascii_digit())?;
-        // grammar: digits [. digits] | . digits, then optional e[+-]digits
-        let bytes = b.as_bytes();
-        let mut i = 0;
+        let bytes = body.as_bytes();
         let n = bytes.len();
-        let int_start = i;
+        let mut i = 0;
         while i < n && bytes[i].is_ascii_digit() {
             i += 1;
         }
-        let int_len = i - int_start;
-        let mut frac_len = 0;
+        let int_part = &body[..i];
+        let mut frac_part = "";
         if i < n && bytes[i] == b'.' {
             i += 1;
             let fs = i;
             while i < n && bytes[i].is_ascii_digit() {
                 i += 1;
             }
-            frac_len = i - fs;
+            frac_part = &body[fs..i];
         }
-        if int_len + frac_len == 0 {
+        if int_part.is_empty() && frac_part.is_empty() {
             return None;
         }
+        let mut exp = String::new();
         if i < n && (bytes[i] == b'e' || bytes[i] == b'E') {
             i += 1;
+            let es = i;
             if i < n && (bytes[i] == b'+' || bytes[i] == b'-') {
                 i += 1;
             }
-            let es = i;
+            let ds = i;
             while i < n && bytes[i].is_ascii_digit() {
                 i += 1;
             }
-            if i == es {
+            if i == ds {
                 return None;
             }
+            exp = format!("e{}", &body[es..i]);
         }
         if i != n {
             return None;
         }
-        b.parse::<f64>().ok()?
+        let int_part = if int_part.is_empty() { "0" } else { int_part };
+        let text = if frac_part.is_empty() {
+            format!("{int_part}{exp}")
+        } else {
+            format!("{int_part}.{frac_part}{exp}")
+        };
+        text.parse::<f64>().ok()?
     };
     Some(if neg { -v } else { v })
 }
@@ -720,8 +762,10 @@ impl Exit {
             let _ = o.flush();
         }
         if !self.stderr.is_empty() {
+            // sys.stderr writes surrogates (undecodable argv bytes) as `\udcXX`.
+            let text = crate::pystr::backslashreplace(&self.stderr);
             let mut e = std::io::stderr().lock();
-            let _ = e.write_all(self.stderr.as_bytes());
+            let _ = e.write_all(text.as_bytes());
             let _ = e.flush();
         }
         self.code

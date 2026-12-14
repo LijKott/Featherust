@@ -1,4 +1,4 @@
 bin.name = "weightless"
-args = ["dash", "HTTP://LANE.test:8000/dash-a", "--once", "--interval", "-0.0"]
+args = ["dash", "日本語"]
 status.code = 2
 fs.sandbox = true

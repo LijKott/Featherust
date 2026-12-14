@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "rust/app-fixtures/cv/tb-rank2-three.gguf", "--json"]
+status.code = 0
+fs.sandbox = true

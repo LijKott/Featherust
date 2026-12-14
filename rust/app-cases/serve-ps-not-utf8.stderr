@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2803, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2773, in main
+    return quick_serve(io, " ".join(args.lane).strip(),
+                       skip_assets=args.skip_assets, skip_wait=args.skip_wait)
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2243, in quick_serve
+    names_by_node = {w: _node_container_names(values, ssh_host, w) for w in nodes}
+                        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2074, in _node_container_names
+    r = subprocess.run(argv, capture_output=True, text=True)
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2194, in _communicate
+    stdout = self._translate_newlines(stdout,
+                                      self.stdout.encoding,
+                                      self.stdout.errors)
+  File "/usr/lib/python3.14/subprocess.py", line 1099, in _translate_newlines
+    data = data.decode(encoding, errors)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 5: invalid start byte

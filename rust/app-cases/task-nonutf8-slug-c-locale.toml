@@ -1,0 +1,7 @@
+bin.name = "weightless"
+args = ["task"]
+env.add.HOME = "rust/app-fixtures/task/homes/nonutf8"
+env.add.LC_ALL = "C"
+status.code = 0
+fs.sandbox = true
+binary = true

@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/scripts/lane.py"[0m, line [35m312[0m, in [35m<module>[0m
+    sys.exit([31mmain[0m[1;31m()[0m)
+             [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/scripts/lane.py"[0m, line [35m306[0m, in [35mmain[0m
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File [35m"[REPO]/weightless/scripts/lane.py"[0m, line [35m266[0m, in [35mcmd_up[0m
+    r = run(cmds["up"], cwd=repo_dir, env=env, check=True)
+  File [35m"[REPO]/weightless/scripts/lane.py"[0m, line [35m82[0m, in [35mrun[0m
+    r = subprocess.run(argv, cwd=cwd, env=env,
+                       capture_output=capture, text=True)
+  File [35m"/usr/lib/python3.14/subprocess.py"[0m, line [35m555[0m, in [35mrun[0m
+    with [31mPopen[0m[1;31m(*popenargs, **kwargs)[0m as process:
+         [31m~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/subprocess.py"[0m, line [35m1039[0m, in [35m__init__[0m
+    [31mself._execute_child[0m[1;31m(args, executable, preexec_fn, close_fds,[0m
+    [31m~~~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+                        [1;31mpass_fds, cwd, env,[0m
+                        [1;31m^^^^^^^^^^^^^^^^^^^[0m
+    ...<5 lines>...
+                        [1;31mgid, gids, uid, umask,[0m
+                        [1;31m^^^^^^^^^^^^^^^^^^^^^^[0m
+                        [1;31mstart_new_session, process_group)[0m
+                        [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/subprocess.py"[0m, line [35m1990[0m, in [35m_execute_child[0m
+    raise child_exception_type(errno_num, err_msg, err_filename)
+[1;35mFileNotFoundError[0m: [35m[Errno 2] No such file or directory: 'nonexistent-cmd-xyz'[0m

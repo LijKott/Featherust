@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/task.py", line 139, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/task.py", line 133, in main
+    print(f"  {fmt_row(s)}")
+               ~~~~~~~^^^
+  File "[REPO]/weightless/scripts/task.py", line 95, in fmt_row
+    f"context  {human(s['ctx'])} tok ({s['ctx'] / CTX_WINDOW * 100:.0f}% of {human(CTX_WINDOW)})",
+                ~~~~~^^^^^^^^^^
+  File "[REPO]/weightless/scripts/task.py", line 35, in human
+    return f"{n / scale:.1f}{suf}"
+              ~~^~~~~~~
+OverflowError: int too large to convert to float

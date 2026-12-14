@@ -9,6 +9,19 @@ description = "Python 3.14 compatible helpers for Featherust: argparse, json.dum
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
 rustix = { version = "1", default-features = false, features = ["std", "termios"] }
+nix = { version = "0.32", default-features = false, features = ["user"] }
+
+dns-lookup = "3"
+idna = "1"
+unicode-normalization = "0.1"
+
+[target.'cfg(not(target_vendor = "apple"))'.dependencies]
+openssl = "0.10"
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+native-tls = { version = "0.2", features = ["alpn"] }
+system-configuration = "0.6"
+core-foundation = "0.9"
 
 [lints.clippy]
 all = { level = "warn", priority = -1 }

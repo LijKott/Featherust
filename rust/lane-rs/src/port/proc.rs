@@ -2,6 +2,7 @@
 //! CPython's argument checks, PATH search (`_fork_exec`) and error texts.
 
 use super::py::{self, PyResult, system_exit};
+use super::tb::{self, K, at};
 use serde_json::{Value, json};
 // SPAWNS: lane.py runs git and the recipe commands through subprocess.run.
 use std::process::{Command, Stdio};
@@ -27,7 +28,7 @@ impl Completed {
 
 /// `os.access(path, os.X_OK)`.
 pub fn access_x(path: &str) -> bool {
-    rustix::fs::access(path, rustix::fs::Access::EXEC_OK).is_ok()
+    rustix::fs::access(py::os(path).as_os_str(), rustix::fs::Access::EXEC_OK).is_ok()
 }
 
 /// `os.makedirs(dir, exist_ok=True)`.
@@ -38,7 +39,7 @@ pub fn makedirs(dir: &str) -> PyResult<()> {
     if dir.is_empty() {
         return Err("FileNotFoundError: [Errno 2] No such file or directory: ''".into());
     }
-    match std::fs::create_dir_all(dir) {
+    match std::fs::create_dir_all(py::os(dir)) {
         Ok(()) => Ok(()),
         Err(e) => Err(py::os_error(&e, Some(dir))),
     }
@@ -52,11 +53,12 @@ pub fn flush_stdout(text: &str) {
     let _ = out.flush();
 }
 
-/// Text mode decoding: strict UTF-8 and universal newlines.
-fn decode(bytes: Vec<u8>) -> PyResult<String> {
+/// Text mode decoding: strict UTF-8 (the UnicodeDecodeError carries subprocess's frames)
+/// and universal newlines.
+fn decode(bytes: Vec<u8>, stderr: bool) -> PyResult<String> {
     let s = String::from_utf8(bytes).map_err(|e| {
-        let pos = e.utf8_error().valid_up_to();
-        format!("UnicodeDecodeError: 'utf-8' codec can't decode byte in position {pos}: invalid start byte")
+        let msg = pycompat::codecs::utf8_decode_error(e.as_bytes()).unwrap_or_default();
+        tb::decode_frames(format!("UnicodeDecodeError: {msg}"), stderr)
     })?;
     if !s.contains('\r') {
         return Ok(s);
@@ -64,68 +66,107 @@ fn decode(bytes: Vec<u8>) -> PyResult<String> {
     Ok(s.replace("\r\n", "\n").replace('\r', "\n"))
 }
 
-fn str_arg<'a>(v: &'a Value, what: &str) -> PyResult<&'a str> {
+/// `os.fsencode(v)` as `_execute_child` / `_fork_exec` need it.
+fn path_like(v: &Value) -> Result<String, String> {
     match v {
-        Value::String(s) if s.contains('\0') => Err("ValueError: embedded null byte".into()),
-        Value::String(s) => Ok(s),
+        Value::String(s) => Ok(s.clone()),
         other => Err(format!(
-            "TypeError: expected str, bytes or os.PathLike object, not {}{what}",
+            "TypeError: expected str, bytes or os.PathLike object, not {}",
             py::tname(other)
         )),
     }
 }
 
-/// `run(argv, cwd, env, check, capture)` of lane.py.
+/// `run(argv, cwd, env, check, capture)` of lane.py. Errors carry the frames of lane.py's
+/// `run` and of the standard library below it.
 pub fn run(
     argv: &Value,
     cwd: Option<&Value>,
-    env: Option<&Value>,
+    env: Option<&[(Value, Value)]>,
     check: bool,
     capture: bool,
     stdout: &mut String,
 ) -> PyResult<Completed> {
-    let (_, joined) = py::shlex_join(argv)?;
-    stdout.push_str(&format!("  $ {joined}\n"));
-    let args: Vec<String> = match argv {
-        Value::String(s) => vec![s.clone()],
-        other => py::iterate(other)?
-            .into_iter()
-            .map(|v| v.as_str().unwrap_or_default().to_string())
-            .collect(),
+    let (items, joined) =
+        py::shlex_join(argv).map_err(at(81, "run", "shlex.join(argv)", K::Call))?;
+    py::print(stdout, &format!("  $ {joined}")).map_err(at(
+        81,
+        "run",
+        "print(\"  $ \" + shlex.join(argv))",
+        K::Call,
+    ))?;
+    let sub = || tb::at_span(82, 8, 83, 57, "run");
+    let popen = |e: String, site: tb::ChildSite| sub()(tb::popen_frames(e, site));
+    let args: Vec<Value> = match argv {
+        Value::String(_) => vec![argv.clone()],
+        _ => items,
     };
-    let Some(program) = args.first().cloned() else {
-        return Err("IndexError: list index out of range".into());
+    let Some(program) = args.first() else {
+        return Err(popen(
+            "IndexError: list index out of range".into(),
+            tb::ChildSite::Dirname,
+        ));
+    };
+    let program = match path_like(program) {
+        Ok(p) => p,
+        Err(e) => return Err(popen(e, tb::ChildSite::Dirname)),
     };
     let mut env_pairs: Option<Vec<(String, String)>> = None;
     if let Some(env) = env {
-        let Value::Object(m) = env else {
-            return Err(format!(
-                "AttributeError: '{}' object has no attribute 'items'",
-                py::tname(env)
-            ));
-        };
-        if !py::is_dict(env) {
-            return Err(format!(
-                "AttributeError: '{}' object has no attribute 'items'",
-                py::tname(env)
-            ));
-        }
         let mut pairs = Vec::new();
-        for (k, v) in m {
+        for (k, v) in env {
+            let k = match path_like(k) {
+                Ok(k) => k,
+                Err(e) => return Err(popen(e, tb::ChildSite::EnvKey)),
+            };
             if k.contains('=') {
-                return Err("ValueError: illegal environment variable name".into());
+                return Err(popen(
+                    "ValueError: illegal environment variable name".into(),
+                    tb::ChildSite::EnvEquals,
+                ));
             }
-            pairs.push((k.clone(), str_arg(v, "")?.to_string()));
+            let v = match path_like(v) {
+                Ok(v) => v,
+                Err(e) => return Err(popen(e, tb::ChildSite::EnvValue)),
+            };
+            pairs.push((k, v));
         }
         env_pairs = Some(pairs);
     }
+    let mut str_args = Vec::new();
     for a in &args {
-        if a.contains('\0') {
-            return Err("ValueError: embedded null byte".into());
+        match path_like(a) {
+            Ok(s) if s.contains('\0') => {
+                return Err(popen(
+                    "ValueError: embedded null byte".into(),
+                    tb::ChildSite::ForkExec,
+                ));
+            }
+            Ok(s) => str_args.push(s),
+            Err(e) => return Err(popen(e, tb::ChildSite::ForkExec)),
         }
     }
+    if let Some(pairs) = &env_pairs
+        && pairs
+            .iter()
+            .any(|(k, v)| k.contains('\0') || v.contains('\0'))
+    {
+        return Err(popen(
+            "ValueError: embedded null byte".into(),
+            tb::ChildSite::ForkExec,
+        ));
+    }
     let cwd = match cwd {
-        Some(c) => Some(str_arg(c, "")?.to_string()),
+        Some(c) => match path_like(c) {
+            Ok(c) if c.contains('\0') => {
+                return Err(popen(
+                    "ValueError: embedded null byte".into(),
+                    tb::ChildSite::ForkExec,
+                ));
+            }
+            Ok(c) => Some(c),
+            Err(e) => return Err(popen(e, tb::ChildSite::ForkExec)),
+        },
         None => None,
     };
     // _execute_child: a name without a directory is tried in every PATH entry.
@@ -138,21 +179,21 @@ pub fn run(
                 .find(|(k, _)| k == "PATH")
                 .map(|(_, v)| v.clone())
                 .unwrap_or_else(|| "/bin:/usr/bin".into()),
-            None => std::env::var("PATH").unwrap_or_else(|_| "/bin:/usr/bin".into()),
+            None => pycompat::pystr::env("PATH").unwrap_or_else(|| "/bin:/usr/bin".into()),
         };
         path.split(':').map(|d| py::pjoin(&[d, &program])).collect()
     };
     if let Some(c) = &cwd {
-        let fail = match std::fs::metadata(c) {
+        let fail = match std::fs::metadata(py::os(c)) {
             Err(e) => Some(e.raw_os_error().unwrap_or(2)),
             Ok(m) if !m.is_dir() => Some(20),
             Ok(_) if !access_x(c) => Some(13),
             Ok(_) => None,
         };
         if let Some(errno) = fail {
-            return Err(py::os_error(
-                &std::io::Error::from_raw_os_error(errno),
-                Some(c),
+            return Err(popen(
+                py::os_error(&std::io::Error::from_raw_os_error(errno), Some(c)),
+                tb::ChildSite::Child,
             ));
         }
     }
@@ -161,18 +202,18 @@ pub fn run(
     let mut child = None;
     for cand in &candidates {
         // SPAWNS: subprocess.run(argv) in lane.py `run`.
-        let mut cmd = Command::new(cand);
+        let mut cmd = Command::new(py::os(cand));
         {
             use std::os::unix::process::CommandExt;
-            cmd.arg0(&program);
+            cmd.arg0(py::os(&program));
         }
-        cmd.args(&args[1..]);
+        cmd.args(str_args[1..].iter().map(|a| py::os(a)));
         if let Some(c) = &cwd {
-            cmd.current_dir(c);
+            cmd.current_dir(py::os(c));
         }
         if let Some(pairs) = &env_pairs {
             cmd.env_clear();
-            cmd.envs(pairs.iter().map(|(k, v)| (k.as_str(), v.as_str())));
+            cmd.envs(pairs.iter().map(|(k, v)| (py::os(k), py::os(v))));
         }
         if capture {
             cmd.stdout(Stdio::piped()).stderr(Stdio::piped());
@@ -193,9 +234,9 @@ pub fn run(
     }
     let Some(child) = child else {
         let errno = saved.unwrap_or(last);
-        return Err(py::os_error(
-            &std::io::Error::from_raw_os_error(errno),
-            Some(&program),
+        return Err(popen(
+            py::os_error(&std::io::Error::from_raw_os_error(errno), Some(&program)),
+            tb::ChildSite::Child,
         ));
     };
     let out = child
@@ -209,7 +250,10 @@ pub fn run(
             .unwrap_or(-1)
     };
     let (so, se) = if capture {
-        (Some(decode(out.stdout)?), Some(decode(out.stderr)?))
+        (
+            Some(decode(out.stdout, false).map_err(sub())?),
+            Some(decode(out.stderr, true).map_err(sub())?),
+        )
     } else {
         (None, None)
     };
@@ -224,12 +268,8 @@ pub fn run(
             py::tail_chars(se.as_deref().unwrap_or(""), 800)
         )));
     }
-    let args_v = match argv {
-        Value::String(_) => argv.clone(),
-        other => other.clone(),
-    };
     Ok(Completed {
-        args: args_v,
+        args: argv.clone(),
         returncode,
         stdout: so,
         stderr: se,

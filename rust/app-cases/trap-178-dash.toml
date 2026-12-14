@@ -1,4 +1,5 @@
 bin.name = "weightless"
-args = ["dash", "héllo wörld", "--bench", "--idle-timeout", "0.001"]
+args = ["dash", "héllo wörld", "--once", "--save-baseline", "--interval", "0.001"]
+env.add.HOME = "home"
 status.code = 2
 fs.sandbox = true

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 225, in cmd_up
+    lane = load_lane(name)
+  File "[REPO]/weightless/scripts/lane.py", line 50, in load_lane
+    if lane.get("schema") != SCHEMA:
+       ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'

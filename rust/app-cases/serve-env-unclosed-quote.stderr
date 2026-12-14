@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2803, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2773, in main
+    return quick_serve(io, " ".join(args.lane).strip(),
+                       skip_assets=args.skip_assets, skip_wait=args.skip_wait)
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2220, in quick_serve
+    env = lane_env(lane_idx, values)
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 621, in lane_env
+    words = shlex.split(value, comments=True)
+  File "/usr/lib/python3.14/shlex.py", line 312, in split
+    return list(lex)
+  File "/usr/lib/python3.14/shlex.py", line 299, in __next__
+    token = self.get_token()
+  File "/usr/lib/python3.14/shlex.py", line 107, in get_token
+    raw = self.read_token()
+  File "/usr/lib/python3.14/shlex.py", line 189, in read_token
+    raise ValueError("No closing quotation")
+ValueError: No closing quotation

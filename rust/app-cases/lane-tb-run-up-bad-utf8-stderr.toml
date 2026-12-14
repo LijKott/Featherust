@@ -1,0 +1,7 @@
+bin.name = "weightless"
+args = ["lane", "up", "../../rust/app-fixtures/lane/lanes/run-up-bad-utf8-stderr"]
+env.add.HOME = "home"
+env.add.PATH = "rust/app-fixtures/lane/bin:/usr/bin:/bin"
+status.code = 1
+fs.sandbox = true
+fs.base = "lane-tb-run-up-bad-utf8-stderr.in"

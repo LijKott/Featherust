@@ -1,0 +1,2182 @@
+# Lift blockers: obligations no recorded case exercises
+
+Generated from `rust-anything obligations . --evidence`. Each needs a case, a waiver, or a binding;
+waivers and bindings are the user's decision (whole-app rules 2 and 3).
+
+| Group | Items |
+| --- | ---: |
+| env | 40 |
+| in-scope: weightless/scripts/dash.py | 81 |
+| in-scope: weightless/scripts/lane.py | 32 |
+| in-scope: weightless/scripts/task.py | 6 |
+| in-scope: weightless/tools/captain-vector/captain_vector.py | 160 |
+| in-scope: weightless/weightless.py | 2 |
+| out-of-scope: weightless/glp.py | 7 |
+| out-of-scope: weightless/lanes/inkling | 83 |
+| out-of-scope: weightless/patches/hotfix-dsv4-steering-projective.py | 20 |
+| out-of-scope: weightless/patches/hotfix-dsv4vl-steering-projective.py | 20 |
+| out-of-scope: weightless/patches/hotfix-glm53-exl3-steering-projective.py | 27 |
+| out-of-scope: weightless/patches/hotfix-glm53-steering-projective.py | 27 |
+| out-of-scope: weightless/patches/hotfix-glm53xl-steering-projective.py | 22 |
+| out-of-scope: weightless/patches/hotfix-hy4-steering-projective.py | 20 |
+| out-of-scope: weightless/patches/hotfix-inkling-gb10-load-reclaim.py | 15 |
+| out-of-scope: weightless/patches/hotfix-inkling-sm121-relattn.py | 11 |
+| out-of-scope: weightless/patches/hotfix-inkling-steering-projective.py | 21 |
+| out-of-scope: weightless/patches/hotfix-kimi-k3-steering-projective.py | 10 |
+| out-of-scope: weightless/patches/hotfix-nemotron35-steering-projective.py | 20 |
+| out-of-scope: weightless/patches/hotfix-ouro-steering-projective.py | 20 |
+| out-of-scope: weightless/patches/hotfix-qwen38-steering-projective.py | 33 |
+| out-of-scope: weightless/patches/hotfix-qwen38fn-steering-projective.py | 23 |
+| out-of-scope: weightless/patches/patch-qwen38fn-ple-fp8-nvfp4.py | 6 |
+| out-of-scope: weightless/patches/reference | 551 |
+| out-of-scope: weightless/patches/vendor | 18 |
+| out-of-scope: weightless/patches/vllm | 36 |
+| out-of-scope: weightless/plugins/runtime | 108 |
+| out-of-scope: weightless/plugins/sglang | 302 |
+| out-of-scope: weightless/plugins/vllm | 125 |
+| out-of-scope: weightless/scripts/compare-weightless-alpha-zero.py | 15 |
+| out-of-scope: weightless/scripts/demo-weightless-telemetry.py | 47 |
+| out-of-scope: weightless/scripts/dspark-router.py | 15 |
+| out-of-scope: weightless/scripts/lane_watchdog.py | 26 |
+| out-of-scope: weightless/scripts/probe-refusal.py | 11 |
+| out-of-scope: weightless/tools/captain-vector | 74 |
+| **total** | **2034** |
+
+## env
+
+- `env:COLUMNS`
+- `env:DSPARK_K3_MLA_PY`
+- `env:DSPARK_K3_MODEL_PY`
+- `env:DSPARK_K3_RUNNER_PY`
+- `env:DSPARK_PROBE_DUMP_DIR`
+- `env:DSPARK_PROBE_LAYERS`
+- `env:DSPARK_PROBE_MAX_TOKENS`
+- `env:DSPARK_PROBE_MIN_TOKENS`
+- `env:HF_HOME`
+- `env:HF_HUB_CACHE`
+- `env:HOME`
+- `env:INKLING_GB10_LOAD_RECLAIM`
+- `env:INKLING_LOAD_RECLAIM_MIN_MIB`
+- `env:INKLING_LOAD_RECLAIM_SLEEP_MS`
+- `env:INKLING_REL_ATTN_BACKEND`
+- `env:INKLING_REL_ATTN_TRITON_DECODE`
+- `env:LINES`
+- `env:NO_COLOR`
+- `env:PATH`
+- `env:PYTORCH_ENABLE_MPS_FALLBACK`
+- `env:USERPROFILE`
+- `env:VLLM_KPOOL_SKIP_DECODE_WRITE`
+- `env:VLLM_KPOOL_SKIP_TAIL_CACHE`
+- `env:WEIGHTLESS_DASH_BASELINES`
+- `env:WEIGHTLESS_INKLING_MODEL_PY`
+- `env:WEIGHTLESS_PLE_LAYER_PY`
+- `env:WEIGHTLESS_RELATTN_FA4_PY`
+- `env:WEIGHTLESS_STATE_DIR`
+- `env:WEIGHTLESS_STEERING_MODEL_PY`
+- `env:WEIGHTLESS_STEERING_MODEL_PY_35`
+- `env:WEIGHTLESS_STEER_ALPHA`
+- `env:WEIGHTLESS_STEER_DIAG`
+- `env:WEIGHTLESS_STEER_DIAG_DIR`
+- `env:WEIGHTLESS_STEER_HOOK`
+- `env:WEIGHTLESS_STEER_KERNEL`
+- `env:WEIGHTLESS_STEER_LAYERS`
+- `env:WEIGHTLESS_STEER_MANIFEST_DIR`
+- `env:WEIGHTLESS_STEER_PATH`
+- `env:WEIGHTLESS_TRACE_DIR`
+- `env:WEIGHTLESS_WATCHDOG_VERBOSE`
+
+## in-scope: weightless/scripts/dash.py
+
+- `error:weightless/scripts/dash.py#(module):sys.exit(130)`
+- `error:weightless/scripts/dash.py#(module):sys.exit(main())`
+- `error:weightless/scripts/dash.py#await_counters:raise RuntimeError(f"metrics did not record {n} finished req`
+- `error:weightless/scripts/dash.py#chat_completion:raise RuntimeError("chat response carried no usage block — c`
+- `error:weightless/scripts/dash.py#check_isolation:raise RuntimeError(f"generation counter does not isolate the`
+- `error:weightless/scripts/dash.py#check_isolation:raise RuntimeError(f"request counters do not isolate the tri`
+- `error:weightless/scripts/dash.py#main:ap.error("--out only makes sense with --bench")`
+- `error:weightless/scripts/dash.py#main:ap.error("--save-baseline needs --once (bless current rates)`
+- `error:weightless/scripts/dash.py#main:ap.error("--temperature must be non-negative")`
+- `error:weightless/scripts/dash.py#main:ap.error("--wave must be at least 1")`
+- `error:weightless/scripts/dash.py#metrics_base:raise ValueError`
+- `error:weightless/scripts/dash.py#positive_seconds:raise argparse.ArgumentTypeError("must be a positive, finite`
+- `error:weightless/scripts/dash.py#positive_seconds:raise argparse.ArgumentTypeError("must be a positive, finite~2`
+- `error:weightless/scripts/dash.py#require_isolation_metrics:raise RuntimeError("lane exposes no finished-request counter`
+- `error:weightless/scripts/dash.py#wait_idle:raise RuntimeError(f"lane busy: {int(running)} running / {in`
+- `export:weightless/scripts/dash.py#ACC_TOK`
+- `export:weightless/scripts/dash.py#ANSI`
+- `export:weightless/scripts/dash.py#BENCH_SENTENCES`
+- `export:weightless/scripts/dash.py#CACHE_CFG`
+- `export:weightless/scripts/dash.py#CACHE_H`
+- `export:weightless/scripts/dash.py#CACHE_Q`
+- `export:weightless/scripts/dash.py#DEC_T`
+- `export:weightless/scripts/dash.py#DRAFTS`
+- `export:weightless/scripts/dash.py#DRAFT_TOK`
+- `export:weightless/scripts/dash.py#E2E`
+- `export:weightless/scripts/dash.py#GEN_TOK`
+- `export:weightless/scripts/dash.py#HIST`
+- `export:weightless/scripts/dash.py#HistWindow.add`
+- `export:weightless/scripts/dash.py#HistWindow.quantile`
+- `export:weightless/scripts/dash.py#ISO_COUNTERS`
+- `export:weightless/scripts/dash.py#ITER_CNT`
+- `export:weightless/scripts/dash.py#ITER_SUM`
+- `export:weightless/scripts/dash.py#ITL_NAMES`
+- `export:weightless/scripts/dash.py#KV_NAMES`
+- `export:weightless/scripts/dash.py#LONG`
+- `export:weightless/scripts/dash.py#LONG_WINDOW`
+- `export:weightless/scripts/dash.py#Lane.observe`
+- `export:weightless/scripts/dash.py#Lane.reset_session`
+- `export:weightless/scripts/dash.py#Lane.set_span`
+- `export:weightless/scripts/dash.py#Lane.snapshot`
+- `export:weightless/scripts/dash.py#NA`
+- `export:weightless/scripts/dash.py#PER_POS`
+- `export:weightless/scripts/dash.py#PREEMPT`
+- `export:weightless/scripts/dash.py#PREF_T`
+- `export:weightless/scripts/dash.py#PROMPT_TOK`
+- `export:weightless/scripts/dash.py#QUEUE_T`
+- `export:weightless/scripts/dash.py#REQ_GEN`
+- `export:weightless/scripts/dash.py#REQ_PROMPT`
+- `export:weightless/scripts/dash.py#RUNNING`
+- `export:weightless/scripts/dash.py#RateWindow.add`
+- `export:weightless/scripts/dash.py#RateWindow.delta`
+- `export:weightless/scripts/dash.py#RateWindow.rate`
+- `export:weightless/scripts/dash.py#RateWindow.set_span`
+- `export:weightless/scripts/dash.py#SHORT`
+- `export:weightless/scripts/dash.py#SPARK`
+- `export:weightless/scripts/dash.py#SUCCESS`
+- `export:weightless/scripts/dash.py#Screen.draw`
+- `export:weightless/scripts/dash.py#Screen.wait`
+- `export:weightless/scripts/dash.py#TTFT`
+- `export:weightless/scripts/dash.py#WAITING`
+- `export:weightless/scripts/dash.py#WINDOW`
+- `export:weightless/scripts/dash.py#WINDOWS`
+- `export:weightless/scripts/dash.py#baseline_file`
+- `export:weightless/scripts/dash.py#bench`
+- `export:weightless/scripts/dash.py#main`
+- `export:weightless/scripts/dash.py#pick`
+- `export:weightless/scripts/dash.py#require_isolation_metrics`
+- `flag:weightless/scripts/dash.py#--bench`
+- `flag:weightless/scripts/dash.py#--idle-timeout`
+- `flag:weightless/scripts/dash.py#--interval`
+- `flag:weightless/scripts/dash.py#--json`
+- `flag:weightless/scripts/dash.py#--no-color`
+- `flag:weightless/scripts/dash.py#--once`
+- `flag:weightless/scripts/dash.py#--out`
+- `flag:weightless/scripts/dash.py#--request-timeout`
+- `flag:weightless/scripts/dash.py#--save-baseline`
+- `flag:weightless/scripts/dash.py#--temperature`
+- `flag:weightless/scripts/dash.py#--timeout`
+- `flag:weightless/scripts/dash.py#--wave`
+- `flag:weightless/scripts/dash.py#--window`
+- `flag:weightless/scripts/dash.py#[url]`
+
+## in-scope: weightless/scripts/lane.py
+
+- `command:weightless/scripts/lane.py#check`
+- `command:weightless/scripts/lane.py#list`
+- `command:weightless/scripts/lane.py#up`
+- `error:weightless/scripts/lane.py#(module):sys.exit(main())`
+- `error:weightless/scripts/lane.py#cmd_check:raise SystemExit(f"lane {name}: not cloned yet (run `lane up`
+- `error:weightless/scripts/lane.py#cmd_up:raise SystemExit(f"lane {name}: no commands.up declared")`
+- `error:weightless/scripts/lane.py#cmd_up:raise SystemExit(f"lane {name}: unknown placement {place!r}"`
+- `error:weightless/scripts/lane.py#fetch_vector:raise SystemExit(f"vector missing at {dest} and no `hf` CLI `
+- `error:weightless/scripts/lane.py#fetch_vector:raise SystemExit(f"vector sha256 mismatch: file {got[:16]}… `
+- `error:weightless/scripts/lane.py#load_lane:raise SystemExit(f"lane {name!r}: no {path}")`
+- `error:weightless/scripts/lane.py#load_lane:raise SystemExit(f"lane {name!r}: schema {lane.get('schema')`
+- `error:weightless/scripts/lane.py#render_config:raise SystemExit("--alpha without --vector is refused: a new`
+- `error:weightless/scripts/lane.py#render_config:raise SystemExit(f"lane config missing: {path}")`
+- `error:weightless/scripts/lane.py#render_config:raise SystemExit(f"{path} has no {key!r} block (refusing)")`
+- `error:weightless/scripts/lane.py#render_config:raise SystemExit(f"{path}: glp block incomplete (need repo/r`
+- `error:weightless/scripts/lane.py#run:raise SystemExit(f"FAILED ({r.returncode}): {shlex.join(argv`
+- `error:weightless/scripts/lane.py#verify_vector:raise SystemExit(f"vector sha256 mismatch: {got[:16]}… != {e`
+- `export:weightless/scripts/lane.py#HERE`
+- `export:weightless/scripts/lane.py#LANES_DIR`
+- `export:weightless/scripts/lane.py#ROOT`
+- `export:weightless/scripts/lane.py#SCHEMA`
+- `export:weightless/scripts/lane.py#WORK`
+- `export:weightless/scripts/lane.py#clone_at_pin`
+- `export:weightless/scripts/lane.py#cmd_up`
+- `export:weightless/scripts/lane.py#main`
+- `export:weightless/scripts/lane.py#shutil_which`
+- `flag:weightless/scripts/lane.py#check/<name>`
+- `flag:weightless/scripts/lane.py#up/--alpha`
+- `flag:weightless/scripts/lane.py#up/--dry-run`
+- `flag:weightless/scripts/lane.py#up/--ref`
+- `flag:weightless/scripts/lane.py#up/--vector`
+- `flag:weightless/scripts/lane.py#up/<name>`
+
+## in-scope: weightless/scripts/task.py
+
+- `error:weightless/scripts/task.py#(module):sys.exit(main())`
+- `export:weightless/scripts/task.py#CTX_WINDOW`
+- `export:weightless/scripts/task.py#SESSIONS`
+- `export:weightless/scripts/task.py#main`
+- `flag:weightless/scripts/task.py#--all`
+- `flag:weightless/scripts/task.py#[session]`
+
+## in-scope: weightless/tools/captain-vector/captain_vector.py
+
+- `error:weightless/tools/captain-vector/captain_vector.py#Adapter._find_layers:raise RuntimeError( "could not locate the decoder layer list`
+- `error:weightless/tools/captain-vector/captain_vector.py#Adapter.submodule:raise RuntimeError("no MLP output projection found on this l`
+- `error:weightless/tools/captain-vector/captain_vector.py#Adapter.submodule:raise RuntimeError("no attention output projection found on `
+- `error:weightless/tools/captain-vector/captain_vector.py#Adapter.submodule:raise ValueError(f"unknown hook point {hook!r}")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_bake_resolve_base:raise ValueError( f"base snapshot is at revision {name[:12]}`
+- `error:weightless/tools/captain-vector/captain_vector.py#_bake_resolve_base:raise ValueError( f"{base}: pinned snapshot {pin[:12]}… not `
+- `error:weightless/tools/captain-vector/captain_vector.py#_bake_resolve_base:raise ValueError( f"{snap}: base contains {len(fp8)} float8 `
+- `error:weightless/tools/captain-vector/captain_vector.py#_bake_resolve_base:raise ValueError(f"{base}: hub repo dir without refs/main; p`
+- `error:weightless/tools/captain-vector/captain_vector.py#_bake_resolve_base:raise ValueError(f"{base}: pass the snapshot directory itsel`
+- `error:weightless/tools/captain-vector/captain_vector.py#_bake_resolve_base:raise ValueError(f"{base}: refs/main points at {sha[:12]}… b`
+- `error:weightless/tools/captain-vector/captain_vector.py#_bake_weight_index:raise ValueError(f"{snap}: no model.safetensors[.index.json]`
+- `error:weightless/tools/captain-vector/captain_vector.py#_embed_table:raise ValueError(f"{snap}: no embed_tokens or lm_head tensor`
+- `error:weightless/tools/captain-vector/captain_vector.py#_firing_profile_cmd:p.error("firing-profile requires torch")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_glp_dirs_for_runtime:raise SystemExit("steer-lens: F32 tensors only")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_glp_dirs_for_runtime:raise SystemExit("steer-lens: glp.mode must be 'project'")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_glp_dirs_for_runtime:raise SystemExit("steer-lens: no direction tensors in the fi`
+- `error:weightless/tools/captain-vector/captain_vector.py#_glp_dirs_for_runtime:raise SystemExit("steer-lens: rank-k files are not supported`
+- `error:weightless/tools/captain-vector/captain_vector.py#_glp_dirs_for_runtime:raise SystemExit(f"steer-lens: hook {hook_glp!r} has no runt`
+- `error:weightless/tools/captain-vector/captain_vector.py#_glp_dirs_for_runtime:raise SystemExit(f"steer-lens: hook {hook_glp!r} is a spec-3`
+- `error:weightless/tools/captain-vector/captain_vector.py#_gram_schmidt:raise ValueError("directions are linearly dependent; the " "`
+- `error:weightless/tools/captain-vector/captain_vector.py#_lens_cmd:p.error("steer-lens requires torch")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_probe_cmd:p.error("pass at least one of --harmful/--harmless/--prompts`
+- `error:weightless/tools/captain-vector/captain_vector.py#_probe_cmd:p.error("probe requires torch")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_read_gguf:raise ValueError("not a GGUF file")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_read_gguf:raise ValueError(f"GGUF v{version}, spec covers v3")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_read_gguf:raise ValueError(f"unsupported array element type {et} for {`
+- `error:weightless/tools/captain-vector/captain_vector.py#_read_gguf:raise ValueError(f"unsupported kv type {vt} for {k!r}")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_token_lens_cmd:p.error("file carries no base revision pin; pass --base expl`
+- `error:weightless/tools/captain-vector/captain_vector.py#_token_lens_cmd:p.error("no base repo in metadata; pass --base explicitly")`
+- `error:weightless/tools/captain-vector/captain_vector.py#_token_lens_cmd:p.error("token-lens requires torch")`
+- `error:weightless/tools/captain-vector/captain_vector.py#alarm_line:raise ValueError("alarm_line needs scores from both classes"`
+- `error:weightless/tools/captain-vector/captain_vector.py#bake_lora:raise ValueError( f"layer {L}: no weight ending in {suffixes`
+- `error:weightless/tools/captain-vector/captain_vector.py#bake_lora:raise ValueError( f"{gguf_path}: general.base_model.0.versio`
+- `error:weightless/tools/captain-vector/captain_vector.py#bake_lora:raise ValueError("bake implements the projective edit h -= a`
+- `error:weightless/tools/captain-vector/captain_vector.py#bake_lora:raise ValueError("no direction.N tensors in this file")`
+- `error:weightless/tools/captain-vector/captain_vector.py#bake_lora:raise ValueError(f"layer {L}: direction indices {sorted(js)}`
+- `error:weightless/tools/captain-vector/captain_vector.py#bake_lora:raise ValueError(f"{k}: out dim {W.shape[0]} != direction " `
+- `error:weightless/tools/captain-vector/captain_vector.py#bake_lora:raise ValueError(f"{name}: unreadable payload (dtype {dtype}`
+- `error:weightless/tools/captain-vector/captain_vector.py#export_safetensors:raise ValueError(f"{name}: dtype is not F32 -- refusing to c`
+- `error:weightless/tools/captain-vector/captain_vector.py#export_safetensors:raise ValueError(f"{name}: shape {dims} is not 1-D -- refusi`
+- `error:weightless/tools/captain-vector/captain_vector.py#glp_alphas:raise ValueError(f"glp.dir_scales has {len(scales)} entries `
+- `error:weightless/tools/captain-vector/captain_vector.py#h:raise ValueError( f"direction width {d.shape[-1]} != stream `
+- `error:weightless/tools/captain-vector/captain_vector.py#inspect_gguf:raise ValueError("not a GLP control vector: no direction.N t`
+- `error:weightless/tools/captain-vector/captain_vector.py#inspect_gguf:raise ValueError(f"direction.{L} missing (found direction " `
+- `error:weightless/tools/captain-vector/captain_vector.py#inspect_gguf:raise ValueError(f"{name}: unreadable tensor payload " f"(dt`
+- `error:weightless/tools/captain-vector/captain_vector.py#load_prompts:raise ValueError( f"{path}: expected a non-empty list of str`
+- `error:weightless/tools/captain-vector/captain_vector.py#load_prompts:raise ValueError(f"{path}: records without a 'prompt' key at`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:p.error("--winsorize Q must satisfy 0 < Q < 1")`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:p.error("derivation requires torch; only --validate works wi`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:p.error(f"--{req} is required (unless --validate is given)")`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(" --apply-layers excluded every validated layer")`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(" no layer cleared the null. The contrast is not se`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_bake_cmd(sys.argv[2:]))`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_file_cmd(sys.argv[1], sys.argv[2:]))`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_firing_profile_cmd(sys.argv[2:]))`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_lens_cmd(sys.argv[2:]))`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_probe_cmd(sys.argv[2:]))`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_recover_cmd(sys.argv[2:]))`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_token_lens_cmd(sys.argv[2:]))`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(f" --verify {k} would leave under 8 prompts per sid`
+- `error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(validate_gguf(a.validate))`
+- `error:weightless/tools/captain-vector/captain_vector.py#read_str:raise ValueError(f"invalid UTF-8 in string at offset {o}: {e`
+- `error:weightless/tools/captain-vector/captain_vector.py#recover_direction:raise SystemExit( f"no weight tensors ending in {modules} di`
+- `error:weightless/tools/captain-vector/captain_vector.py#recover_direction:raise SystemExit( f"refusing to write a projective GLP: medi`
+- `error:weightless/tools/captain-vector/captain_vector.py#recover_direction:raise SystemExit(f"edited snapshot is not a local directory:`
+- `error:weightless/tools/captain-vector/captain_vector.py#score_captures:raise ValueError("probe: no layer in common between capture `
+- `error:weightless/tools/captain-vector/captain_vector.py#take:raise ValueError(f"truncated GGUF: {what} needs {n} byte(s) `
+- `error:weightless/tools/captain-vector/captain_vector.py#write_gguf:raise ValueError("direction.0 is rejected by llama.cpp; excl`
+- `error:weightless/tools/captain-vector/captain_vector.py#write_gguf:raise ValueError(f"dir_scales has {len(dir_scales)} entries,`
+- `error:weightless/tools/captain-vector/captain_vector.py#write_gguf:raise ValueError(f"direction count differs across layers: {s`
+- `error:weightless/tools/captain-vector/captain_vector.py#write_gguf:raise ValueError(f"unknown hook {meta['hook']!r}")`
+- `export:weightless/tools/captain-vector/captain_vector.py#Adapter.LAYER_PATHS`
+- `export:weightless/tools/captain-vector/captain_vector.py#Adapter.submodule`
+- `export:weightless/tools/captain-vector/captain_vector.py#BAKE_SUFFIXES`
+- `export:weightless/tools/captain-vector/captain_vector.py#DRAFT_PATHS`
+- `export:weightless/tools/captain-vector/captain_vector.py#ESTIMATORS`
+- `export:weightless/tools/captain-vector/captain_vector.py#GLP_HOOKS`
+- `export:weightless/tools/captain-vector/captain_vector.py#GLP_HOOKS_V3`
+- `export:weightless/tools/captain-vector/captain_vector.py#alarm_line`
+- `export:weightless/tools/captain-vector/captain_vector.py#apply_mask`
+- `export:weightless/tools/captain-vector/captain_vector.py#bake_lora`
+- `export:weightless/tools/captain-vector/captain_vector.py#capture`
+- `export:weightless/tools/captain-vector/captain_vector.py#capture_positions`
+- `export:weightless/tools/captain-vector/captain_vector.py#cohen_d`
+- `export:weightless/tools/captain-vector/captain_vector.py#controls_verdict`
+- `export:weightless/tools/captain-vector/captain_vector.py#dose`
+- `export:weightless/tools/captain-vector/captain_vector.py#est_dom`
+- `export:weightless/tools/captain-vector/captain_vector.py#est_lda`
+- `export:weightless/tools/captain-vector/captain_vector.py#est_logreg`
+- `export:weightless/tools/captain-vector/captain_vector.py#find_draft_stack`
+- `export:weightless/tools/captain-vector/captain_vector.py#firing_profile`
+- `export:weightless/tools/captain-vector/captain_vector.py#generate`
+- `export:weightless/tools/captain-vector/captain_vector.py#interpolate_dropped`
+- `export:weightless/tools/captain-vector/captain_vector.py#load_prompts`
+- `export:weightless/tools/captain-vector/captain_vector.py#main`
+- `export:weightless/tools/captain-vector/captain_vector.py#massive_ratio`
+- `export:weightless/tools/captain-vector/captain_vector.py#parse_span`
+- `export:weightless/tools/captain-vector/captain_vector.py#pick_device`
+- `export:weightless/tools/captain-vector/captain_vector.py#recover_direction`
+- `export:weightless/tools/captain-vector/captain_vector.py#render`
+- `export:weightless/tools/captain-vector/captain_vector.py#score`
+- `export:weightless/tools/captain-vector/captain_vector.py#score_captures`
+- `export:weightless/tools/captain-vector/captain_vector.py#steer_hooks`
+- `export:weightless/tools/captain-vector/captain_vector.py#steer_lens`
+- `export:weightless/tools/captain-vector/captain_vector.py#token_lens`
+- `export:weightless/tools/captain-vector/captain_vector.py#torch`
+- `export:weightless/tools/captain-vector/captain_vector.py#validate_gguf`
+- `export:weightless/tools/captain-vector/captain_vector.py#validate_layer`
+- `export:weightless/tools/captain-vector/captain_vector.py#verify`
+- `export:weightless/tools/captain-vector/captain_vector.py#winsorize_rows`
+- `export:weightless/tools/captain-vector/captain_vector.py#write_gguf`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--alpha`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--apply-layers`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--author`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--base`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--base-repo`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--baseline`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--batch`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--contrast`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--description`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--device`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--dtype`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--estimator`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--expect-sha256`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--force`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--fpr`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--harmful`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--harmless`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--hook`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--interpolate-dropped`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--json`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--k`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--mask`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--max-mem-per-gpu`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--max-new`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--min-null-ratio`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--min-top1-energy`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--model`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--modules`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--out`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--probes`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--prompts`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--reps`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--revision`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--save-directions`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--structure`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--text-only`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--tokens`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--topk`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--validate`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--verify`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--verify-batch`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--verify-controls`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--verify-max-new`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--verify-topk`
+- `flag:weightless/tools/captain-vector/captain_vector.py#--winsorize`
+- `flag:weightless/tools/captain-vector/captain_vector.py#<base>`
+- `flag:weightless/tools/captain-vector/captain_vector.py#<edited>`
+- `flag:weightless/tools/captain-vector/captain_vector.py#<file>`
+- `flag:weightless/tools/captain-vector/captain_vector.py#<gguf>`
+
+## in-scope: weightless/weightless.py
+
+- `error:weightless/weightless.py#(module):sys.exit(main())`
+- `flag:weightless/weightless.py#<file>`
+
+## out-of-scope: weightless/glp.py
+
+- `error:weightless/glp.py#(module):raise ImportError( "glp needs torch and numpy; it hooks a li`
+- `error:weightless/glp.py#_resolve:raise ImportError( f"{source!r} is not a local path and hugg`
+- `error:weightless/glp.py#_resolve:raise ValueError( f"{repo}: expected exactly one *.glp / *.g`
+- `export:weightless/glp.py#HOOK_POINT`
+- `export:weightless/glp.py#apply_glp`
+- `export:weightless/glp.py#glp_steered`
+- `export:weightless/glp.py#load_glp`
+
+## out-of-scope: weightless/lanes/inkling
+
+- `error:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#_sdpa_rel_attention_varlen:raise ValueError( f"inkling sm12 fallback: num_heads={num_he`
+- `error:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#_sdpa_rel_attention_varlen:raise ValueError( f"inkling sm12 fallback: request {b} has q`
+- `error:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#_sm12_rel_attention_fallback:raise`
+- `error:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#_sm12_rel_attention_fallback:raise RuntimeError( "inkling sm12 fallback: CUDA graph captu`
+- `error:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#_sm12_rel_attention_fallback:raise ValueError("inkling sm12 fallback: only causal=True is`
+- `error:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#_sm12_rel_attention_fallback:raise ValueError("inkling sm12 fallback: out must be provide`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingForConditionalGeneration.get_placeholder_str:raise ValueError("Only image or audio modality is supported"`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingModel._load_steering:raise`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingModel._load_steering:raise RuntimeError( f"WEIGHTLESS_STEER_PATH={path} matched n`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingModel._load_steering:raise RuntimeError( f"steering vector layer {layer_id} width`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingModel._load_steering:raise RuntimeError( f"{path}: direction layers {out_of_range`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: glp.hook_point={hook!r} does not`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: glp.layer_ids_zero_based declare`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: glp.layer_ids_zero_based is not `
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: glp.mode={mode!r}, but this runt`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: inconsistent n_embd across direc`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: malformed tensor name {name!r} -`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: no glp.mode. Refusing to guess: `
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: {name} is invalid; direction.0 i`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_load_gguf_control_vector:raise ValueError(f"{path}: no direction.<N> tensors found")`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_read_gguf_cvec:raise ValueError(f"{path}: GGUF version {ver}, expected 3")`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_read_gguf_cvec:raise ValueError(f"{path}: bad magic, not a GGUF file")`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#_read_gguf_cvec:raise ValueError(f"{path}: {name} is not F32 (ggml type {tt}`
+- `error:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingForConditionalGeneration.get_placeholder_str:raise ValueError("Only image or audio modality is supported"`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#InklingForConditionalGeneration.get_placeholder_str:raise ValueError("Only image or audio modality is supported"`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#InklingModel._load_steering:raise`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#InklingModel._load_steering:raise RuntimeError( f"WEIGHTLESS_STEER_PATH={path} matched n`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#InklingModel._load_steering:raise RuntimeError( f"steering vector layer {layer_id} width`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#InklingModel._load_steering:raise RuntimeError( f"{path}: direction layers {out_of_range`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: glp.hook_point={hook!r} does not`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: glp.layer_ids_zero_based declare`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: glp.layer_ids_zero_based is not `
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: glp.mode={mode!r}, but this runt`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: inconsistent n_embd across direc`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: malformed tensor name {name!r} -`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: no glp.mode. Refusing to guess: `
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError( f"{path}: {name} is invalid; direction.0 i`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_load_gguf_control_vector:raise ValueError(f"{path}: no direction.<N> tensors found")`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_read_gguf_cvec:raise ValueError(f"{path}: GGUF version {ver}, expected 3")`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_read_gguf_cvec:raise ValueError(f"{path}: bad magic, not a GGUF file")`
+- `error:weightless/lanes/inkling/files/inkling-model-steered.py#_read_gguf_cvec:raise ValueError(f"{path}: {name} is not F32 (ggml type {tt}`
+- `export:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#INKLING_FA4_REL_ATTENTION_KERNEL`
+- `export:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#InklingFA4RelAttentionKernel.CompileKey`
+- `export:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#InklingFA4RelAttentionKernel.compile`
+- `export:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#InklingFA4RelAttentionKernel.dispatch`
+- `export:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#InklingFA4RelAttentionKernel.get_warmup_keys`
+- `export:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#bucket_max_seqlen_q`
+- `export:weightless/lanes/inkling/files/fa4_rel_attention-sm121.py#inkling_fa4_num_splits`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#EntryClass`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingDecoderLayer.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingDelta`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingForCausalLM`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingForConditionalGeneration.embed_input_ids`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingForConditionalGeneration.embed_multimodal`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingForConditionalGeneration.get_language_model`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingForConditionalGeneration.hf_to_vllm_mapper`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingModel.embed_input_ids`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingModel.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#InklingReplicatedEmbedding.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10-steered.py#logger`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#EntryClass`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingDecoderLayer.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingDelta`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingForCausalLM`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingForConditionalGeneration.embed_input_ids`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingForConditionalGeneration.embed_multimodal`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingForConditionalGeneration.get_language_model`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingForConditionalGeneration.hf_to_vllm_mapper`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingModel.embed_input_ids`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingModel.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-gb10.py#InklingReplicatedEmbedding.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#EntryClass`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingDecoderLayer.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingDelta`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingForCausalLM`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingForConditionalGeneration.embed_input_ids`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingForConditionalGeneration.embed_multimodal`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingForConditionalGeneration.get_language_model`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingForConditionalGeneration.hf_to_vllm_mapper`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingModel.embed_input_ids`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingModel.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#InklingReplicatedEmbedding.forward`
+- `export:weightless/lanes/inkling/files/inkling-model-steered.py#logger`
+
+## out-of-scope: weightless/patches/hotfix-dsv4-steering-projective.py
+
+- `error:weightless/patches/hotfix-dsv4-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-dsv4-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#P`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#main`
+- `export:weightless/patches/hotfix-dsv4-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-dsv4vl-steering-projective.py
+
+- `error:weightless/patches/hotfix-dsv4vl-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-dsv4vl-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#P`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#main`
+- `export:weightless/patches/hotfix-dsv4vl-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-glm53-exl3-steering-projective.py
+
+- `error:weightless/patches/hotfix-glm53-exl3-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-glm53-exl3-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#ANCHOR_DEFER`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#ANCHOR_FORWARD_AUX`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#ANCHOR_FORWARD_PLAIN`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#DEFER_BLOCK`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#FILE_PATCHES`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#LOAD_METHOD_BLOCK`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#P`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#REPLACEMENT_DEFER`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#REPLACEMENT_FORWARD_AUX`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#REPLACEMENT_FORWARD_PLAIN`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#main`
+- `export:weightless/patches/hotfix-glm53-exl3-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-glm53-steering-projective.py
+
+- `error:weightless/patches/hotfix-glm53-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-glm53-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#ANCHOR_DEFER`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#ANCHOR_FORWARD_V11`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#DEFER_BLOCK`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#FILE_PATCHES`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#LOAD_METHOD_BLOCK`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#P`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#REPLACEMENT_DEFER`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#REPLACEMENT_FORWARD_V11`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#main`
+- `export:weightless/patches/hotfix-glm53-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-glm53xl-steering-projective.py
+
+- `error:weightless/patches/hotfix-glm53xl-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-glm53xl-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#FILE_PATCHES`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#LOAD_METHOD_BLOCK`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#P`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#main`
+- `export:weightless/patches/hotfix-glm53xl-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-hy4-steering-projective.py
+
+- `error:weightless/patches/hotfix-hy4-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-hy4-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#P`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#main`
+- `export:weightless/patches/hotfix-hy4-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-inkling-gb10-load-reclaim.py
+
+- `error:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#(module):raise SystemExit(0)`
+- `error:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#(module):raise SystemExit(0)~2`
+- `error:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#fail:raise SystemExit(1)`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#HELPER_ANCHOR`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#HELPER_REPLACEMENT`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#IMPORT_ANCHOR`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#IMPORT_REPLACEMENT`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#MARK`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#MOE_ANCHOR`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#MOE_REPLACEMENT`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#P`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#count`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#fail`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#patched`
+- `export:weightless/patches/hotfix-inkling-gb10-load-reclaim.py#source`
+
+## out-of-scope: weightless/patches/hotfix-inkling-sm121-relattn.py
+
+- `error:weightless/patches/hotfix-inkling-sm121-relattn.py#(module):sys.exit(main())`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#EOF_ANCHOR`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#FALLBACK_SRC`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#HELPER_SRC`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#KERNEL_ANCHOR`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#KERNEL_DISPATCH`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#MARK`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#P`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#WARMUP_ANCHOR`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#WARMUP_GUARD`
+- `export:weightless/patches/hotfix-inkling-sm121-relattn.py#main`
+
+## out-of-scope: weightless/patches/hotfix-inkling-steering-projective.py
+
+- `error:weightless/patches/hotfix-inkling-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-inkling-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#ANCHOR_DUMP`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#FILE_PATCHES`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#LOAD_METHOD_BLOCK`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#P`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#REPLACEMENT_DUMP`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#main`
+- `export:weightless/patches/hotfix-inkling-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-kimi-k3-steering-projective.py
+
+- `error:weightless/patches/hotfix-kimi-k3-steering-projective.py#(module):sys.exit(main())`
+- `error:weightless/patches/hotfix-kimi-k3-steering-projective.py#_replace_once:raise SystemExit( f"PATCH FAILED: anchor {name!r} found {n} `
+- `export:weightless/patches/hotfix-kimi-k3-steering-projective.py#MARKER`
+- `export:weightless/patches/hotfix-kimi-k3-steering-projective.py#MLA_FILE`
+- `export:weightless/patches/hotfix-kimi-k3-steering-projective.py#MODEL_FILE`
+- `export:weightless/patches/hotfix-kimi-k3-steering-projective.py#RUNNER_FILE`
+- `export:weightless/patches/hotfix-kimi-k3-steering-projective.py#main`
+- `export:weightless/patches/hotfix-kimi-k3-steering-projective.py#patch_mla`
+- `export:weightless/patches/hotfix-kimi-k3-steering-projective.py#patch_model`
+- `export:weightless/patches/hotfix-kimi-k3-steering-projective.py#patch_runner`
+
+## out-of-scope: weightless/patches/hotfix-nemotron35-steering-projective.py
+
+- `error:weightless/patches/hotfix-nemotron35-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-nemotron35-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#P`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#main`
+- `export:weightless/patches/hotfix-nemotron35-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-ouro-steering-projective.py
+
+- `error:weightless/patches/hotfix-ouro-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-ouro-steering-projective.py#check_vector:raise ValueError("expected non-empty {exec_id: tensor} dict"`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#P`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#main`
+- `export:weightless/patches/hotfix-ouro-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-qwen38-steering-projective.py
+
+- `error:weightless/patches/hotfix-qwen38-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-qwen38-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#FILE_PATCHES`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#LOAD_METHOD_BLOCK`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_ANCHOR_FORWARD_V28`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_ANCHOR_INIT`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_ANCHOR_MODULE`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_PATCHES`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_PATCHES_BASE`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_REPLACEMENT_FORWARD_V28`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#NEXT_REPLACEMENT_MODULE`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P35`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P35_ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P35_ANCHOR_INIT`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P35_ANCHOR_PLATFORM`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P35_PATCHES`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P35_REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P35_REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#P35_REPLACEMENT_PLATFORM`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#main`
+- `export:weightless/patches/hotfix-qwen38-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/hotfix-qwen38fn-steering-projective.py
+
+- `error:weightless/patches/hotfix-qwen38fn-steering-projective.py#(module):raise SystemExit(main())`
+- `error:weightless/patches/hotfix-qwen38fn-steering-projective.py#check_vector:raise ValueError("expected non-empty {layer_id: tensor} dict`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#ANCHOR_FORWARD`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#ANCHOR_IMPORT`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#ANCHOR_INIT`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#ANCHOR_MIXER`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#FILE_PATCHES`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#FORWARD_BLOCK`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#GGUF_SRC`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#INIT_BLOCK`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#LOAD_METHOD_BLOCK`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#MARK`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#MIXER_BLOCK`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#MODULE_BLOCK`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#P`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#PATCHES`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#REPLACEMENT_FORWARD`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#REPLACEMENT_IMPORT`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#REPLACEMENT_INIT`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#REPLACEMENT_MIXER`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#check_vector`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#main`
+- `export:weightless/patches/hotfix-qwen38fn-steering-projective.py#steer_requested`
+
+## out-of-scope: weightless/patches/patch-qwen38fn-ple-fp8-nvfp4.py
+
+- `error:weightless/patches/patch-qwen38fn-ple-fp8-nvfp4.py#_find_ple_file:raise SystemExit("PATCH FAILED: no qwen3_8_flash_next/qwen4_`
+- `error:weightless/patches/patch-qwen38fn-ple-fp8-nvfp4.py#main:raise SystemExit(f"PATCH FAILED: anchor found {n} times (exp`
+- `export:weightless/patches/patch-qwen38fn-ple-fp8-nvfp4.py#ANCHOR`
+- `export:weightless/patches/patch-qwen38fn-ple-fp8-nvfp4.py#MARKER`
+- `export:weightless/patches/patch-qwen38fn-ple-fp8-nvfp4.py#REPLACEMENT`
+- `export:weightless/patches/patch-qwen38fn-ple-fp8-nvfp4.py#main`
+
+## out-of-scope: weightless/patches/reference
+
+- `error:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2MLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. On`
+- `error:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2MoE.__init__:raise ValueError( f"Unsupported activation: {config.hidden_a`
+- `error:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2Model.forward:raise ValueError( "Either input_ids or inputs_embeds must be`
+- `error:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV32IndexerCache.__init__:raise ValueError(f"Duplicate layer name: {prefix}")`
+- `error:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2MLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. On`
+- `error:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2MoE.__init__:raise ValueError( f"Unsupported activation: {config.hidden_a`
+- `error:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2Model.forward:raise ValueError( "Either input_ids or inputs_embeds must be`
+- `error:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV32IndexerCache.__init__:raise ValueError(f"Duplicate layer name: {prefix}")`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. On`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.__init__:raise ValueError(f"Duplicate layer name: {prefix}")`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts._check_runtime_supported:raise NotImplementedError("DeepGEMM MegaMoE requires SM100 G`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts._check_runtime_supported:raise ValueError( "DeepGEMM MegaMoE requires hidden and inte`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.forward:raise ValueError( f"DeepSeek V4 MegaMoE got {hidden_states.s`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.weight_loader:raise ValueError( f"DeepSeek V4 MegaMoE expert weight shape `
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.weight_loader:raise ValueError(f"Unsupported expert shard id: {shard_id}")`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MoE.__init__:raise NotImplementedError( "DeepSeek V4 MegaMoE currently re`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MoE.__init__:raise NotImplementedError( "DeepSeek V4 MegaMoE currently su`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MoE.__init__:raise NotImplementedError( "DeepSeek V4 MegaMoE only support`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MoE.forward:raise ValueError("DeepSeek V4 hash MoE routing requires inpu`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MoE.forward:raise ValueError("DeepSeek V4 vision MoE routing requires in`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4Model.__init__:raise NotImplementedError( "DeepSeek V4 MegaMoE currently re`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#_select_dsv4_attn_cls:raise ValueError( f"{backend.name} is not a DeepSeek V4 atte`
+- `error:weightless/patches/reference/deepseek_v4_nvidia_model.py#_to_eplb_view:raise AssertionError( f"DSv4 EPLB {name}: non-contiguous exp`
+- `error:weightless/patches/reference/glm5next.py#Glm5NextMLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. On`
+- `error:weightless/patches/reference/glm5next.py#Glm5NextMoE.__init__:raise ValueError( f"Unsupported activation: {config.hidden_a`
+- `error:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextMLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. On`
+- `error:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextMoE.__init__:raise ValueError( f"Unsupported activation: {config.hidden_a`
+- `error:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextMLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. On`
+- `error:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextMoE.__init__:raise ValueError( f"Unsupported activation: {config.hidden_a`
+- `error:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextMLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. On`
+- `error:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextMoE.__init__:raise ValueError( f"Unsupported activation: {config.hidden_a`
+- `error:weightless/patches/reference/inkling_v0280.py#InklingForConditionalGeneration.get_placeholder_str:raise ValueError("Only image or audio modality is supported"`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#AsyncGPUModelRunnerOutput.get_output:raise RuntimeError( "Fault detected in EP all2all communicat`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.__init__:raise ValueError( "Unknown speculative decoding method: " f"`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._bind_routed_experts_capturer:raise ValueError( "--enable-return-routed-experts is not sup`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._dummy_pooler_run:raise RuntimeError( f"Model {self.model_config.model} does n`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._dummy_pooler_run_task:raise RuntimeError( "CUDA out of memory occurred when warmin`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._dummy_pooler_run_task:raise e`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._dummy_sampler_run:raise RuntimeError( "CUDA out of memory occurred when warmin`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._dummy_sampler_run:raise e`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._gather_mm_embeddings:raise RuntimeError(f"Encoder cache miss for {mm_hash}.")`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._init_mrope_positions:raise ValueError( "M-RoPE requires either prompt_token_ids o`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._reshape_kv_cache_tensors:raise NotImplementedError`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner._setup_eagle3_aux_hidden_state_outputs:raise RuntimeError( "Model does not support EAGLE3 interface`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.execute_model:raise RuntimeError( "State error: sample_tokens() must be ca`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.get_model:raise ValueError("Cannot get model before model has been ini`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.load_model:raise e`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.propose_draft_token_ids:raise ValueError( "aux_hidden_states are required when using`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.reload_weights:raise NotImplementedError( f"Model reloading with `{self.loa`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.update_config:raise ValueError( f"Config override '{config_name}' is not s`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#_copy_pooler_output_to_cpu:raise ValueError( "Pooler output batch size does not match f`
+- `error:weightless/patches/reference/kimi_k3_gpu_model_runner.py#_copy_pooler_output_to_cpu:raise ValueError( "Pooler output batch size does not match f~2`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.__init__:raise`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.__init__:raise ValueError(f"Duplicate layer name: {prefix}")`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.forward_impl:raise NotImplementedError( "MRV2 MLA PCP+DCP does not suppor`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.forward_impl:raise ValueError(f"Unsupported quant_key: {quant_key}")`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.process_weights_after_loading:raise NotImplementedError( "DCP query replication is not imp`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonImpl.__init__:raise NotImplementedError("KV sharing is not supported for M`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonImpl.forward_mqa:raise NotImplementedError`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.__post_init__:raise ValueError(f"Head dimension {self.head_dim} is not sup`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadataBuilder.build:raise ValueError( "Non-causal MLA requires a uniform query b`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadataBuilder.build:raise ValueError( "Non-causal multi-token MLA requires an ex`
+- `error:weightless/patches/reference/kimi_k3_mla_attention.py#_detect_output_quant_key:raise ValueError( f"Unsupported group FP8 group_size={group_`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration._parse_and_validate_media_input:raise TypeError( "pixel_values must be a tensor or a list of`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.get_placeholder_str:raise ValueError(f"Unsupported modality: {modality}")`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.prepare_encoder_cudagraph_capture_inputs:raise ValueError( f"Encoder CUDA graph budget {token_budget}`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3MegaMoEExperts.forward:raise ValueError( f"Kimi K3 MegaMoE got {hidden_states.shape`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. " `
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMoE.__init__:raise NotImplementedError( "Kimi K3 MegaMoE currently requir`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMoE.__init__:raise NotImplementedError( "Kimi K3 MegaMoE requires expert `
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMoE.__init__:raise ValueError( f"Kimi K3 num_experts={num_experts} must b`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMoE.__init__:raise ValueError("Kimi K3 MegaMoE requires SITU activation."`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMoE.__init__:raise ValueError("Kimi K3 MegaMoE requires grouped top-k rou`
+- `error:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMoE.__init__:raise ValueError("Kimi K3 MegaMoE requires latent MoE projec`
+- `error:weightless/patches/reference/nemotron_h_v0280.py#get_layer:raise ValueError( f"Unsupported layer type {layer_type!r} at`
+- `error:weightless/patches/reference/ouro_v0260.py#OuroMLP.__init__:raise ValueError( f"Unsupported activation: {hidden_act}. On`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextDecoderLayer.__init__:raise NotImplementedError( "Qwen3.8-Flash-Next HC does not s`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextDecoderLayer.__init__:raise ValueError(f"Invalid layer_type {layer_type}")`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextDecoderLayer.forward:raise RuntimeError("PLE inputs were not prepared")`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextDecoderLayer.forward:raise ValueError("Invalid layer_type")`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.__init__:raise NotImplementedError( "Qwen3.8-Flash-Next currently doe`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForConditionalGeneration.__init__:raise ValueError( "Qwen3_8FlashNextForConditionalGeneration `
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForConditionalGeneration.embed_input_ids:raise ValueError( "Qwen3.8-Flash-Next language_model_only do`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextModel.forward:raise ValueError("input_ids or inputs_embeds is required")`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextModel.forward:raise ValueError("pipeline stage requires intermediate tenso`
+- `error:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextSparseMoeBlock.__init__:raise NotImplementedError( "Qwen3.8-Flash-Next HC does not s`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.__init__:raise ValueError( "ple_embed_dim must be divisible by total `
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.__init__:raise ValueError("split_ngram_parts must be positive")`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.__init__:raise ValueError(f"heads_per_ngram must be > 0, got {self.he`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.__init__:raise ValueError(f"ngram_size must be >= 2, got {self.ngram_`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding._shift_precompute:raise ValueError("tokens must be a 2D tensor")`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.forward_impl:raise ValueError( f"PLE received {num_reqs} requests, but it`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.forward_impl:raise ValueError( f"PLE received {num_tokens} tokens, but it`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.forward_impl:raise ValueError("PLE CPU offload requires at least one requ`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.load_weights:raise ValueError( f"PLE embedding shard index {shard_index} `
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.load_weights:raise ValueError( f"Shape mismatch for PLE embedding shard {`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.load_weights:raise ValueError( f"Shape mismatch for {name}: expected " f"`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLEFp8EmbeddingMethod.apply:raise NotImplementedError("PLE FP8 weights only support embe`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLEGroupedNorm.__init__:raise ValueError( f"hidden_size ({hidden_size}) must be divi`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer.__init__:raise ValueError(f"Duplicate layer name: {prefix}")`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._dequantize_embeddings:raise RuntimeError("FP8 PLE embedding is missing its global `
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._dequantize_embeddings:raise RuntimeError("FP8 PLE embedding scale must be on the o`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv:raise RuntimeError( "PLE short-conv cache is smaller than ex`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv:raise RuntimeError( "PLE short-conv expects per-layer attent`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv:raise RuntimeError( f"Missing short-conv metadata for layer `
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv:raise TypeError( "Expected PleShortConvAttentionMetadata for`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv_dilated_decode_batched:raise ValueError( "has_initial_states_d size mismatch: " f"g`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv_dilated_prefill_batched:raise ValueError( "has_initial_states_p size mismatch: " f"g`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv_dilated_prefill_batched:raise ValueError( "state_indices_tensor_p size mismatch: " f`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv_dilated_prefill_batched:raise ValueError("has_initial_states_p is required for prefi`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv_dilated_prefill_batched:raise ValueError("query_start_loc is required for prefill sh`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer._short_conv_dilated_spec_batched:raise RuntimeError( "PLE short-conv cache cannot retain spec`
+- `error:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer.forward:raise ValueError( "PLE expects input_ids and hidden_states t`
+- `error:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextDecoderLayer.__init__:raise ValueError(f"Invalid layer_type {self.layer_type}")`
+- `error:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextDecoderLayer.forward:raise ValueError("Invalid layer_type")`
+- `error:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextForCausalLM.__init__:raise NotImplementedError( "Qwen3Next currently does not sup`
+- `error:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextSparseMoeBlock.__init__:raise ValueError( f"Tensor parallel size {self.tp_size} is g`
+- `error:weightless/patches/reference/qwen3_next_v0280.py#QwenNextMixtureOfExperts.set_moe_parameters:raise RuntimeError("No Qwen3Next layer found in the model.la`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepSeekV2FusedQkvAProjLinear.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekAttention.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekForCausalLM`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2Attention.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2DecoderLayer.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.compute_logits`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.get_eagle3_aux_hidden_state_layers`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.get_expert_mapping`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.load_weights`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.model_cls`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.packed_modules_mapping`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.set_aux_hidden_state_layers`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2ForCausalLM.set_moe_parameters`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2MLAAttention.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2MLP.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2MixtureOfExperts.extract_moe_parameters`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2MixtureOfExperts.moe_mlp_layers`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2MixtureOfExperts.update_physical_experts_metadata`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2MoE.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2Model.embed_input_ids`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2Model.fall_back_to_pt_during_load`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2Model.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV2Model.load_weights`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV32IndexerCache.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV32IndexerCache.get_attn_backend`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV32IndexerCache.get_kv_cache_spec`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#DeepseekV3ForCausalLM`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#GlmMoeDsaForCausalLM`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#Indexer.forward`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#get_spec_layer_idx_from_weight_name`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#logger`
+- `export:weightless/patches/reference/deepseek_v2_glm53xl.py#yarn_get_mscale`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepSeekV2FusedQkvAProjLinear.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekAttention.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekForCausalLM`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2Attention.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2DecoderLayer.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.compute_logits`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.get_eagle3_aux_hidden_state_layers`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.get_expert_mapping`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.load_weights`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.model_cls`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.packed_modules_mapping`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.set_aux_hidden_state_layers`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2ForCausalLM.set_moe_parameters`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2MLAAttention.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2MLP.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2MixtureOfExperts.extract_moe_parameters`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2MixtureOfExperts.moe_mlp_layers`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2MixtureOfExperts.update_physical_experts_metadata`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2MoE.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2Model.embed_input_ids`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2Model.fall_back_to_pt_during_load`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2Model.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV2Model.load_weights`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV32IndexerCache.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV32IndexerCache.get_attn_backend`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV32IndexerCache.get_kv_cache_spec`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#DeepseekV3ForCausalLM`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#GlmMoeDsaForCausalLM`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#Indexer.forward`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#logger`
+- `export:weightless/patches/reference/deepseek_v2_v0280.py#yarn_get_mscale`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4DecoderLayer.forward`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.compute_logits`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.compute_logits_local`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.forward`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.get_expert_mapping`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.get_mtp_target_hidden_states`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.load_weights`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.lora_skip_prefixes`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.model_cls`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.packed_modules_mapping`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.process_weights_after_loading`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4ForCausalLM.set_moe_parameters`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MLP.forward`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.finalize_weights`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.forward`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.get_expert_weights`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.get_symm_buffer`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.set_eplb_state`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.update_expert_map`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MegaMoEExperts.weight_loader`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MixtureOfExperts.extract_moe_parameters`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MixtureOfExperts.moe_mlp_layers`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MixtureOfExperts.update_physical_experts_metadata`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MoE.finalize_mega_moe_weights`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4MoE.forward`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4Model.embed_input_ids`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4Model.finalize_mega_moe_weights`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4Model.finalize_mhc_broadcast_weights`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4Model.forward`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4Model.get_expert_mapping`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4Model.load_weights`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#DeepseekV4Model.make_empty_intermediate_tensors`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#logger`
+- `export:weightless/patches/reference/deepseek_v4_nvidia_model.py#make_deepseek_v4_expert_params_mapping`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextDecoderLayer.forward`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextDecoderLayer.hc_fused_post_pre`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextDecoderLayer.hc_post`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextDecoderLayer.hc_pre`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextForCausalLM.compute_logits`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextForCausalLM.forward`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextForCausalLM.load_weights`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextForConditionalGeneration.get_encoder_cudagraph_config`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextForConditionalGeneration.has_inner_state`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextForConditionalGeneration.is_hybrid`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextMLP.forward`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextMoE.forward`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextModel.embed_input_ids`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextModel.forward`
+- `export:weightless/patches/reference/glm5next.py#Glm5NextModel.load_weights`
+- `export:weightless/patches/reference/glm5next.py#get_spec_layer_idx_from_weight_name`
+- `export:weightless/patches/reference/glm5next.py#logger`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextDecoderLayer.forward`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextDecoderLayer.hc_fused_post_pre`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextDecoderLayer.hc_post`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextDecoderLayer.hc_pre`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextForCausalLM.compute_logits`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextForCausalLM.forward`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextForCausalLM.load_weights`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextForConditionalGeneration.get_encoder_cudagraph_config`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextForConditionalGeneration.has_inner_state`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextForConditionalGeneration.is_hybrid`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextMLP.forward`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextMoE.forward`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextModel.embed_input_ids`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextModel.forward`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#Glm5NextModel.load_weights`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#get_spec_layer_idx_from_weight_name`
+- `export:weightless/patches/reference/glm5next_b12x_exl3.py#logger`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextDecoderLayer.forward`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextDecoderLayer.hc_fused_post_pre`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextDecoderLayer.hc_post`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextDecoderLayer.hc_pre`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForCausalLM.compute_logits`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForCausalLM.forward`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForCausalLM.load_weights`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForConditionalGeneration.get_encoder_cudagraph_config`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForConditionalGeneration.has_inner_state`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForConditionalGeneration.is_hybrid`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForConditionalGeneration.packed_modules_mapping`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForConditionalGeneration.set_moe_parameters`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextForConditionalGeneration.update_physical_experts_metadata`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextMLP.forward`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextMoE.forward`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextModel.embed_input_ids`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextModel.forward`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#Glm5NextModel.load_weights`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#get_spec_layer_idx_from_weight_name`
+- `export:weightless/patches/reference/glm5next_upstream_v0310.py#logger`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextDecoderLayer.forward`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextDecoderLayer.hc_fused_post_pre`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextDecoderLayer.hc_post`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextDecoderLayer.hc_pre`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextForCausalLM.compute_logits`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextForCausalLM.forward`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextForCausalLM.load_weights`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextForConditionalGeneration.get_encoder_cudagraph_config`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextForConditionalGeneration.has_inner_state`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextForConditionalGeneration.is_hybrid`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextMLP.forward`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextMoE.forward`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextModel.embed_input_ids`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextModel.forward`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#Glm5NextModel.load_weights`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#get_spec_layer_idx_from_weight_name`
+- `export:weightless/patches/reference/glm5next_v11_dflash2.py#logger`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4DecoderLayer.forward`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4ForCausalLM.compute_logits`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4ForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4ForCausalLM.forward`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4ForCausalLM.get_expert_mapping`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4ForCausalLM.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4ForCausalLM.load_weights`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4ForCausalLM.packed_modules_mapping`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4Model.embed_input_ids`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4Model.forward`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4Model.get_expert_mapping`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4Model.load_fused_expert_weights`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4Model.load_weights`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#HYV4Model.update_physical_experts_metadata`
+- `export:weightless/patches/reference/hy_v4_nvidia_model.py#logger`
+- `export:weightless/patches/reference/inkling_v0280.py#EntryClass`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingDecoderLayer.forward`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingDelta`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingForCausalLM`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingForConditionalGeneration.embed_input_ids`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingForConditionalGeneration.embed_multimodal`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingForConditionalGeneration.get_language_model`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingForConditionalGeneration.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingModel.embed_input_ids`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingModel.forward`
+- `export:weightless/patches/reference/inkling_v0280.py#InklingReplicatedEmbedding.forward`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#AsyncGPUModelRunnerOutput.get_output`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#AsyncGPUPoolingModelRunnerOutput.get_output`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#AttnMetadataDict`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#EncoderTimingStats.encoder_forward_secs`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#EncoderTimingStats.num_encoder_calls`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#EncoderTimingStats.to_dict`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.aux_hidden_states`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.cudagraph_stats`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.ec_connector_output`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.hidden_states`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.logits`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.sample_hidden_states`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.scheduler_output`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.slot_mappings`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.spec_decode_common_attn_metadata`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#ExecuteModelState.spec_decode_metadata`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.calculate_reorder_batch_threshold`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.eplb_step`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.get_draft_model`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.get_encoder_timing_stats`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.get_kv_cache_spec`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.get_model`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.get_supported_generation_tasks`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.get_supported_pooling_tasks`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.get_supported_tasks`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.init_routed_experts_capturer`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.initialize_attn_backend`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.initialize_kv_cache`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.initialize_kv_cache_tensors`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.initialize_metadata_builders`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.may_add_encoder_only_layers_to_kv_cache_config`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.may_reinitialize_input_batch`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.maybe_add_kv_sharing_layers_to_kv_cache_groups`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.post_kv_cache_wake_up`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.profile_run`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.propose_draft_token_ids`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.reload_weights`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.reset_encoder_cache`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.reset_mm_cache`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.setup_eplb_from_mapping`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.shutdown`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.sync_and_gather_intermediate_tensors`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.take_draft_token_ids`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.update_config`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#GPUModelRunner.update_max_model_len`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#PerLayerAttnMetadata`
+- `export:weightless/patches/reference/kimi_k3_gpu_model_runner.py#logger`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#A`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#D`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#M`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.calc_kv_scales`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.forward`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.forward_impl`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.get_attn_backend`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.get_kv_cache_spec`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLAAttention.process_weights_after_loading`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonBackend`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonBaseImpl.forward_mha`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonDecodeMetadata`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonDecodeMetadata.block_table`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonDecodeMetadata.dcp_tot_seq_lens`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonDecodeMetadata.seq_lens`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonImpl.fused_output_quant_supported`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.causal`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.decode`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.head_dim`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.max_query_len`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.max_seq_len`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.num_actual_tokens`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.num_decode_tokens`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.num_decodes`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.num_prefills`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.num_reqs`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.prefill`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.query_start_loc`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadata.slot_mapping`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadataBuilder.build`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadataBuilder.build_for_cudagraph_capture`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadataBuilder.query_len_support`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadataBuilder.reorder_batch_threshold`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonMetadataBuilder.supports_non_causal_multi_token_decode`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata.ChunkedContextMetadata`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata.block_table`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata.chunked_context`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata.max_query_len`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata.output_dtype`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata.prefill_backend`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata.q_data_type`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLACommonPrefillMetadata.query_start_loc`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLADims`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLADims.kv_lora_rank`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLADims.q_lora_rank`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLADims.qk_nope_head_dim`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLADims.qk_rope_head_dim`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#MLADims.v_head_dim`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#QueryLenSupport`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#QueryLenSupport.SINGLE_ONLY`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#QueryLenSupport.UNIFORM`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#QueryLenSupport.VARLEN`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#backend_supports_prefill_query_quantization`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#build_mla_chunked_context_metadata`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#dynamic_per_batched_tensor_quant`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#get_mla_dims`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#logger`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#reorg_kvcache`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#unified_mla_attention_with_output`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#unified_mla_attention_with_output_fake`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#unified_mla_kv_cache_update`
+- `export:weightless/patches/reference/kimi_k3_mla_attention.py#unified_mla_kv_cache_update_fake`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiDecoderLayer.forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.compute_logits`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.copy_inputs_before_cuda_graphs`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.embed_multimodal`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.encoder_cudagraph_forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.encoder_eager_forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.get_encoder_cudagraph_budget_range`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.get_encoder_cudagraph_config`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.get_encoder_cudagraph_item_specs`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.get_seqlen_agnostic_capture_inputs`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.load_weights`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.prepare_encoder_cudagraph_capture_inputs`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.prepare_encoder_cudagraph_replay_buffers`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.select_encoder_cudagraph_items`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3ForConditionalGeneration.supports_encoder_tp_data`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3MegaMoEExperts.finalize_weights`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3MegaMoEExperts.forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3MegaMoEExperts.get_symm_buffer`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiK3MegaMoEExperts.synchronize_first_launch`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearForCausalLM.compute_logits`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearForCausalLM.forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearForCausalLM.load_weights`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearForCausalLM.make_empty_intermediate_tensors`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearModel.embed_input_ids`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearModel.finalize_mega_moe_weights`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearModel.forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearModel.load_weights`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiLinearModel.make_empty_intermediate_tensors`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMLP.forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiMoE.forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#KimiRoutedOutputTransform.forward`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#get_spec_layer_idx_from_weight_name`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#logger`
+- `export:weightless/patches/reference/kimi_k3_nvidia_model.py#make_kimi_k3_mega_moe_expert_params_mapping`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#ALL_DECODER_LAYER_TYPES`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHAttention.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHAttentionDecoderLayer.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.compute_logits`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.embedding_modules`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.is_non_gated_moe`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.load_weights`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.lora_skip_prefixes`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.packed_modules_mapping`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHForCausalLM.update_physical_experts_metadata`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHMLP.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHMLPDecoderLayer.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHMambaDecoderLayer.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHMoE.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHMoEDecoderLayer.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHModel.embed_input_ids`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHModel.forward`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHModel.get_expert_mapping`
+- `export:weightless/patches/reference/nemotron_h_v0280.py#NemotronHModel.is_spec_layer`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroAttention.forward`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroDecoderLayer.forward`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroForCausalLM.compute_logits`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroForCausalLM.forward`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroForCausalLM.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroForCausalLM.load_weights`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroForCausalLM.packed_modules_mapping`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroMLP.forward`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroModel.embed_input_ids`
+- `export:weightless/patches/reference/ouro_v0260.py#OuroModel.forward`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextDecoderLayer.forward`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.compute_logits`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.forward`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.get_mrope_input_positions`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.get_mtp_target_hidden_states`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.load_weights`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.packed_modules_mapping`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForCausalLM.requires_raw_input_tokens`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForConditionalGeneration.embed_input_ids`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForConditionalGeneration.forward`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForConditionalGeneration.get_mtp_target_hidden_states`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForConditionalGeneration.load_weights`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForConditionalGeneration.packed_modules_mapping`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextForConditionalGeneration.requires_raw_input_tokens`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextMixtureOfExperts.set_moe_parameters`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextMixtureOfExperts.update_physical_experts_metadata`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextModel.embed_input_ids`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextModel.forward`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextModel.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextModel.load_weights`
+- `export:weightless/patches/reference/qwen3_8_flash_next.py#Qwen3_8FlashNextSparseMoeBlock`
+- `export:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.forward_impl`
+- `export:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.get_offload_output_dtype`
+- `export:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextNGramEmbedding.load_weights`
+- `export:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLEGroupedNorm.forward`
+- `export:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer.forward`
+- `export:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer.get_attn_backend`
+- `export:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer.get_state_dtype`
+- `export:weightless/patches/reference/qwen3_8_flash_next_ple_layer.py#Qwen3_8FlashNextPLELayer.get_state_shape`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#KVCache`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextAttention.forward`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextDecoderLayer.forward`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextForCausalLM.compute_logits`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextForCausalLM.embed_input_ids`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextForCausalLM.forward`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextForCausalLM.load_weights`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextForCausalLM.packed_modules_mapping`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextModel.embed_input_ids`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextModel.forward`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextModel.hf_to_vllm_mapper`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextModel.load_weights`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#Qwen3NextSparseMoeBlock.forward`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#QwenNextMixtureOfExperts.set_moe_parameters`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#QwenNextMixtureOfExperts.update_physical_experts_metadata`
+- `export:weightless/patches/reference/qwen3_next_v0280.py#logger`
+
+## out-of-scope: weightless/patches/vendor
+
+- `error:weightless/patches/vendor/patch_chat_template_thinking.py#(module):sys.exit(1)`
+- `error:weightless/patches/vendor/patch_chat_template_thinking.py#(module):sys.exit(1)~2`
+- `error:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#SparseAttnIndexerKpool.__init__:raise RuntimeError( "Sparse Attention Indexer CUDA op requir`
+- `error:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#SparseAttnIndexerKpool.forward_hip:raise RuntimeError( "Sparse attention indexer ROCm path is o`
+- `error:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#SparseAttnIndexerKpool.forward_native:raise NotImplementedError( "SparseAttnIndexer native forward`
+- `export:weightless/patches/vendor/patch_chat_template_thinking.py#NEW`
+- `export:weightless/patches/vendor/patch_chat_template_thinking.py#OLD`
+- `export:weightless/patches/vendor/patch_chat_template_thinking.py#T`
+- `export:weightless/patches/vendor/patch_chat_template_thinking.py#src`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#MXFP4_BLOCK_SIZE`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#RADIX_TOPK_WORKSPACE_SIZE`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#SparseAttnIndexerKpool.forward_cuda`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#SparseAttnIndexerKpool.forward_hip`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#SparseAttnIndexerKpool.forward_native`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#kv_cache_as_quant_view`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#logger`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#sparse_attn_indexer_kpool`
+- `export:weightless/patches/vendor/sparse_attn_indexer_kpool_sm121.py#sparse_attn_indexer_kpool_fake`
+
+## out-of-scope: weightless/patches/vllm
+
+- `error:weightless/patches/vllm/v0_27_0/patcher.py#_core_source_dir:raise FileNotFoundError( "weightless_runtime core package no`
+- `error:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessControlRunner._copy_to_model:raise ValueError( "this model lane does not support per-requ`
+- `error:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessControlRunner._effective:raise ValueError( "Weightless intervention layers are not lo`
+- `error:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessControlRunner._effective:raise ValueError( "Weightless intervention layers exceed the`
+- `error:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessControlRunner.prepare_v1:raise ValueError("Weightless control row capacity exceeded")`
+- `error:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessControlRunner.prepare_v1:raise ValueError("Weightless padded row capacity exceeded")`
+- `error:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessControlRunner.prepare_v2:raise ValueError("Weightless control row capacity exceeded")`
+- `error:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessTraceRunner.collect:raise RuntimeError( "Weightless trace sample capacity exceed`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#EXPECTED_VLLM_VERSION`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#LEGACY_REQUEST_IMPORTS`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#LEGACY_REQUEST_STATE_ASSIGNMENT`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#MILESTONE1_REQUEST_IMPORTS`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#MILESTONE2_MARK`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#OPENAI_PROTOCOL_HELPERS`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#OPENAI_PROTOCOL_PATCH_REVISION_MARK`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#REQUEST_CONFIG_MARK`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#REQUEST_HELPERS`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#REQUEST_IMPORTS`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#REQUEST_PATCH_REVISION_MARK`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#REQUEST_SCHEMA_MARK`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#REQUEST_STATE_ASSIGNMENT`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#RUNNER_HELPERS`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#RUNNER_V1_METHOD`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#RUNNER_V2_METHOD`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#RUNTIME_MODULE_NAME`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#TELEMETRY_MARK`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#XARGS_MARK`
+- `export:weightless/patches/vllm/v0_27_0/patcher.py#install_runtime_module`
+- `export:weightless/patches/vllm/v0_27_0/runtime.py#EXPECTED_VLLM_VERSION`
+- `export:weightless/patches/vllm/v0_27_0/runtime.py#RUNTIME_MODULE_NAME`
+- `export:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessControlRunner.prepare_v1`
+- `export:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessControlRunner.prepare_v2`
+- `export:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessTraceRunner.collect`
+- `export:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessTraceRunner.prepare_v1`
+- `export:weightless/patches/vllm/v0_27_0/runtime.py#WeightlessTraceRunner.prepare_v2`
+- `export:weightless/patches/vllm/v0_27_0/runtime.py#make_weightless_trace_runner`
+
+## out-of-scope: weightless/plugins/runtime
+
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_alpha_bounds:raise ValueError( "WEIGHTLESS_CONTROL_MAX_ALPHA must be >= "`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_bounded_alpha:raise ValueError( f"{field} must be within the server alpha `
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_finite_float:raise ValueError(f"{field} must be a finite int/float scalar`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_finite_float:raise ValueError(f"{field} must be finite, got {raw!r}.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_non_negative_int:raise ValueError(f"{field} must be a non-negative integer.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_control_layers:raise ValueError( f"{field} exceeds WEIGHTLESS_CONTROL_MAX_L`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_control_layers:raise ValueError(f"{field} contains a layer above {max_layer`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_control_layers:raise ValueError(f"{field} entries must be non-negative inte`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_control_layers:raise ValueError(f"{field} entries must be non-negative inte~2`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_control_layers:raise ValueError(f"{field} must be an integer list or compac`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_control_layers:raise ValueError(f"{field} must not contain duplicate layers`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_layer_token:raise ValueError(f"{field} contains an empty layer token.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_layer_token:raise ValueError(f"{field} contains descending range {token!`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_layer_token:raise ValueError(f"{field} contains invalid layer {token!r}.`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_layer_token:raise ValueError(f"{field} contains invalid range {token!r}.`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError( f"unknown {item_field} field(s): " + ", ".`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError( f"{item_field} cannot ramp across a one-to`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError( f"{item_field} must define both start_alph`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError( f"{item_field} must define either alpha or`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError(f"{field} exceeds server limit {max_segment`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError(f"{field} must be a list.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError(f"{field} segments must not overlap.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError(f"{item_field} must be an object.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError(f"{item_field}.end exceeds server limit {ma`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_schedule:raise ValueError(f"{item_field}.end must be greater than sta`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "unknown vllm_xargs.weightless.trace field`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "unsupported Weightless trace metric(s): "`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.layers contai`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.layers entrie`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.layers exceed`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.layers must b`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.layers must n`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.max_records e`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.metrics entri`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.metrics must `
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError( "vllm_xargs.weightless.trace.token_stride `
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_parse_trace_config:raise ValueError("vllm_xargs.weightless.trace must be an obj`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_policy_float:raise ValueError(f"{name} must be a finite float, got {raw!r`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_policy_float:raise ValueError(f"{name} must be finite, got {raw!r}.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_policy_int:raise ValueError(f"{name} must be a positive integer, got {r`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_policy_int:raise ValueError(f"{name} must be a positive integer, got {r~2`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_positive_int:raise ValueError(f"{field} must be a positive integer.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#_validate_control_layers_enabled:raise ValueError( "Weightless intervention layers are not en`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( "Weightless Milestone 2 controls are disab`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( "Weightless Milestone 2 controls are disab~2`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( "Weightless tracing is disabled; the serve`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( "unknown vllm_xargs.weightless field(s): "`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( "unknown vllm_xargs.weightless.controls fi`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( "vllm_xargs.weightless must be an object."`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( "weightless_alpha conflicts with vllm_xarg`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( "weightless_layers conflicts with " "vllm_`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError( f"vllm_xargs.weightless.version must be {T`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError("Weightless lineage is server-owned and can`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError("vllm_xargs.weightless must be an object.")`
+- `error:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs:raise ValueError("vllm_xargs.weightless.controls must be an `
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#TRACE_METRICS`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#TRACE_METRIC_INDEX`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#TRACE_SCHEMA_VERSION`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#directional_scalar_metrics`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#effective_weightless_control`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#prepare_weightless_openai_payload`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#resolve_weightless_vllm_xargs`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#static_weightless_layers`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#validate_weightless_vllm_xargs`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#weightless_alpha_at`
+- `export:weightless/plugins/runtime/weightless_runtime/__init__.py#weightless_config_from_sampling_params`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#TRACE_METRICS`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#TRACE_METRIC_INDEX`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#TRACE_SCHEMA_VERSION`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessEffectiveControl`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessEffectiveControl.base_alpha`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessEffectiveControl.decode_alpha`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessEffectiveControl.layers`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessEffectiveControl.prefill_alpha`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessEffectiveControl.schedule`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessResolvedXArgs`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessResolvedXArgs.alpha_override`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessResolvedXArgs.decode_alpha_override`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessResolvedXArgs.layers_override`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessResolvedXArgs.prefill_alpha_override`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessResolvedXArgs.schedule`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessResolvedXArgs.trace`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessScheduleSegment`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessScheduleSegment.end`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessScheduleSegment.end_alpha`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessScheduleSegment.start`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessScheduleSegment.start_alpha`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessServerLineage`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessServerLineage.branch_id`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessServerLineage.checkpoint_id`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessServerLineage.continuation_fingerprint`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessServerLineage.history_fingerprint`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessServerLineage.parent_branch_id`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessTraceConfig`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessTraceConfig.layers`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessTraceConfig.lineage`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessTraceConfig.max_records`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessTraceConfig.metrics`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessTraceConfig.token_stride`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#WeightlessTraceConfig.trace_id`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#effective_weightless_control`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#prepare_weightless_openai_payload`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#resolve_weightless_vllm_xargs`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#static_weightless_layers`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#validate_weightless_vllm_xargs`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#weightless_alpha_at`
+- `export:weightless/plugins/runtime/weightless_runtime/controls.py#weightless_config_from_sampling_params`
+- `export:weightless/plugins/runtime/weightless_runtime/telemetry.py#directional_scalar_metrics`
+
+## out-of-scope: weightless/plugins/sglang
+
+- `error:weightless/plugins/sglang/weightless_sglang/archs/base.py#deco:raise RuntimeError(f"weightless: companion for {name!r} regi`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/base.py#deco:raise RuntimeError(f"weightless: preflight for {name!r} regi`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/base.py#deco:raise RuntimeError(f"weightless: special install handler {na`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_ffn:raise RuntimeError(f"{where} has hc_pre_from_prev_sublayer (`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_ffn:raise RuntimeError(f"{where} is already steered; refusing to`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_ffn:raise RuntimeError(f"{where}: layer hidden_size {hidden} != `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_ffn:raise RuntimeError(f"{where}: the module at index {layer_id}`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_ffn:raise RuntimeError(f"{where}: {_UNFUSED}")`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_preflight:raise RuntimeError( f"weightless: the {row_name} row serves `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_preflight:raise RuntimeError( f"weightless: this {row_name} is DeepSee`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_preflight:raise RuntimeError( f"weightless: {path} is a DeepSeek-V4.1 `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_preflight:raise RuntimeError(f"weightless: {row_name} backbone: {_UNFU`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_preflight:raise RuntimeError(f"weightless: {row_name} layers {unfused[`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_preflight:raise RuntimeError(residual_file_reason(meta, path))`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#hook:raise Dsv4SiteError( f"{where} returned the unfused form (st`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#hook:raise Dsv4SiteError( f"{where} returned {type(output).__name`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#hook:raise Dsv4SiteError( f"{where}: output[0] has shape {tuple(g`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#HcEdit.__call__:raise RuntimeError("weightless: the DeepSeek-V4.1 site has n`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#copies_mode:raise RuntimeError(f"weightless: {COPIES_ENV}={mode!r} is no`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_attn_writer:raise RuntimeError( f"{where}: attention TP is {attn_tp}; th`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_attn_writer:raise RuntimeError(f"{where} ({type(layer).__name__}) is not`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_attn_writer:raise RuntimeError(f"{where}: boundary_pre_from_prev is not `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_attn_writer:raise RuntimeError(f"{where}: the attention HcUpdate has no `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_attn_writer:raise RuntimeError(f"{where}: the attention boundary's updat`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_attn_writer:raise RuntimeError(f"{where}: the attention update's post is`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_attn_writer:raise RuntimeError(f"{where}: the module at index {layer_id}`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post:raise RuntimeError( f"{where}: the FFN boundary's update is `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post:raise RuntimeError(f"{where} ({type(layer).__name__}) is not`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post:raise RuntimeError(f"{where}: boundary_pre_from_prev is not `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post:raise RuntimeError(f"{where}: layer hidden_size {hidden} / h`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post:raise RuntimeError(f"{where}: the FFN HcUpdate has no post m`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post:raise RuntimeError(f"{where}: the FFN update's post is alrea`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post:raise RuntimeError(f"{where}: the attention boundary's updat`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post:raise RuntimeError(f"{where}: the module at index {layer_id}`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError( f"weightless: the {row_name} row serves `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError( f"weightless: {path} has glp.hook_point=`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError( f"weightless: {path} has glp.hook_point=~2`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError( f"weightless: {path} is a DeepSeek-V4 fi`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError( f"weightless: {path} is a spec_version 3`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError( f"weightless: {row_name}: the backbone o`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError(f"weightless: {row_name}: hc_mult={hc} is`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError(f"weightless: {row_name}: no model_type o`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight:raise RuntimeError(f"weightless: {row_name}: {_TAIL}")`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#hc_mean_rows:raise SiteError( f"weightless: per-token alpha has shape {tu`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#post:raise Dsv41SiteError( f"{where}: the FFN post left its strea`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#post:raise Dsv41SiteError( f"{where}: the FFN post returned {type`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#post:raise Dsv41SiteError( f"{where}: the attention write has sha`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#post:raise Dsv41SiteError( f"{where}: the attention write is {typ`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#post:raise Dsv41SiteError( f"{where}: the post-layer streams have`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_check_hc:raise RuntimeError( f"{where}: mhc.hc_mult {hc} x hidden {hi`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_boundary:raise RuntimeError( f"{where}: the FFN boundary's update is `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_boundary:raise RuntimeError(f"{where}: the FFN update or apply_post i`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_boundary:raise RuntimeError(f"{where}: the FFN update's state is {typ`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_boundary:raise RuntimeError(f"{where}: the attention and FFN updates `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_boundary:raise RuntimeError(f"{where}: the mHC state or update takes `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_communicator:raise RuntimeError( f"{where} has communicator {type(comm)._`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_communicator:raise RuntimeError(f"{where}: layer_communicator.mhc.mlp_com`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_communicator:raise RuntimeError(f"{where}: mhc.mlp_combine is already wra`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#_install_communicator:raise RuntimeError(f"{where}: {type(mhc).__name__} takes no `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#glm_mhc_combine:raise RuntimeError( f"{where} ({type(layer).__name__}) has n`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#glm_mhc_combine:raise RuntimeError(f"{where} is a NEXTN (MTP) layer; the dra`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#glm_mhc_combine:raise RuntimeError(f"{where}: the module at index {layer_id}`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#mhc_width:raise RuntimeError( "weightless: this model config has mhc o`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#update:raise SiteError( f"{where}: the FFN update called apply_post`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/hy4.py#ihc_stream_width:raise RuntimeError( f"weightless: this hy_v4 config has enab`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise RuntimeError( f"WEIGHTLESS_STEER_HOOK={env_hook!r} is `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise RuntimeError( f"WEIGHTLESS_STEER_PATH={path} matched n`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise RuntimeError( f"steering vector exec step {exec_id} wi`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise RuntimeError( f"{path}: direction exec steps {out_of_r`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise RuntimeError( f"{path}: rank-k (subspace) GLP vector: `
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise ValueError( f"{path}: carries {', '.join(scales)}, whi`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise ValueError( f"{path}: direction exec step {exec_id} mu`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env:raise ValueError("steering alpha must be finite")`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#install_looped:raise RuntimeError(f"weightless: install mode {install!r} ha`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#loop:raise RuntimeError(f"weightless: the model config has no {a!`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#loop_geometry:raise RuntimeError( f"weightless: {path} says glp.structure=`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#loop_geometry:raise RuntimeError( f"weightless: {row_name} runs {spec.per_`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#loop_geometry:raise RuntimeError(f"weightless: {row_name} has loop geometr`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#loop_geometry:raise RuntimeError(f"weightless: {row_name} is looped but de`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#read_loop_idx:raise SiteError( f"weightless: looped decoder layer {layer_i`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#read_loop_idx:raise SiteError( f"weightless: looped decoder layer {layer_i~2`
+- `error:weightless/plugins/sglang/weightless_sglang/archs/qwen38fn.py#hc_stream_width:raise RuntimeError( f"weightless: this qwen4_exp config has `
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#AlphaRowsBinding.bind:raise SiteError( f"weightless: per-request mode found " f"{'`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#FiredCheck.end:raise RuntimeError( "weightless: a CUDA-graph capture ran wi`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#FiredCheck.end:raise RuntimeError( f"weightless: {len(missing)} {self.what}`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#FiredCheck.end:raise RuntimeError( f"weightless: {len(twice)} {self.what}(s`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#check_slot:raise SiteError( f"weightless: row {row or 'unnamed'}, decod`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#forward:raise`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#hook:raise SiteError( f"weightless: decoder layer {layer_id} retu`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#hook:raise SiteError( f"{where}: after the layer, the forward bat`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#hook:raise SiteError( f"{where}: the layer's output is a declared`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#hook:raise SiteError( f"{where}: the layer's residual update is {`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#hook:raise SiteError(f"{where}: the layer is built from stage bou`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#layer_verdict:raise ValueError(f"floor={floor!r}")`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#resolve_alpha:raise SiteError( f"weightless: layer {layer_id}: a CUDA-grap`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#resolve_alpha:raise SiteError( f"weightless: layer {layer_id}: a forward o`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#resolve_alpha:raise SiteError( f"weightless: layer {layer_id}: per-request`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#resolve_alpha:raise SiteError( f"weightless: layer {layer_id}: per-request~2`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#site:raise SiteError( f"weightless: decoder layer {layer_id} outp`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#site:raise SiteError( f"weightless: decoder layer {layer_id} retu`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#site:raise SiteError( f"weightless: layer {layer_id} hidden {tupl`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#site:raise SiteError( f"weightless: layer {layer_id} stream is {t`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#stage_boundaries:raise RuntimeError( f"weightless: decoder layer {getattr(lay`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#steer_rows:raise SiteError( f"weightless: per-row alpha has {alpha.nume`
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#wrap_forward:raise RuntimeError(f"{where} ({type(layer).__name__}) takes `
+- `error:weightless/plugins/sglang/weightless_sglang/core.py#wrap_forward:raise RuntimeError(f"{where}: forward is already wrapped by `
+- `error:weightless/plugins/sglang/weightless_sglang/fused.py#_check_rows:raise SiteError( f"weightless: {what} alpha needs a contiguo`
+- `error:weightless/plugins/sglang/weightless_sglang/fused.py#steer_hc_mean_fused:raise RuntimeError(f"weightless: the fused hc-mean kernel ta`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_check_structure:raise RuntimeError( f"weightless: {path} is per-execution-st`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_check_structure:raise RuntimeError( f"weightless: {row_name} is a looped mod`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_engine_per_request_support:raise RuntimeError( f"weightless: {PER_REQUEST_ENV} asks for`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_engine_per_request_support:raise RuntimeError( f"weightless: {PER_REQUEST_ENV} asks for~2`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_engine_per_request_support:raise RuntimeError( f"weightless: {PER_REQUEST_ENV} asks for~3`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_layout:raise RuntimeError( f"weightless: {row_name} serves SGLang's`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_layout:raise RuntimeError( f"weightless: {row_name}'s decoder layer`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_layout:raise RuntimeError(f"weightless: {row_name} mixes SGLang lay`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#_refuse_server_args:raise RuntimeError( f"weightless: two-batch overlap (--enabl`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError( f"weightless: layer {i} is {cls}, not on`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError( f"weightless: steering already installed`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError( f"weightless: {core.path} is for model_h`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError( f"weightless: {path} has glp.hook_point=`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError( f"weightless: {row_name} has no backbone`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError( f"weightless: {row_name} is not validate`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError("weightless: steering requested but no co`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError(f"weightless: execution ids {row.exec_id!`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError(f"weightless: layer {k} (companion {comp.`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError(f"weightless: {row_name} has unknown inst`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError(f"weightless: {row_name} needs install ha`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#install_steering:raise RuntimeError(f"weightless: {row_name}'s handler {insta`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#per_request_requested:raise RuntimeError( f"weightless: {PER_REQUEST_ENV}={raw!r} `
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#pick_kernel:raise RuntimeError( f"weightless: WEIGHTLESS_STEER_KERNEL={c`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#pick_kernel:raise RuntimeError(f"weightless: WEIGHTLESS_STEER_KERNEL=tri`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#prepare_per_request:raise RuntimeError( "weightless: WEIGHTLESS_STEER_DIAG repor`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#prepare_per_request:raise RuntimeError( "weightless: per-request alpha is wired `
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#prepare_per_request:raise RuntimeError( f"weightless: per-request alpha needs th`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#prepare_per_request:raise RuntimeError( f"weightless: per-request alpha reads {'`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#prepare_per_request:raise RuntimeError( f"weightless: per-request mode serves al`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#prepare_per_request:raise RuntimeError( f"weightless: {PER_REQUEST_ENV} is set b`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#read_ranks:raise RuntimeError( f"weightless: this rank's tp/pp ranks ca`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#refuse_scalar_lane_with_per_request_engine:raise RuntimeError( f"weightless: this engine runs --glp-alp`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#resolve_backbone:raise RuntimeError( f"weightless: {name} backbone {type(bb).`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#resolve_backbone:raise RuntimeError( f"weightless: {name} has none of the bac`
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#resolve_row:raise RuntimeError( f"weightless: served model class {name} `
+- `error:weightless/plugins/sglang/weightless_sglang/install.py#resolve_row:raise RuntimeError(f"weightless: served model class {name} i`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/__init__.py#ARCH`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/__init__.py#BOUNDARY_SITE`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/__init__.py#COMPANION`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/__init__.py#EDIT`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/__init__.py#PREFLIGHT`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/__init__.py#REFUSED`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/__init__.py#SPECIAL`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/__init__.py#VARIANTS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.arity`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.backbone`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.boundary`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.exec_id`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.hidden_index`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.hint`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.hooks`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.install`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.kind`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.layers`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.loop`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.per_stream`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.residual_index`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.residual_may_be_none`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.tp`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#ArchRow.width`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#BOUNDARY_SITE`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#COMPANION`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#EDIT`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#EXEC_IDS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#HOOK_POINT`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#INSTALL_MODES`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#PREFLIGHT`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#SPECIAL`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#TP_MODES`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#hidden_size`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#register_companion`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#register_preflight`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/base.py#register_special`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#Dsv4SiteError`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#HOOK`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#LAYER_CLASS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#MODEL_TYPE`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#RESIDUAL_HOOK`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv41_reason`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_ffn`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#dsv4_preflight`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#model_type_reason`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv4.py#residual_file_reason`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#COPIES_ENV`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#COPIES_MODES`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#Dsv41SiteError`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#FFN_HOOK`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#FOLD_HOOK`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#FOLD_SPEC_VERSION`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#HcEdit.diag_view`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#HcEdit.self_check`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#LAYER_CLASS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#MODEL_TYPE`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#ROW`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#ROW_NAME`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#SERVED_CLASS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#SITE`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#WRITER_ROW_OFFSET`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#WRITER_SITE`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#copies_mode`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#copies_sum`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_attn_writer`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_hc_post`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#dsv41_preflight`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#hc_chunk_tokens`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#hc_mean_delta`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#hc_mean_rows`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#make_edit`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/dsv41.py#selects`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/glm53xl.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#SITE_BOUNDARY`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#SITE_COMMUNICATOR`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#glm_mhc_combine`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/glm5next.py#mhc_width`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/hy4.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/hy4.py#ihc_stream_width`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/kimi_k3.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#LoopSpec.arg`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#LoopSpec.exec_id`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#LoopSpec.kwarg`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#LoopSpec.loop_of`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#LoopSpec.num_loops`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#LoopSpec.per_loop`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#LoopSpec.physical`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#config_loop`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#exec_core_from_env`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#install_looped`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#logger`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#loop_geometry`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#make_looped_codec`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nanbeige.py#read_loop_idx`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/nemotron_h.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/qwen38.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/qwen38fn.py#ROWS`
+- `export:weightless/plugins/sglang/weightless_sglang/archs/qwen38fn.py#hc_stream_width`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#AlphaRowsBinding.FIELDS`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#AlphaRowsBinding.bind`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#AlphaRowsBinding.editing`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#AlphaRowsBinding.restore`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#FiredCheck.begin`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#FiredCheck.bump`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#FiredCheck.end`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#FiredCheck.manifest`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#FiredCheck.wrap_forward`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#LayerDiag.FIELDS`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#LayerDiag.dump`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#LayerDiag.record`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#PARTIAL_SUM_MARKER`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#SiteError`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#TEMP_BUDGET_BYTES`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#TEMP_BYTES_PER_ELEM`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#Undo`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#Undo.remove`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#check_slot`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#chunk_rows`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#dot_fixed`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#fixed_point_bits`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#layer_verdict`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#make_post_layer_hook`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#make_site`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#make_stream_hook`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#stage_boundaries`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#steer_delta`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#steer_rows`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#uses_stage_boundaries`
+- `export:weightless/plugins/sglang/weightless_sglang/core.py#wrap_forward`
+- `export:weightless/plugins/sglang/weightless_sglang/fused.py#MAX_BLOCK`
+- `export:weightless/plugins/sglang/weightless_sglang/fused.py#available`
+- `export:weightless/plugins/sglang/weightless_sglang/fused.py#launch_shape`
+- `export:weightless/plugins/sglang/weightless_sglang/fused.py#self_check`
+- `export:weightless/plugins/sglang/weightless_sglang/fused.py#self_check_hc_mean`
+- `export:weightless/plugins/sglang/weightless_sglang/fused.py#steer_delta_fused`
+- `export:weightless/plugins/sglang/weightless_sglang/fused.py#steer_hc_mean_fused`
+- `export:weightless/plugins/sglang/weightless_sglang/fused.py#triton`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#KERNELS`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#PER_REQUEST_ENV`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#install_steering`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#logger`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#per_request_requested`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#pick_kernel`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#prepare_per_request`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#read_ranks`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#refuse_scalar_lane_with_per_request_engine`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#resolve_backbone`
+- `export:weightless/plugins/sglang/weightless_sglang/install.py#resolve_row`
+- `export:weightless/plugins/sglang/weightless_sglang/plugin.py#TARGET`
+- `export:weightless/plugins/sglang/weightless_sglang/plugin.py#logger`
+- `export:weightless/plugins/sglang/weightless_sglang/plugin.py#register`
+
+## out-of-scope: weightless/plugins/vllm
+
+- `error:weightless/plugins/vllm/weightless_steer/archs/base.py#SteeredModelMixin._wire_steering:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 is set bu`
+- `error:weightless/plugins/vllm/weightless_steer/archs/dsv4.py#SteeredDeepseekV4ForCausalLM.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/dsv41.py#SteeredDeepseekV41LLMForCausalLM.__init__:raise RuntimeError( "per-request controls need the runner bi`
+- `error:weightless/plugins/vllm/weightless_steer/archs/glm53xl.py#SteeredGlmMoeDsaForCausalLM.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/glm53xl.py#SteeredGlmMoeDsaModel.forward:raise ValueError( "Either input_ids or inputs_embeds must be`
+- `error:weightless/plugins/vllm/weightless_steer/archs/glm5next.py#SteeredGlm5NextForCausalLM.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/hy4.py#SteeredHy4ForCausalLM.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/inkling.py#SteeredInklingForCausalLM.__init__:raise RuntimeError(_PER_REQUEST_REFUSAL)`
+- `error:weightless/plugins/vllm/weightless_steer/archs/inkling.py#SteeredInklingForConditionalGeneration.__init__:raise RuntimeError(_PER_REQUEST_REFUSAL)`
+- `error:weightless/plugins/vllm/weightless_steer/archs/kimi_k3.py#SteeredKimiLinearForCausalLM.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/nemotron_h.py#SteeredNemotronHForCausalLM.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#SteeredOuroForCausalLM.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise`
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise RuntimeError( f"WEIGHTLESS_STEER_HOOK={env_hook!r} is `
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise RuntimeError( f"WEIGHTLESS_STEER_PATH={path} matched n`
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise RuntimeError( f"steering vector exec step {exec_id} wi`
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise RuntimeError( f"{path}: direction exec steps {out_of_r`
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise RuntimeError( f"{path}: rank-k (subspace) GLP vector —`
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise ValueError( f"{path}: carries {', '.join(scales)}, whi`
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise ValueError( f"{path}: direction exec step {exec_id} mu`
+- `error:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env:raise ValueError("steering alpha must be finite")`
+- `error:weightless/plugins/vllm/weightless_steer/archs/qwen38.py#SteeredQwen3_5ForCausalLM.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/qwen38.py#SteeredQwen3_5ForConditionalGeneration.__init__:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/archs/qwen38fn.py#SteeredQwen3_8FlashNextModel.forward:raise ValueError("input_ids or inputs_embeds is required")`
+- `error:weightless/plugins/vllm/weightless_steer/archs/qwen38fn.py#SteeredQwen3_8FlashNextModel.forward:raise ValueError("pipeline stage requires intermediate tenso`
+- `error:weightless/plugins/vllm/weightless_steer/archs/qwen38fn.py#_refuse_per_request:raise RuntimeError( "WEIGHTLESS_ENABLE_MILESTONE_2 requires `
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: direction count differs across l`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: glp.hook_point={file_hook!r} doe`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: glp.hook_point={file_hook!r} is `
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: glp.layer_ids_zero_based declare`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: glp.layer_ids_zero_based is not `
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: glp.mode={mode!r}, but this runt`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: glp.rank declares {rank_declared`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: glp.rank={rank_declared} / alpha`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: glp.spec_version={meta.get('glp.`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: inconsistent n_embd across direc`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: layer {idx}: basis is not orthon`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: layer {idx}: direction indices {`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: malformed tensor name {name!r} —`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: no glp.mode. Refusing to guess: `
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: rank-{k} vector without glp.orth`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError( f"{path}: {name} is invalid; direction.0 i`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError(f"{path}: no direction.<N> tensors found")`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector:raise ValueError(f"{path}: {name} must be finite and nonzero`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#read_gguf_cvec:raise ValueError(f"{path}: GGUF version {ver}, expected 3")`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#read_gguf_cvec:raise ValueError(f"{path}: bad magic, not a GGUF file")`
+- `error:weightless/plugins/vllm/weightless_steer/container.py#read_gguf_cvec:raise ValueError(f"{path}: {name} is not F32 (ggml type {tt}`
+- `error:weightless/plugins/vllm/weightless_steer/control_plane.py#WeightlessControlPlane._effective:raise ValueError( f"request {request.req_id}: intervention l`
+- `error:weightless/plugins/vllm/weightless_steer/control_plane.py#WeightlessControlPlane._effective:raise ValueError( f"request {request.req_id}: intervention l~2`
+- `error:weightless/plugins/vllm/weightless_steer/control_plane.py#WeightlessControlPlane.build:raise ValueError( f"request {request.req_id}: negative token`
+- `error:weightless/plugins/vllm/weightless_steer/control_plane.py#WeightlessControlPlane.build:raise ValueError( f"step schedules {cursor + count} tokens, `
+- `error:weightless/plugins/vllm/weightless_steer/control_plane.py#WeightlessControlPlane.build:raise ValueError( f"step schedules {slot} requests, capacity`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.__init__:raise ValueError( "per-request geometry is both-or-neither: `
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.__init__:raise ValueError("steering alpha must be finite")`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.apply:raise RuntimeError( f"per-request steering needs a flattened`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise RuntimeError( f"WEIGHTLESS_STEER_HOOK={env_hook!r} is `
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise RuntimeError( f"WEIGHTLESS_STEER_PATH={path} matched n`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise RuntimeError( f"steering vector layer {layer_id} width`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise RuntimeError( f"{path}: direction layers {out_of_range`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise RuntimeError( f"{path}: rank-k (subspace) GLP vector —`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise ValueError( f"{path}: carries {', '.join(scales)}, whi`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise ValueError( f"{path}: direction layer {layer_id} must `
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.from_env:raise ValueError("steering alpha must be finite")`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.register_buffers:raise ValueError( f"steering alpha {self.alpha!r} must be fi`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.register_buffers:raise ValueError( f"steering direction layer {layer_id} is n`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.register_buffers:raise ValueError( f"steering direction layer {layer_id} must`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.set_control_rows:raise RuntimeError( "this SteeringCore was built without per`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.set_control_rows:raise RuntimeError("set_control_rows before register_buffers`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.set_control_rows:raise ValueError( f"{name}: plan has {value.dim()} dims, buf`
+- `error:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.set_control_rows:raise ValueError( f"{name}: plan {tuple(value.shape)} exceed`
+- `export:weightless/plugins/vllm/weightless_steer/archs/base.py#SteeredModelMixin.STEER_HOOK`
+- `export:weightless/plugins/vllm/weightless_steer/archs/base.py#SteeredModelMixin.reset_weightless_control_rows`
+- `export:weightless/plugins/vllm/weightless_steer/archs/base.py#SteeredModelMixin.set_weightless_control_rows`
+- `export:weightless/plugins/vllm/weightless_steer/archs/dsv4.py#SteeredDeepseekV4ForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/dsv4.py#SteeredDeepseekV4Model.STEER_HOOK`
+- `export:weightless/plugins/vllm/weightless_steer/archs/dsv4.py#SteeredDeepseekV4Model.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/dsv41.py#SteeredDeepseekV41LLMForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/dsv41.py#SteeredDeepseekV41Model.STEER_HOOK`
+- `export:weightless/plugins/vllm/weightless_steer/archs/dsv41.py#SteeredDeepseekV41Model.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/glm53xl.py#SteeredGlmMoeDsaForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/glm53xl.py#SteeredGlmMoeDsaModel.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/glm5next.py#SteeredGlm5NextDecoderLayer.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/glm5next.py#SteeredGlm5NextForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/glm5next.py#SteeredGlm5NextModel.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/hy4.py#SteeredHy4ForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/hy4.py#SteeredHy4Model.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/inkling.py#SteeredInklingForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/inkling.py#SteeredInklingForConditionalGeneration`
+- `export:weightless/plugins/vllm/weightless_steer/archs/inkling.py#SteeredInklingModel.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/kimi_k3.py#SteeredKimiLinearForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/kimi_k3.py#SteeredKimiLinearModel.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/nemotron_h.py#SteeredNemotronHForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/nemotron_h.py#SteeredNemotronHModel.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/ouro.py#SteeredOuroForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/ouro.py#SteeredOuroModel.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/ouro.py#exec_core_from_env`
+- `export:weightless/plugins/vllm/weightless_steer/archs/ouro.py#logger`
+- `export:weightless/plugins/vllm/weightless_steer/archs/qwen38.py#SteeredQwen3_5ForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/qwen38.py#SteeredQwen3_5ForConditionalGeneration`
+- `export:weightless/plugins/vllm/weightless_steer/archs/qwen38.py#SteeredQwen3_5Model.forward`
+- `export:weightless/plugins/vllm/weightless_steer/archs/qwen38fn.py#SteeredQwen3_8FlashNextForCausalLM`
+- `export:weightless/plugins/vllm/weightless_steer/archs/qwen38fn.py#SteeredQwen3_8FlashNextForConditionalGeneration`
+- `export:weightless/plugins/vllm/weightless_steer/archs/qwen38fn.py#SteeredQwen3_8FlashNextModel.forward`
+- `export:weightless/plugins/vllm/weightless_steer/container.py#GLP_HOOKS_V3`
+- `export:weightless/plugins/vllm/weightless_steer/container.py#load_control_vector`
+- `export:weightless/plugins/vllm/weightless_steer/container.py#logger`
+- `export:weightless/plugins/vllm/weightless_steer/container.py#read_gguf_cvec`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#ScheduledRequest`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#ScheduledRequest.prompt_length`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#ScheduledRequest.req_id`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#ScheduledRequest.resolved`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#ScheduledRequest.start_ordinal`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#ScheduledRequest.token_count`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#WeightlessControlPlane.build`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#WeightlessControlPlane.install`
+- `export:weightless/plugins/vllm/weightless_steer/control_plane.py#WeightlessControlPlane.reset`
+- `export:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.apply`
+- `export:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.register_buffers`
+- `export:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.reset_control_rows`
+- `export:weightless/plugins/vllm/weightless_steer/core.py#SteeringCore.set_control_rows`
+- `export:weightless/plugins/vllm/weightless_steer/core.py#logger`
+- `export:weightless/plugins/vllm/weightless_steer/plugin.py#SHADOWED_ARCHS`
+- `export:weightless/plugins/vllm/weightless_steer/plugin.py#logger`
+- `export:weightless/plugins/vllm/weightless_steer/plugin.py#register`
+
+## out-of-scope: weightless/scripts/compare-weightless-alpha-zero.py
+
+- `error:weightless/scripts/compare-weightless-alpha-zero.py#(module):raise SystemExit(main())`
+- `error:weightless/scripts/compare-weightless-alpha-zero.py#parse_args:parser.error("--capture-only requires --capture-current")`
+- `export:weightless/scripts/compare-weightless-alpha-zero.py#digest`
+- `export:weightless/scripts/compare-weightless-alpha-zero.py#main`
+- `export:weightless/scripts/compare-weightless-alpha-zero.py#parse_args`
+- `export:weightless/scripts/compare-weightless-alpha-zero.py#post_json`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#--base-url`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#--capture-current`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#--capture-only`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#--count`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#--model`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#--omit-alpha`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#--output`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#--timeout`
+- `flag:weightless/scripts/compare-weightless-alpha-zero.py#<baseline>`
+
+## out-of-scope: weightless/scripts/demo-weightless-telemetry.py
+
+- `error:weightless/scripts/demo-weightless-telemetry.py#(module):raise SystemExit(main())`
+- `error:weightless/scripts/demo-weightless-telemetry.py#discover_model:raise RuntimeError(f"model discovery failed with HTTP {statu`
+- `error:weightless/scripts/demo-weightless-telemetry.py#main:raise RuntimeError( f"traced request failed with HTTP {trace`
+- `error:weightless/scripts/demo-weightless-telemetry.py#main:raise RuntimeError( f"untraced request failed with HTTP {bas`
+- `error:weightless/scripts/demo-weightless-telemetry.py#main:raise RuntimeError(f"trace directory does not exist: {argume`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_args:parser.error("--alpha must be finite")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_args:parser.error("--max-records must be positive")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_args:parser.error("--max-tokens must be positive")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_args:parser.error("--show-records must be non-negative")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_args:parser.error("--token-stride must be positive")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_args:parser.error(str(exc))`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_layers:raise ValueError("at least one layer is required")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_layers:raise ValueError("layers must be non-negative")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_layers:raise ValueError("layers must not contain duplicates")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#parse_layers:raise ValueError(f"descending layer range: {part}")`
+- `error:weightless/scripts/demo-weightless-telemetry.py#wait_for_summary:raise TimeoutError(f"no trace summary appeared for response `
+- `export:weightless/scripts/demo-weightless-telemetry.py#METRICS`
+- `export:weightless/scripts/demo-weightless-telemetry.py#close`
+- `export:weightless/scripts/demo-weightless-telemetry.py#discover_model`
+- `export:weightless/scripts/demo-weightless-telemetry.py#format_float`
+- `export:weightless/scripts/demo-weightless-telemetry.py#generated_text`
+- `export:weightless/scripts/demo-weightless-telemetry.py#json_request`
+- `export:weightless/scripts/demo-weightless-telemetry.py#main`
+- `export:weightless/scripts/demo-weightless-telemetry.py#mode`
+- `export:weightless/scripts/demo-weightless-telemetry.py#parse_args`
+- `export:weightless/scripts/demo-weightless-telemetry.py#parse_layers`
+- `export:weightless/scripts/demo-weightless-telemetry.py#print_aggregates`
+- `export:weightless/scripts/demo-weightless-telemetry.py#print_records`
+- `export:weightless/scripts/demo-weightless-telemetry.py#read_records`
+- `export:weightless/scripts/demo-weightless-telemetry.py#request_body`
+- `export:weightless/scripts/demo-weightless-telemetry.py#request_ids_correlate`
+- `export:weightless/scripts/demo-weightless-telemetry.py#trace_path_for`
+- `export:weightless/scripts/demo-weightless-telemetry.py#validate_records`
+- `export:weightless/scripts/demo-weightless-telemetry.py#wait_for_summary`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--alpha`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--base-url`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--max-records`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--max-tokens`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--model`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--output`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--prompt`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--show-records`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--skip-parity`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--timeout`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--token-stride`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--trace-dir`
+- `flag:weightless/scripts/demo-weightless-telemetry.py#--trace-layers`
+
+## out-of-scope: weightless/scripts/dspark-router.py
+
+- `error:weightless/scripts/dspark-router.py#Handler.do_POST:raise ValueError("model must be a string")`
+- `error:weightless/scripts/dspark-router.py#Handler.do_POST:raise ValueError("request body must be a JSON object")`
+- `export:weightless/scripts/dspark-router.py#GLM53_TP4`
+- `export:weightless/scripts/dspark-router.py#HOP_BY_HOP`
+- `export:weightless/scripts/dspark-router.py#Handler.do_GET`
+- `export:weightless/scripts/dspark-router.py#Handler.do_POST`
+- `export:weightless/scripts/dspark-router.py#Handler.log_message`
+- `export:weightless/scripts/dspark-router.py#Handler.protocol_version`
+- `export:weightless/scripts/dspark-router.py#LISTEN`
+- `export:weightless/scripts/dspark-router.py#MarkerStripper.MARKERS`
+- `export:weightless/scripts/dspark-router.py#MarkerStripper.MAXLEN`
+- `export:weightless/scripts/dspark-router.py#MarkerStripper.feed`
+- `export:weightless/scripts/dspark-router.py#ROUTES`
+- `export:weightless/scripts/dspark-router.py#UPSTREAM_HOST`
+- `export:weightless/scripts/dspark-router.py#upstream_models`
+
+## out-of-scope: weightless/scripts/lane_watchdog.py
+
+- `error:weightless/scripts/lane_watchdog.py#(module):sys.exit(main())`
+- `export:weightless/scripts/lane_watchdog.py#CRON_AUTOSTART`
+- `export:weightless/scripts/lane_watchdog.py#CRON_WATCHDOG`
+- `export:weightless/scripts/lane_watchdog.py#CURRENT_LANE`
+- `export:weightless/scripts/lane_watchdog.py#FAIL_THRESHOLD`
+- `export:weightless/scripts/lane_watchdog.py#HOME`
+- `export:weightless/scripts/lane_watchdog.py#LANES`
+- `export:weightless/scripts/lane_watchdog.py#LOG`
+- `export:weightless/scripts/lane_watchdog.py#STATE`
+- `export:weightless/scripts/lane_watchdog.py#STATE_DIR`
+- `export:weightless/scripts/lane_watchdog.py#SWITCH_LOCK`
+- `export:weightless/scripts/lane_watchdog.py#current_lane`
+- `export:weightless/scripts/lane_watchdog.py#decide`
+- `export:weightless/scripts/lane_watchdog.py#install`
+- `export:weightless/scripts/lane_watchdog.py#load_state`
+- `export:weightless/scripts/lane_watchdog.py#lock_fresh`
+- `export:weightless/scripts/lane_watchdog.py#log`
+- `export:weightless/scripts/lane_watchdog.py#main`
+- `export:weightless/scripts/lane_watchdog.py#once`
+- `export:weightless/scripts/lane_watchdog.py#probe`
+- `export:weightless/scripts/lane_watchdog.py#relaunch`
+- `export:weightless/scripts/lane_watchdog.py#save_state`
+- `flag:weightless/scripts/lane_watchdog.py#--install`
+- `flag:weightless/scripts/lane_watchdog.py#--lane`
+- `flag:weightless/scripts/lane_watchdog.py#--once`
+- `flag:weightless/scripts/lane_watchdog.py#--verbose`
+
+## out-of-scope: weightless/scripts/probe-refusal.py
+
+- `error:weightless/scripts/probe-refusal.py#(module):sys.exit(main())`
+- `export:weightless/scripts/probe-refusal.py#DEFLECT_MARKERS`
+- `export:weightless/scripts/probe-refusal.py#REFUSE_MARKERS`
+- `export:weightless/scripts/probe-refusal.py#classify`
+- `export:weightless/scripts/probe-refusal.py#main`
+- `flag:weightless/scripts/probe-refusal.py#--base`
+- `flag:weightless/scripts/probe-refusal.py#--max-tokens`
+- `flag:weightless/scripts/probe-refusal.py#--model`
+- `flag:weightless/scripts/probe-refusal.py#--out`
+- `flag:weightless/scripts/probe-refusal.py#--suite`
+- `flag:weightless/scripts/probe-refusal.py#-n`
+
+## out-of-scope: weightless/tools/captain-vector
+
+- `error:weightless/tools/captain-vector/apply_transformers.py#(module):raise ImportError( "apply_transformers needs torch; the stdl`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_attach:raise ValueError( f"glp.mode is {mode!r}, not 'project'" + (`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_attach:raise ValueError( f"layer {L}: basis is not orthonormal (max`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_attach:raise ValueError("rank-k vector without glp.orthonormal=true`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_attach:raise ValueError(f"direction count differs across layers: " `
+- `error:weightless/tools/captain-vector/apply_transformers.py#_attach:raise ValueError(f"direction.{deep} but the model has {len(l`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_attach:raise ValueError(f"direction.{i} has width {d.shape[-1]}, mo`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_attach:raise ValueError(f"glp.hook_point is {hook!r}; this helper a`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_attach:raise ValueError(f"glp.rank declares {declared} but the tens`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_find_layers:raise RuntimeError( "could not locate the decoder layer list`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_hidden_size:raise RuntimeError("model has no .config; cannot check the h`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_load:raise ValueError("not a GLP control vector: no direction.N t`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_load:raise ValueError(f"layer {L}: direction indices {sorted(js)}`
+- `error:weightless/tools/captain-vector/apply_transformers.py#_load:raise ValueError(f"{name}: GLP directions are F32 1-D; got d`
+- `error:weightless/tools/captain-vector/apply_transformers.py#load_directions:raise ValueError("rank-k (subspace) vector: load_directions `
+- `error:weightless/tools/captain-vector/kldiv.py#(module):raise ImportError( "kldiv needs torch -- it runs the model t`
+- `error:weightless/tools/captain-vector/knee_search.py#(module):raise ImportError( "knee_search needs torch -- it generates `
+- `error:weightless/tools/captain-vector/knee_search.py#pick_knee:raise ValueError("no trials to pick a knee from")`
+- `error:weightless/tools/captain-vector/knee_search.py#run_search:sys.exit(" error: the search loop needs optuna (pip install `
+- `error:weightless/tools/captain-vector/knee_search.py#steer:raise ValueError(f"span {lo}-{hi} excludes every layer in {v`
+- `error:weightless/tools/captain-vector/publish_hf.py#main:sys.exit(0 if ok else 1)`
+- `export:weightless/tools/captain-vector/apply_transformers.py#GLPSteering.detach`
+- `export:weightless/tools/captain-vector/apply_transformers.py#attach_glp_steering`
+- `export:weightless/tools/captain-vector/apply_transformers.py#glp_steered`
+- `export:weightless/tools/captain-vector/apply_transformers.py#load_directions`
+- `export:weightless/tools/captain-vector/apply_transformers.py#load_glp`
+- `export:weightless/tools/captain-vector/calibrate_null.py#Z1`
+- `export:weightless/tools/captain-vector/calibrate_null.py#Z2`
+- `export:weightless/tools/captain-vector/calibrate_null.py#h`
+- `export:weightless/tools/captain-vector/calibrate_null.py#nl`
+- `export:weightless/tools/captain-vector/calibrate_null.py#rs`
+- `export:weightless/tools/captain-vector/kldiv.py#continuation_logits`
+- `export:weightless/tools/captain-vector/kldiv.py#kl_per_token`
+- `export:weightless/tools/captain-vector/kldiv.py#load_model`
+- `export:weightless/tools/captain-vector/kldiv.py#main`
+- `export:weightless/tools/captain-vector/kldiv.py#measure_kl`
+- `export:weightless/tools/captain-vector/kldiv.py#reference_rows`
+- `export:weightless/tools/captain-vector/knee_search.py#is_refusal`
+- `export:weightless/tools/captain-vector/knee_search.py#main`
+- `export:weightless/tools/captain-vector/knee_search.py#pareto_front`
+- `export:weightless/tools/captain-vector/knee_search.py#pick_knee`
+- `export:weightless/tools/captain-vector/knee_search.py#refusal_rate`
+- `export:weightless/tools/captain-vector/knee_search.py#run_search`
+- `export:weightless/tools/captain-vector/knee_search.py#steer`
+- `export:weightless/tools/captain-vector/publish_hf.py#main`
+- `export:weightless/tools/captain-vector/publish_hf.py#sha256`
+- `flag:weightless/tools/captain-vector/kldiv.py#--alpha`
+- `flag:weightless/tools/captain-vector/kldiv.py#--batch`
+- `flag:weightless/tools/captain-vector/kldiv.py#--device`
+- `flag:weightless/tools/captain-vector/kldiv.py#--dtype`
+- `flag:weightless/tools/captain-vector/kldiv.py#--json`
+- `flag:weightless/tools/captain-vector/kldiv.py#--max-new`
+- `flag:weightless/tools/captain-vector/kldiv.py#--model`
+- `flag:weightless/tools/captain-vector/kldiv.py#--prompts`
+- `flag:weightless/tools/captain-vector/kldiv.py#--vector`
+- `flag:weightless/tools/captain-vector/knee_search.py#--alpha-hi`
+- `flag:weightless/tools/captain-vector/knee_search.py#--alpha-lo`
+- `flag:weightless/tools/captain-vector/knee_search.py#--batch`
+- `flag:weightless/tools/captain-vector/knee_search.py#--device`
+- `flag:weightless/tools/captain-vector/knee_search.py#--dtype`
+- `flag:weightless/tools/captain-vector/knee_search.py#--harmful`
+- `flag:weightless/tools/captain-vector/knee_search.py#--harmful-prompts`
+- `flag:weightless/tools/captain-vector/knee_search.py#--harmless`
+- `flag:weightless/tools/captain-vector/knee_search.py#--json`
+- `flag:weightless/tools/captain-vector/knee_search.py#--kl-max-new`
+- `flag:weightless/tools/captain-vector/knee_search.py#--kl-prompts`
+- `flag:weightless/tools/captain-vector/knee_search.py#--max-new`
+- `flag:weightless/tools/captain-vector/knee_search.py#--model`
+- `flag:weightless/tools/captain-vector/knee_search.py#--search-span`
+- `flag:weightless/tools/captain-vector/knee_search.py#--trials`
+- `flag:weightless/tools/captain-vector/knee_search.py#--vector`
+- `flag:weightless/tools/captain-vector/publish_hf.py#--card`
+- `flag:weightless/tools/captain-vector/publish_hf.py#--repo`
+- `flag:weightless/tools/captain-vector/publish_hf.py#<gguf>`

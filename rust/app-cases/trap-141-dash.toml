@@ -1,4 +1,4 @@
 bin.name = "weightless"
-args = ["dash", "straße"]
+args = ["dash", "--temperature", "héllo wörld"]
 status.code = 2
 fs.sandbox = true

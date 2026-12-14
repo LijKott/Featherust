@@ -1,0 +1,3 @@
+http GET http://lane.test:8000/dash-superscript/metrics
+http GET http://lane.test:8000/dash-superscript/v1/models
+http GET http://lane.test:8000/dash-superscript/version

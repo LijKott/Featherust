@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "héllo wörld", "--bench", "--out", "nodir/r.json"]
+status.code = 2
+fs.sandbox = true

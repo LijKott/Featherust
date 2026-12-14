@@ -1,0 +1,6 @@
+  ·  j.jsonl
+  elapsed ?   2 model calls
+  input    199999999999999982866301714432.0B fresh   output 0
+  cache    0 read   0 written
+  context  99999999999999991433150857216.0B tok (9536743164062500289712932993892352% of 1.0M)
+

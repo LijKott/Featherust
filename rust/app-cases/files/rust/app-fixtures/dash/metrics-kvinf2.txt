@@ -1,0 +1,2 @@
+vllm:num_requests_running 1
+vllm:cache_config_info{num_gpu_blocks="16",block_size="-inf"} 1

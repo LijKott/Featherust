@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 266, in cmd_up
+    r = run(cmds["up"], cwd=repo_dir, env=env, check=True)
+  File "[REPO]/weightless/scripts/lane.py", line 82, in run
+    r = subprocess.run(argv, cwd=cwd, env=env,
+                       capture_output=capture, text=True)
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'nonexistent-cmd-xyz'

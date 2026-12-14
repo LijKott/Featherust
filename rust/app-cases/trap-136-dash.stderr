@@ -4,4 +4,4 @@ usage: dash.py [-h] [--once] [--json] [--interval INTERVAL] [--window WINDOW]
                [--idle-timeout IDLE_TIMEOUT]
                [--request-timeout REQUEST_TIMEOUT]
                [url]
-dash.py: error: argument url: use an http:// or https:// base URL without a query or fragment
+dash.py: error: argument --idle-timeout: must be a positive, finite number of seconds

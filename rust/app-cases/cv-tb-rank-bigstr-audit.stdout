@@ -1,0 +1,9 @@
+  tb-rank-bigstr.gguf
+  sha256 97c620131647487788c6f9df32a33e5333d1faafae862b97f3d0dca2c5e06876
+  928 bytes, 2 direction tensors (2 total), 15 metadata keys
+  stats: norm_min=+1.0000, norm_max=+1.0000, cos_prev_min=+0.5000, cos_prev_median=+0.5000
+
+  every byte is accounted for: 2 direction tensors and 15 metadata keys over 928 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab…)
+  what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately
+
+  verdict: AUDITABLE (0 FAIL, 0 WARN)

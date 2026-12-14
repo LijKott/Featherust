@@ -11,7 +11,14 @@ pub mod obj;
 pub mod pysort;
 
 use indexmap::IndexMap;
-use obj::{Obj, PyErr, R, dict_set, fmax, fmin, fsum, py_eq, s};
+use num_traits::{One, Signed, ToPrimitive, Zero};
+use obj::{BigInt, Obj, PyErr, R, dict_set, fmax, fmin, frame, fsum, py_eq, s};
+use pycompat::traceback::{Kind, Site};
+
+/// A Python int.
+fn int(x: impl Into<BigInt>) -> Obj {
+    Obj::Int(x.into())
+}
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
@@ -76,14 +83,14 @@ fn bad_fd() -> PyErr {
 pub(crate) fn read_path(path: &Obj) -> R<Vec<u8>> {
     let fd = match path {
         Obj::Str(p) => return read_file(p),
-        Obj::Int(i) => *i,
-        Obj::Bool(b) => i128::from(*b),
+        Obj::Int(i) => i.clone(),
+        Obj::Bool(b) => BigInt::from(u8::from(*b)),
         _ => return Err(not_path(path)),
     };
-    if fd < 0 {
+    if fd.is_negative() {
         return Err(PyErr::value("negative file descriptor"));
     }
-    if fd == 0 && !STDIN_CLOSED.swap(true, std::sync::atomic::Ordering::SeqCst) {
+    if fd.is_zero() && !STDIN_CLOSED.swap(true, std::sync::atomic::Ordering::SeqCst) {
         let mut buf = Vec::new();
         std::io::Read::read_to_end(&mut std::io::stdin(), &mut buf)
             .map_err(|e| PyErr::new("OSError", e.to_string()))?;
@@ -277,8 +284,8 @@ pub(crate) fn read_gguf(d: &[u8]) -> R<Gguf<'_>> {
                 let x = r.u32(off, || format!("value of {}", kr()))?;
                 off += 4;
                 match vt {
-                    4 => Obj::Int(i128::from(x)),
-                    5 => Obj::Int(i128::from(x as i32)),
+                    4 => int(x),
+                    5 => int(x as i32),
                     _ => Obj::Float(f64::from(f32::from_bits(x))),
                 }
             }
@@ -286,8 +293,8 @@ pub(crate) fn read_gguf(d: &[u8]) -> R<Gguf<'_>> {
                 let x = r.u64(off, || format!("value of {}", kr()))?;
                 off += 8;
                 match vt {
-                    10 => Obj::Int(i128::from(x)),
-                    11 => Obj::Int(i128::from(x as i64)),
+                    10 => int(x),
+                    11 => int(x as i64),
                     _ => Obj::Float(f64::from_bits(x)),
                 }
             }
@@ -362,27 +369,39 @@ pub(crate) fn read_gguf(d: &[u8]) -> R<Gguf<'_>> {
 // ---------------------------------------------------------------------------
 
 /// `_parse_direction_name`: `direction.N` -> (N, 0), `direction.N.j` -> (N, j).
-pub(crate) fn parse_direction_name(name: &str) -> Option<(i128, i128)> {
-    let rest = name.strip_prefix("direction.")?;
+/// `int()` refuses more than 4300 digits (a `ValueError` out of line 875).
+pub(crate) fn parse_direction_name(name: &str) -> R<Option<(BigInt, BigInt)>> {
+    let Some(rest) = name.strip_prefix("direction.") else {
+        return Ok(None);
+    };
     let (a, b) = match rest.split_once('.') {
         Some((a, b)) => (a, Some(b)),
         None => (rest, None),
     };
-    let num = |x: &str| -> Option<i128> {
+    // `\d+`: one or more Unicode decimal digits
+    let digits = |x: &str| -> Option<String> {
         if x.is_empty() {
             return None;
         }
-        x.chars().try_fold(0i128, |acc, c| {
-            let d = obj::decimal_value(c)?;
-            Some(acc.saturating_mul(10).saturating_add(i128::from(d)))
-        })
+        x.chars()
+            .map(|c| obj::decimal_value(c).and_then(|d| char::from_digit(d, 10)))
+            .collect()
     };
-    let n = num(a)?;
-    let j = match b {
-        Some(b) => num(b)?,
-        None => 0,
+    let (Some(da), db) = (digits(a), b.map(digits)) else {
+        return Ok(None);
     };
-    Some((n, j))
+    if db == Some(None) {
+        return Ok(None);
+    }
+    let site = |seg: &str| Site::find(875, seg, Kind::Call);
+    let n =
+        obj::parse_int(&da).map_err(|e| e.at("_parse_direction_name", site("int(m.group(1))")))?;
+    let j = match db.flatten() {
+        Some(d) => obj::parse_int(&d)
+            .map_err(|e| e.at("_parse_direction_name", site("int(m.group(2) or 0)")))?,
+        None => BigInt::zero(),
+    };
+    Ok(Some((n, j)))
 }
 
 const HOOKS: [&str; 4] = [
@@ -401,7 +420,7 @@ fn is_hook_v3(v: &Obj) -> bool {
     v.as_str() == Some(HOOK_V3)
 }
 
-type Alphas = (Vec<(Obj, Vec<f64>)>, i128);
+type Alphas = (Vec<(Obj, Vec<f64>)>, BigInt);
 
 /// `glp_alphas(meta, layer_ids, alpha)` with `get` standing for `meta.get`.
 fn glp_alphas_core(
@@ -409,9 +428,13 @@ fn glp_alphas_core(
     layer_ids: &dyn Fn() -> R<Vec<Obj>>,
     alpha: Option<&Obj>,
 ) -> R<Alphas> {
+    let at = |line: usize, seg: &str, kind: Kind| frame("glp_alphas", Site::find(line, seg, kind));
     let k = match get("glp.rank")? {
-        Some(v) if v.truthy() => v.to_int()?,
-        _ => 1,
+        Some(v) if v.truthy() => {
+            v.to_int()
+                .map_err(at(889, "int(meta.get(\"glp.rank\") or 1)", Kind::Call))?
+        }
+        _ => BigInt::one(),
     };
     let base = match alpha {
         Some(a) => a.to_float()?,
@@ -421,18 +444,30 @@ fn glp_alphas_core(
     };
     let scales: Vec<f64> = match get("glp.dir_scales")? {
         Some(raw) if raw.truthy() => raw
-            .split(",")?
+            .split(",")
+            .map_err(at(893, "raw.split", Kind::Plain))?
             .iter()
             .map(|x| obj::parse_float(x))
             .collect::<R<_>>()?,
         _ => {
-            if k > 1 << 26 {
-                return Err(PyErr::new("MemoryError", ""));
+            // `[1.0] * k`: past Py_ssize_t an OverflowError; a list Python cannot
+            // allocate a MemoryError
+            let rep = at(893, "[1.0] * k", Kind::BinOp(5));
+            if k.is_negative() {
+                Vec::new()
+            } else if k.to_i64().is_none() {
+                return Err(rep(PyErr::new(
+                    "OverflowError",
+                    "cannot fit 'int' into an index-sized integer",
+                )));
+            } else if k > BigInt::from(1u64 << 26) {
+                return Err(rep(PyErr::new("MemoryError", "")));
+            } else {
+                vec![1.0; k.to_usize().unwrap_or(0)]
             }
-            vec![1.0; usize::try_from(k.max(0)).unwrap_or(0)]
         }
     };
-    if scales.len() as i128 != k {
+    if BigInt::from(scales.len()) != k {
         return Err(PyErr::value(
             [
                 format!("glp.dir_scales has {} entries but ", scales.len()),
@@ -441,14 +476,14 @@ fn glp_alphas_core(
             .concat(),
         ));
     }
-    let mut per_layer: Vec<(i128, f64)> = Vec::new();
+    let mut per_layer: Vec<(BigInt, f64)> = Vec::new();
     if let Some(raw) = get("glp.layer_scales")?
         && raw.truthy()
     {
-        for pair in raw.split(",")? {
+        for pair in raw.split(",").map_err(at(900, "raw.split", Kind::Plain))? {
             let (l, m) = pair.split_once(':').unwrap_or((&pair, ""));
-            let l = obj::parse_int(l)?;
             let m = obj::parse_float(m)?;
+            let l = obj::parse_int(l)?;
             match per_layer.iter_mut().find(|(x, _)| *x == l) {
                 Some(slot) => slot.1 = m,
                 None => per_layer.push((l, m)),
@@ -460,7 +495,7 @@ fn glp_alphas_core(
         l.hashable()?;
         let scale = per_layer
             .iter()
-            .find(|(x, _)| py_eq(&Obj::Int(*x), l))
+            .find(|(x, _)| py_eq(&Obj::Int(x.clone()), l))
             .map_or(1.0, |(_, m)| *m);
         let vals = scales
             .iter()
@@ -491,8 +526,8 @@ fn meta_getter(meta: &IndexMap<String, Obj>) -> impl Fn(&str) -> R<Option<Obj>> 
     move |k| Ok(meta.get(k).cloned())
 }
 
-fn alphas_for(meta: &IndexMap<String, Obj>, layers: &[i128]) -> R<Alphas> {
-    let ids: Vec<Obj> = layers.iter().map(|l| Obj::Int(*l)).collect();
+fn alphas_for(meta: &IndexMap<String, Obj>, layers: &[BigInt]) -> R<Alphas> {
+    let ids: Vec<Obj> = layers.iter().map(|l| Obj::Int(l.clone())).collect();
     glp_alphas_core(&meta_getter(meta), &|| Ok(ids.clone()), None)
 }
 
@@ -653,30 +688,30 @@ fn floats(v: &[f64]) -> Obj {
     Obj::List(v.iter().map(|x| Obj::Float(*x)).collect())
 }
 
-fn ints(v: &[i128]) -> Obj {
-    Obj::List(v.iter().map(|x| Obj::Int(*x)).collect())
+fn ints(v: &[BigInt]) -> Obj {
+    Obj::List(v.iter().map(|x| Obj::Int(x.clone())).collect())
 }
 
 /// Python `repr` of a list of ints.
-fn ints_repr(v: &[i128]) -> String {
+fn ints_repr(v: &[BigInt]) -> String {
     ints(v).repr()
 }
 
 /// The direction tensors by layer, then j, in Python dict (insertion) order.
-type Grouped<'a> = IndexMap<i128, IndexMap<i128, Floats<'a>>>;
+type Grouped<'a> = IndexMap<BigInt, IndexMap<BigInt, Floats<'a>>>;
 
-fn sorted_layers<T>(g: &IndexMap<i128, T>) -> Vec<i128> {
-    let mut v: Vec<i128> = g.keys().copied().collect();
+fn sorted_layers<T>(g: &IndexMap<BigInt, T>) -> Vec<BigInt> {
+    let mut v: Vec<BigInt> = g.keys().cloned().collect();
     v.sort_unstable();
     v
 }
 
 /// itertools.combinations(sorted(js), 2)
-fn pairs(js: &[i128]) -> Vec<(i128, i128)> {
+fn pairs(js: &[BigInt]) -> Vec<(BigInt, BigInt)> {
     let mut out = Vec::new();
     for (i, a) in js.iter().enumerate() {
         for b in &js[i + 1..] {
-            out.push((*a, *b));
+            out.push((a.clone(), b.clone()));
         }
     }
     out
@@ -763,7 +798,7 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
         }
     }
     if let Some(sv) = meta.get("glp.spec_version") {
-        let ok = (1..=3).any(|v| py_eq(sv, &Obj::Int(v)));
+        let ok = (1..=3).any(|v| py_eq(sv, &int(v)));
         let tail = if ok {
             ""
         } else {
@@ -818,15 +853,27 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
             check(out, meta.contains_key(k), format!("{k} present"), false);
         }
     }
-    let int_or_1 = |k: &str| -> R<i128> {
+    let vat =
+        |line: usize, seg: &str, kind: Kind| frame("validate_gguf", Site::find(line, seg, kind));
+    let int_or_1 = |k: &str| -> R<BigInt> {
         match meta.get(k) {
             Some(v) if v.truthy() => v.to_int(),
-            _ => Ok(1),
+            _ => Ok(BigInt::one()),
         }
     };
-    let rank = int_or_1("glp.rank")?;
-    let version = int_or_1("glp.spec_version")?;
-    if rank != 1 {
+    let rank = int_or_1("glp.rank").map_err(vat(
+        1079,
+        "int(meta.get(\"glp.rank\", 1) or 1)",
+        Kind::Call,
+    ))?;
+    let version = int_or_1("glp.spec_version").map_err(vat(
+        1080,
+        "int(meta.get(\"glp.spec_version\", 1) or 1)",
+        Kind::Call,
+    ))?;
+    let one = BigInt::one();
+    let three = BigInt::from(3);
+    if rank != one {
         out.push(
             [
                 format!(
@@ -843,7 +890,7 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
     {
         check(
             out,
-            version >= 3,
+            version >= three,
             [
                 format!("glp.hook_point = {} requires glp.spec_version 3 ", h.repr()),
                 format!("(hc fold site), file carries {version}", version = version),
@@ -852,10 +899,10 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
             false,
         );
     }
-    if version == 1 {
+    if version == one {
         check(
             out,
-            rank == 1,
+            rank == one,
             "glp.rank > 1 requires glp.spec_version 2".into(),
             false,
         );
@@ -869,7 +916,7 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
         }
     }
     let ortho_true = matches!(meta.get("glp.orthonormal"), Some(Obj::Bool(true)));
-    if rank > 1 {
+    if rank > one {
         check(
             out,
             ortho_true,
@@ -894,10 +941,24 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
         && pin.truthy()
     {
         let Some(p) = pin.as_str() else {
-            return Err(PyErr::type_(format!(
+            let e = PyErr::type_(format!(
                 "expected string or bytes-like object, got '{}'",
                 pin.type_name()
-            )));
+            ));
+            return Err(e
+                .at_file(
+                    &format!("{}/re/__init__.py", pycompat::traceback::STDLIB),
+                    "fullmatch",
+                    Site::find(
+                        172,
+                        "_compile(pattern, flags).fullmatch(string)",
+                        Kind::Call,
+                    ),
+                )
+                .at(
+                    "validate_gguf",
+                    Site::find(1109, "re.fullmatch(r\"[0-9a-f]{40}\", pin)", Kind::Call),
+                ));
         };
         let msg = if p.chars().count() == 40 {
             format!("commit pin is a full 40-hex sha ({}…)", trunc_chars(p, 12))
@@ -917,13 +978,18 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
     }
 
     // tensors
-    let mut layer_ids: Vec<i128> = Vec::new();
+    let mut layer_ids: Vec<BigInt> = Vec::new();
     let mut n_embd: Option<u64> = None;
-    let mut grouped: IndexMap<i128, IndexMap<i128, Vec<f64>>> = IndexMap::new();
+    let mut grouped: IndexMap<BigInt, IndexMap<BigInt, Vec<f64>>> = IndexMap::new();
     let tuple_index = || PyErr::new("IndexError", "tuple index out of range");
     for t in &g.tensors {
         let name = &t.name;
-        let Some((n, j)) = parse_direction_name(name) else {
+        let Some((n, j)) = parse_direction_name(name).map_err(vat(
+            1120,
+            "_parse_direction_name(name)",
+            Kind::Call,
+        ))?
+        else {
             check(
                 out,
                 false,
@@ -934,7 +1000,7 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
         };
         check(
             out,
-            n >= 1,
+            n >= one,
             format!("{name}: direction.0 is invalid (llama.cpp rejects it)"),
             false,
         );
@@ -950,7 +1016,11 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
             format!("{name}: 1-D (shape {})", dims_repr(&t.dims)),
             false,
         );
-        let d0 = *t.dims.first().ok_or_else(tuple_index)?;
+        let line = if n_embd.is_none() { 1129 } else { 1130 };
+        let d0 = *t
+            .dims
+            .first()
+            .ok_or_else(|| vat(line, "dims[0]", Kind::Sub)(tuple_index()))?;
         let ne = *n_embd.get_or_insert(d0);
         check(
             out,
@@ -965,7 +1035,7 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
             }
             .to_vec();
             let nrm = norm(&vals);
-            grouped.entry(n).or_default().insert(j, vals);
+            grouped.entry(n.clone()).or_default().insert(j, vals);
             if (nrm - 1.0).abs() > 1e-3 {
                 let msg = format!(
                     "{name}: norm {}, expected unit",
@@ -987,9 +1057,9 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
 
     let layers = sorted_layers(&grouped);
     for n in &layers {
-        let mut js: Vec<i128> = grouped[n].keys().copied().collect();
+        let mut js: Vec<BigInt> = grouped[n].keys().cloned().collect();
         js.sort_unstable();
-        let ok = js.iter().enumerate().all(|(i, j)| *j == i as i128);
+        let ok = js.iter().enumerate().all(|(i, j)| *j == BigInt::from(i));
         let msg = if ok {
             format!(
                 "layer {n}: directions 0..{} contiguous",
@@ -1003,7 +1073,7 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
         };
         check(out, ok, msg, false);
     }
-    let mut ks: Vec<i128> = grouped.values().map(|js| js.len() as i128).collect();
+    let mut ks: Vec<BigInt> = grouped.values().map(|js| BigInt::from(js.len())).collect();
     ks.sort_unstable();
     ks.dedup();
     let msg = if ks.len() <= 1 {
@@ -1013,7 +1083,7 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
     };
     check(out, ks.len() <= 1, msg, false);
     if is_project && ks.len() == 1 {
-        let got = ks[0];
+        let got = ks[0].clone();
         let msg = if got == rank {
             format!("tensor count matches glp.rank = {rank}")
         } else {
@@ -1021,11 +1091,11 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
         };
         check(out, got == rank, msg, false);
     }
-    if rank > 1 && ortho_true {
+    if rank > one && ortho_true {
         let mut worst = (0.0f64, String::new());
         for n in &layers {
             let js = &grouped[n];
-            let mut keys: Vec<i128> = js.keys().copied().collect();
+            let mut keys: Vec<BigInt> = js.keys().cloned().collect();
             keys.sort_unstable();
             for (a, b) in pairs(&keys) {
                 let c = dot(&js[&a], &js[&b]);
@@ -1051,19 +1121,26 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
         Err(e) if e.kind == "ValueError" || e.kind == "TypeError" => {
             check(out, false, format!("alpha keys: {}", e.msg), false);
         }
-        Err(e) => return Err(e),
+        Err(e) => {
+            return Err(e.at(
+                "validate_gguf",
+                Site::find(1175, "glp_alphas(meta, sorted(grouped))", Kind::Call),
+            ));
+        }
     }
     if let Some(declared) = meta.get("glp.layer_ids_zero_based")
         && declared.truthy()
     {
         let mut got = layer_ids.clone();
         got.sort_unstable();
-        let want: Vec<i128> = declared
-            .split(",")?
+        let want: Vec<BigInt> = declared
+            .split(",")
+            .map_err(vat(1183, "declared.split", Kind::Plain))?
             .iter()
             .filter(|x| !x.is_empty())
             .map(|x| obj::parse_int(x))
-            .collect::<R<_>>()?;
+            .collect::<R<_>>()
+            .map_err(vat(1183, "int(x)", Kind::Call))?;
         let msg = if got == want {
             "glp.layer_ids_zero_based matches tensor names".to_string()
         } else {
@@ -1076,12 +1153,12 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
         check(out, got == want, msg, false);
     }
     if let Some(declared) = meta.get("glp.content_sha256") {
-        let mut dirs: Vec<(i128, i128, usize)> = g
-            .tensors
-            .iter()
-            .enumerate()
-            .filter_map(|(i, t)| parse_direction_name(&t.name).map(|(l, j)| (l, j, i)))
-            .collect();
+        let mut dirs: Vec<(BigInt, BigInt, usize)> = Vec::new();
+        for (i, t) in g.tensors.iter().enumerate() {
+            if let Some((l, j)) = parse_direction_name(&t.name)? {
+                dirs.push((l, j, i));
+            }
+        }
         dirs.sort_unstable();
         let mut h = Sha256::new();
         for (_, _, i) in &dirs {
@@ -1093,7 +1170,14 @@ pub(crate) fn validate_gguf(path: &str, out: &mut Vec<String>) -> R<i32> {
             "glp.content_sha256 recomputes from tensor bytes".to_string()
         } else {
             [
-                format!("content_sha256 declared {}… ", slice16(declared)?),
+                format!(
+                    "content_sha256 declared {}… ",
+                    slice16(declared).map_err(vat(
+                        1198,
+                        "meta['glp.content_sha256'][:16]",
+                        Kind::Sub
+                    ))?
+                ),
                 format!(
                     "!= tensor bytes {}… (pre-0.1.1 hashing bug?)",
                     &actual[..16]
@@ -1133,10 +1217,18 @@ fn hex(b: &[u8]) -> String {
 // ---------------------------------------------------------------------------
 
 /// The per-layer `glp.dose_cos`-style map: `L:v` pairs that parse.
-fn per_layer(meta: &IndexMap<String, Obj>, key: &str) -> R<Vec<(i128, f64)>> {
+fn per_layer(meta: &IndexMap<String, Obj>, key: &str) -> R<Vec<(BigInt, f64)>> {
     let raw = meta.get(key).cloned().unwrap_or(s(""));
-    let mut out: Vec<(i128, f64)> = Vec::new();
-    for part in raw.split(",")? {
+    let mut out: Vec<(BigInt, f64)> = Vec::new();
+    let call = match key {
+        "glp.dose_cos" => "_per_layer(\"glp.dose_cos\")",
+        _ => "_per_layer(\"glp.resid_norm_median\")",
+    };
+    let parts = raw.split(",").map_err(|e| {
+        e.at("_per_layer", Site::find(1305, "raw_kv.split", Kind::Plain))
+            .at("inspect_gguf", Site::find(1313, call, Kind::Call))
+    })?;
+    for part in parts {
         if let Some((l, v)) = part.split_once(':')
             && let (Ok(v), Ok(l)) = (obj::parse_float(v), obj::parse_int(l))
         {
@@ -1155,7 +1247,7 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
     let g = read_gguf(&bytes)?;
     let mut grouped: Grouped = IndexMap::new();
     for t in &g.tensors {
-        let Some((l, j)) = parse_direction_name(&t.name) else {
+        let Some((l, j)) = parse_direction_name(&t.name)? else {
             continue;
         };
         let vals = Floats::of(t).ok_or_else(|| {
@@ -1179,8 +1271,8 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
         ));
     }
     for (l, js) in &grouped {
-        if !js.contains_key(&0) {
-            let mut idx: Vec<i128> = js.keys().copied().collect();
+        if !js.contains_key(&BigInt::zero()) {
+            let mut idx: Vec<BigInt> = js.keys().cloned().collect();
             idx.sort_unstable();
             return Err(PyErr::value(
                 [
@@ -1196,15 +1288,18 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
     let is_glp = meta.contains_key("glp.mode");
     let layer_ids = sorted_layers(&grouped);
     let (alphas, rank) = if is_glp {
-        alphas_for(meta, &layer_ids)?
+        alphas_for(meta, &layer_ids).map_err(frame(
+            "inspect_gguf",
+            Site::find(1260, "glp_alphas(meta, sorted(grouped))", Kind::Call),
+        ))?
     } else {
         (
             Vec::new(),
             grouped
                 .values()
-                .map(|js| js.len() as i128)
+                .map(|js| BigInt::from(js.len()))
                 .max()
-                .unwrap_or(0),
+                .unwrap_or_default(),
         )
     };
     let mut layers: Vec<Vec<(&str, Obj)>> = Vec::new();
@@ -1212,11 +1307,11 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
     let mut norms0: Vec<f64> = Vec::new();
     for l in &layer_ids {
         let js = &grouped[l];
-        let vals0 = js[&0].to_vec();
+        let vals0 = js[&BigInt::zero()].to_vec();
         let n0 = norm(&vals0);
         let mut entry: Vec<(&str, Obj)> = vec![
-            ("layer", Obj::Int(*l)),
-            ("k", Obj::Int(js.len() as i128)),
+            ("layer", Obj::Int(l.clone())),
+            ("k", int(js.len())),
             ("norm", Obj::Float(n0)),
             ("cos_prev", Obj::None),
         ];
@@ -1224,40 +1319,46 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
             let k = usize::try_from(topk).unwrap_or(usize::MAX);
             let top = top_dims(&vals0, k)
                 .into_iter()
-                .map(|i| Obj::List(vec![Obj::Int(i as i128), Obj::Float(vals0[i])]))
+                .map(|i| Obj::List(vec![int(i), Obj::Float(vals0[i])]))
                 .collect();
             entry.push(("top_dims", Obj::List(top)));
         }
         if is_glp {
             let a = alphas
                 .iter()
-                .find(|(x, _)| py_eq(x, &Obj::Int(*l)))
+                .find(|(x, _)| py_eq(x, &Obj::Int(l.clone())))
                 .map(|(_, v)| floats(v))
                 .unwrap_or(Obj::List(vec![]));
             entry.push(("alphas", a));
         }
         if js.len() > 1 {
-            let mut keys: Vec<i128> = js.keys().copied().collect();
+            let mut keys: Vec<BigInt> = js.keys().cloned().collect();
             keys.sort_unstable();
-            let vecs: IndexMap<i128, Vec<f64>> =
-                keys.iter().map(|j| (*j, js[j].to_vec())).collect();
+            let vecs: IndexMap<BigInt, Vec<f64>> =
+                keys.iter().map(|j| (j.clone(), js[j].to_vec())).collect();
             let dnorms: Vec<f64> = keys.iter().map(|j| norm(&vecs[j])).collect();
             let dirs = keys
                 .iter()
                 .zip(&dnorms)
-                .map(|(j, n)| dict(vec![("j", Obj::Int(*j)), ("norm", Obj::Float(*n))]))
+                .map(|(j, n)| dict(vec![("j", Obj::Int(j.clone())), ("norm", Obj::Float(*n))]))
                 .collect();
             entry.push(("dirs", Obj::List(dirs)));
             let mut cos = Vec::new();
             for (a, b) in pairs(&keys) {
                 let c = dot(&vecs[&a], &vecs[&b]);
-                let at = |i: i128| {
-                    usize::try_from(i)
-                        .ok()
+                // `entry["dirs"][a]["norm"]`: the dirs list is indexed by j
+                let at = |i: &BigInt, seg: &str| {
+                    let e = match i.to_i64() {
+                        None => {
+                            PyErr::new("IndexError", "cannot fit 'int' into an index-sized integer")
+                        }
+                        Some(_) => PyErr::new("IndexError", "list index out of range"),
+                    };
+                    i.to_usize()
                         .and_then(|i| dnorms.get(i).copied())
-                        .ok_or_else(|| PyErr::new("IndexError", "list index out of range"))
+                        .ok_or_else(|| e.at("inspect_gguf", Site::find(1280, seg, Kind::Sub)))
                 };
-                let (na, nb) = (at(a)?, at(b)?);
+                let (na, nb) = (at(&a, "entry[\"dirs\"][a]")?, at(&b, "entry[\"dirs\"][b]")?);
                 cos.push(Obj::List(vec![
                     Obj::Int(a),
                     Obj::Int(b),
@@ -1274,7 +1375,7 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
         let c = dot(&vals0s[i - 1], &vals0s[i]) / (norms0[i - 1] * norms0[i] + 1e-12);
         layers[i][3].1 = Obj::Float(c);
     }
-    let mut widths: Vec<i128> = vals0s.iter().map(|v| v.len() as i128).collect();
+    let mut widths: Vec<BigInt> = vals0s.iter().map(|v| BigInt::from(v.len())).collect();
     widths.sort_unstable();
     widths.dedup();
     let mut keys: Vec<&String> = meta.keys().collect();
@@ -1292,7 +1393,7 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
         (
             "n_embd",
             if widths.len() == 1 {
-                Obj::Int(widths[0])
+                Obj::Int(widths[0].clone())
             } else {
                 ints(&widths)
             },
@@ -1304,10 +1405,10 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
     if !dose_cos.is_empty() {
         let vals: Vec<f64> = dose_cos.iter().map(|(_, v)| *v).collect();
         let sorted = sorted_float_list(&vals);
-        let mut max_layer = dose_cos[0];
+        let mut max_layer = &dose_cos[0];
         for item in &dose_cos[1..] {
             if item.1 > max_layer.1 {
-                max_layer = *item;
+                max_layer = item;
             }
         }
         let alpha = meta
@@ -1331,7 +1432,7 @@ pub(crate) fn inspect(path: &Obj, topk: i64) -> R<Obj> {
                     Obj::Float(fsum(sorted.iter().copied()) / sorted.len() as f64),
                 ),
                 ("max", Obj::Float(fmax(&sorted))),
-                ("max_layer", Obj::Int(max_layer.0)),
+                ("max_layer", Obj::Int(max_layer.0.clone())),
                 ("alpha", Obj::Float(alpha)),
                 ("resid_min", opt(fmin)),
                 ("resid_max", opt(fmax)),
@@ -1383,8 +1484,8 @@ pub(crate) fn format_inspect_obj(rep: &Obj) -> R<String> {
         ),
         format!(
             "tensors), layers {}..{}, ",
-            f(&layers.getitem(&Obj::Int(0))?.get("layer")?, "")?,
-            f(&layers.getitem(&Obj::Int(-1))?.get("layer")?, "")?
+            f(&layers.getitem(&int(0))?.get("layer")?, "")?,
+            f(&layers.getitem(&int(-1))?.get("layer")?, "")?
         ),
         format!(
             "n_embd {}, rank {}",
@@ -1395,7 +1496,7 @@ pub(crate) fn format_inspect_obj(rep: &Obj) -> R<String> {
     .concat();
     out.push(line);
     let mut hdr = format!("  {:>5} {:>8} {:>10}", "layer", "norm", "cos(prev)");
-    if layers.getitem(&Obj::Int(0))?.contains(&s("top_dims"))? {
+    if layers.getitem(&int(0))?.contains(&s("top_dims"))? {
         hdr.push_str("   top dims by |value|");
     }
     out.push(hdr);
@@ -1468,7 +1569,7 @@ pub(crate) fn format_inspect_obj(rep: &Obj) -> R<String> {
         );
     }
     let rank = rep.get("rank")?;
-    if obj::py_gt(&rank, &Obj::Int(1))? {
+    if obj::py_gt(&rank, &int(1))? {
         out.push(
             [
                 format!(
@@ -1479,7 +1580,7 @@ pub(crate) fn format_inspect_obj(rep: &Obj) -> R<String> {
             ]
             .concat(),
         );
-        let has_alphas = layers.getitem(&Obj::Int(0))?.contains(&s("alphas"))?;
+        let has_alphas = layers.getitem(&int(0))?.contains(&s("alphas"))?;
         out.push(format!(
             "  {:>5} {:>3} {:>8}{}",
             "layer",
@@ -1488,7 +1589,9 @@ pub(crate) fn format_inspect_obj(rep: &Obj) -> R<String> {
             if has_alphas { "   alpha" } else { "" }
         ));
         for e in layers.iter()? {
-            for dj in e.get("dirs")?.iter()? {
+            let fi =
+                |line: usize, seg: &str| frame("format_inspect", Site::find(line, seg, Kind::Sub));
+            for dj in e.get("dirs").map_err(fi(1369, "e[\"dirs\"]"))?.iter()? {
                 let mut line = format!(
                     "  {} {} {}",
                     f(&e.get("layer")?, ">5")?,
@@ -1496,7 +1599,10 @@ pub(crate) fn format_inspect_obj(rep: &Obj) -> R<String> {
                     f(&dj.get("norm")?, ">8.4f")?
                 );
                 if has_alphas {
-                    let a = e.get("alphas")?.getitem(&dj.get("j")?)?;
+                    let a = e
+                        .get("alphas")?
+                        .getitem(&dj.get("j")?)
+                        .map_err(fi(1372, "e['alphas'][dj['j']]"))?;
                     line.push_str(&format!("   {}", f(&a, "+.3f")?));
                 }
                 out.push(line);
@@ -1534,9 +1640,9 @@ pub fn format_inspect(rep: serde_json::Value) -> Result<serde_json::Value, Strin
 pub(crate) fn export(gguf_path: &Obj, out_path: &Obj) -> R<Vec<String>> {
     let bytes = read_path(gguf_path)?;
     let g = read_gguf(&bytes)?;
-    let mut entries: Vec<(i128, i128, &str, u64, &[u8])> = Vec::new();
+    let mut entries: Vec<(BigInt, BigInt, &str, u64, &[u8])> = Vec::new();
     for t in &g.tensors {
-        let Some((l, j)) = parse_direction_name(&t.name) else {
+        let Some((l, j)) = parse_direction_name(&t.name)? else {
             continue;
         };
         if t.dtype != 0 {
@@ -1559,16 +1665,13 @@ pub(crate) fn export(gguf_path: &Obj, out_path: &Obj) -> R<Vec<String>> {
     }
     entries.sort();
     let mut header: Vec<(Obj, Obj)> = Vec::new();
-    let mut buf_len: i128 = 0;
+    let mut buf_len: usize = 0;
     for (_, _, name, n, raw) in &entries {
-        let end = buf_len + raw.len() as i128;
+        let end = buf_len + raw.len();
         let spec = dict(vec![
             ("dtype", s("F32")),
-            ("shape", Obj::List(vec![Obj::Int(i128::from(*n))])),
-            (
-                "data_offsets",
-                Obj::List(vec![Obj::Int(buf_len), Obj::Int(end)]),
-            ),
+            ("shape", Obj::List(vec![int(*n)])),
+            ("data_offsets", Obj::List(vec![int(buf_len), int(end)])),
         ]);
         dict_set(&mut header, s(name), spec);
         buf_len = end;
@@ -1582,7 +1685,7 @@ pub(crate) fn export(gguf_path: &Obj, out_path: &Obj) -> R<Vec<String>> {
         .collect();
     dict_set(&mut header, s("__metadata__"), Obj::Dict(md));
     let hj = pycompat::json::dumps_py(&Obj::Dict(header).to_pyjson()?, None);
-    let mut data = Vec::with_capacity(8 + hj.len() + buf_len as usize);
+    let mut data = Vec::with_capacity(8 + hj.len() + buf_len);
     data.extend_from_slice(&(hj.len() as u64).to_le_bytes());
     data.extend_from_slice(hj.as_bytes());
     for (.., raw) in &entries {
@@ -1593,12 +1696,12 @@ pub(crate) fn export(gguf_path: &Obj, out_path: &Obj) -> R<Vec<String>> {
         Obj::Str(p) => std::fs::write(p, &data).map_err(|e| obj::os_error(&e, p))?,
         Obj::Int(_) | Obj::Bool(_) => {
             let fd = out_path.to_int()?;
-            if fd < 0 {
+            if fd.is_negative() {
                 return Err(PyErr::value("negative file descriptor"));
             }
-            let res = match fd {
-                1 => std::io::Write::write_all(&mut std::io::stdout(), &data),
-                2 => std::io::Write::write_all(&mut std::io::stderr(), &data),
+            let res = match fd.to_u8() {
+                Some(1) => std::io::Write::write_all(&mut std::io::stdout(), &data),
+                Some(2) => std::io::Write::write_all(&mut std::io::stderr(), &data),
                 _ => return Err(bad_fd()),
             };
             res.map_err(|e| PyErr::new("OSError", e.to_string()))?;
@@ -1752,11 +1855,11 @@ impl Checks {
             ("detail", detail),
         ]));
     }
-    fn count(&self, level: &str) -> i128 {
+    fn count(&self, level: &str) -> usize {
         self.0
             .iter()
             .filter(|c| c.get("level").is_ok_and(|l| l.as_str() == Some(level)))
-            .count() as i128
+            .count()
     }
 }
 
@@ -1784,8 +1887,8 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
                     "verdict",
                     dict(vec![
                         ("ok", Obj::Bool(false)),
-                        ("fails", Obj::Int(1)),
-                        ("warns", Obj::Int(0)),
+                        ("fails", int(1)),
+                        ("warns", int(0)),
                         (
                             "statements",
                             Obj::List(vec![s(&[
@@ -1821,17 +1924,18 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
         };
         checks.check(ok, "publisher hash", detail);
     }
-    let n_dir = g
-        .tensors
-        .iter()
-        .filter(|t| parse_direction_name(&t.name).is_some())
-        .count() as i128;
+    let mut n_dir = 0usize;
+    for t in &g.tensors {
+        if parse_direction_name(&t.name)?.is_some() {
+            n_dir += 1;
+        }
+    }
     let identity = dict(vec![
         ("sha256", s(&sha)),
-        ("bytes", Obj::Int(g.size as i128)),
-        ("tensors", Obj::Int(g.tensors.len() as i128)),
-        ("direction_tensors", Obj::Int(n_dir)),
-        ("metadata_keys", Obj::Int(meta.len() as i128)),
+        ("bytes", int(g.size)),
+        ("tensors", int(g.tensors.len())),
+        ("direction_tensors", int(n_dir)),
+        ("metadata_keys", int(meta.len())),
     ]);
 
     // every byte accounted for
@@ -1900,7 +2004,7 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
     let mut grouped: Grouped = IndexMap::new();
     for t in &g.tensors {
         let name = &t.name;
-        let Some((l, j)) = parse_direction_name(name) else {
+        let Some((l, j)) = parse_direction_name(name)? else {
             checks.check(
                 false,
                 "tensor inventory",
@@ -1969,7 +2073,7 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
         let d = if uniq.len() == 1 {
             format!("all directions {} wide", widths[0])
         } else {
-            let u: Vec<i128> = uniq.iter().map(|x| i128::from(*x)).collect();
+            let u: Vec<BigInt> = uniq.iter().map(|x| BigInt::from(*x)).collect();
             format!("widths differ: {}", ints_repr(&u))
         };
         checks.check(uniq.len() == 1, "uniform width", d);
@@ -2020,26 +2124,30 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
             ),
         ),
     }
-    let ver = meta.get("glp.spec_version").cloned().unwrap_or(Obj::Int(1));
-    let ok = (1..=3).any(|v| py_eq(&ver, &Obj::Int(v)));
+    let ver = meta.get("glp.spec_version").cloned().unwrap_or(int(1));
+    let aat = |line: usize, seg: &str, kind: Kind| frame("audit_gguf", Site::find(line, seg, kind));
+    let ok = (1..=3).any(|v| py_eq(&ver, &int(v)));
     checks.check(ok, "glp.spec_version", ver.str());
     if let Some(hook) = meta.get("glp.hook_point") {
         checks.check(is_hook(hook), "glp.hook_point", hook.clone());
         if is_hook_v3(hook) {
-            let v = ver.to_int()?;
+            let v = ver.to_int().map_err(aat(1601, "int(ver)", Kind::Call))?;
             checks.check(
-                v >= 3,
+                v >= BigInt::from(3),
                 "hc fold site requires spec_version 3",
                 format!("hook {}, version {}", hook.repr(), ver.str()),
             );
         }
     }
     let rank = match meta.get("glp.rank") {
-        Some(v) if v.truthy() => v.to_int()?,
-        _ => 1,
+        Some(v) if v.truthy() => {
+            v.to_int()
+                .map_err(aat(1603, "int(meta.get(\"glp.rank\", 1) or 1)", Kind::Call))?
+        }
+        _ => BigInt::one(),
     };
     let ortho_true = matches!(meta.get("glp.orthonormal"), Some(Obj::Bool(true)));
-    if rank == 1 {
+    if rank == BigInt::one() {
         checks.check(true, "rank", "1: one fixed direction per layer");
     } else {
         let d = if ortho_true {
@@ -2058,7 +2166,7 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
         if ortho_true {
             let mut worst = 0.0f64;
             for js in grouped.values() {
-                let mut keys: Vec<i128> = js.keys().copied().collect();
+                let mut keys: Vec<BigInt> = js.keys().cloned().collect();
                 keys.sort_unstable();
                 for (a, b) in pairs(&keys) {
                     let c = fsum(js[&a].iter().zip(js[&b].iter()).map(|(x, y)| x * y)).abs();
@@ -2122,7 +2230,9 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
             Err(e) if e.kind == "ValueError" || e.kind == "TypeError" => {
                 checks.check(false, "alpha keys", e.msg);
             }
-            Err(e) => return Err(e),
+            Err(e) => {
+                return Err(aat(1622, "glp_alphas(meta, layer_ids)", Kind::Call)(e));
+            }
         }
     }
 
@@ -2200,7 +2310,7 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
         let mut h = Sha256::new();
         for l in &layer_ids {
             let js = &grouped[l];
-            let mut keys: Vec<i128> = js.keys().copied().collect();
+            let mut keys: Vec<BigInt> = js.keys().cloned().collect();
             keys.sort_unstable();
             for j in keys {
                 // struct.pack("<Nf", *floats) of F32 payloads re-encodes the same bytes,
@@ -2235,7 +2345,7 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
     let mut norms = Vec::new();
     for l in &layer_ids {
         let js = &grouped[l];
-        let mut keys: Vec<i128> = js.keys().copied().collect();
+        let mut keys: Vec<BigInt> = js.keys().cloned().collect();
         keys.sort_unstable();
         for j in keys {
             norms.push(pow_half(fsum(js[&j].iter().map(|x| x * x))));
@@ -2260,7 +2370,7 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
     }
     let d0: Vec<Floats> = layer_ids
         .iter()
-        .filter_map(|l| grouped[l].get(&0).copied())
+        .filter_map(|l| grouped[l].get(&BigInt::zero()).copied())
         .collect();
     // (value, is the int 0 that `sum` of an empty zip returns)
     let cos: Vec<(f64, bool)> = d0
@@ -2292,7 +2402,7 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
         } else {
             ((sorted[n / 2 - 1].0 + sorted[n / 2].0) / 2.0, false)
         };
-        let num = |c: (f64, bool)| if c.1 { Obj::Int(0) } else { Obj::Float(c.0) };
+        let num = |c: (f64, bool)| if c.1 { int(0) } else { Obj::Float(c.0) };
         stats.push(("cos_prev_min", num(mn)));
         stats.push(("cos_prev_median", num(median)));
         let (mn, mx, median) = (mn.0, mx.0, median.0);
@@ -2313,20 +2423,30 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
         };
         checks.warn(mn >= 0.0, "adjacent-layer alignment", d);
     }
-    let mut conc: Vec<(f64, i128)> = Vec::new();
-    if let Some(first) = layer_ids.first()
-        && grouped[first].get(&0).is_some_and(|v| v.len() >= 64)
-    {
+    let mut conc: Vec<(f64, BigInt)> = Vec::new();
+    let key_error = || PyErr::new("KeyError", "0");
+    let zero = BigInt::zero();
+    let first0 = match layer_ids.first() {
+        Some(first) => Some(
+            *grouped[first]
+                .get(&zero)
+                .ok_or_else(|| aat(1714, "grouped[layer_ids[0]][0]", Kind::Sub)(key_error()))?,
+        ),
+        None => None,
+    };
+    if first0.is_some_and(|v| v.len() >= 64) {
         for l in &layer_ids {
-            let vals = grouped[l][&0];
+            let vals = *grouped[l]
+                .get(&zero)
+                .ok_or_else(|| aat(1716, "grouped[L][0]", Kind::Sub)(key_error()))?;
             let tot = fsum(vals.iter().map(|x| x * x));
             let tot = if tot != 0.0 { tot } else { 1.0 };
             let top = fsum(top10_squares(&vals));
-            conc.push((top / tot, *l));
+            conc.push((top / tot, l.clone()));
         }
     }
     if !conc.is_empty() {
-        let mut worst = conc[0];
+        let mut worst = &conc[0];
         for c in &conc[1..] {
             // tuple `>`: the first items decide unless equal
             let gt = if c.0 == worst.0 {
@@ -2335,7 +2455,7 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
                 c.0 > worst.0
             };
             if gt {
-                worst = *c;
+                worst = c;
             }
         }
         stats.push(("top10_mass_max", Obj::Float(worst.0)));
@@ -2417,8 +2537,8 @@ pub(crate) fn audit(path: &Obj, expect_sha256: Option<&Obj>) -> R<Obj> {
             "verdict",
             dict(vec![
                 ("ok", Obj::Bool(fails == 0)),
-                ("fails", Obj::Int(fails)),
-                ("warns", Obj::Int(warns)),
+                ("fails", int(fails)),
+                ("warns", int(warns)),
                 ("statements", Obj::List(stmts)),
             ]),
         ),
@@ -2550,12 +2670,22 @@ mod tests {
 
     #[test]
     fn direction_names() {
-        assert_eq!(parse_direction_name("direction.12"), Some((12, 0)));
-        assert_eq!(parse_direction_name("direction.3.2"), Some((3, 2)));
-        assert_eq!(parse_direction_name("direction.\u{0663}"), Some((3, 0)));
-        assert_eq!(parse_direction_name("direction."), None);
-        assert_eq!(parse_direction_name("direction.1.x"), None);
-        assert_eq!(parse_direction_name("direction.1.2.3"), None);
+        let p = |n: &str| {
+            parse_direction_name(n)
+                .ok()
+                .flatten()
+                .map(|(a, b)| (a.to_string(), b.to_string()))
+        };
+        let pair = |a: &str, b: &str| Some((a.to_string(), b.to_string()));
+        assert_eq!(p("direction.12"), pair("12", "0"));
+        assert_eq!(p("direction.3.2"), pair("3", "2"));
+        assert_eq!(p("direction.\u{0663}"), pair("3", "0"));
+        assert_eq!(p("direction."), None);
+        assert_eq!(p("direction.1.x"), None);
+        assert_eq!(p("direction.1.2.3"), None);
+        let big = "9".repeat(42);
+        assert_eq!(p(&format!("direction.{big}.{big}")), pair(&big, &big));
+        assert!(parse_direction_name(&format!("direction.{}", "1".repeat(4301))).is_err());
     }
 
     #[test]

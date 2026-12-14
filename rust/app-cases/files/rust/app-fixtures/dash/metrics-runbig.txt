@@ -1,0 +1,3 @@
+vllm:num_requests_running 3e300
+vllm:num_requests_waiting 1e40
+vllm:num_preemptions_total 1e200

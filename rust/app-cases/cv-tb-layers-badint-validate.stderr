@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3430, in <module>
+    main()
+    ~~~~^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3070, in main
+    sys.exit(validate_gguf(a.validate))
+             ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 1183, in validate_gguf
+    want = [int(x) for x in declared.split(",") if x != ""]
+            ~~~^^^
+ValueError: invalid literal for int() with base 10: 'x'

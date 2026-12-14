@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/scripts/lane.py"[0m, line [35m312[0m, in [35m<module>[0m
+    sys.exit([31mmain[0m[1;31m()[0m)
+             [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/scripts/lane.py"[0m, line [35m306[0m, in [35mmain[0m
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File [35m"[REPO]/weightless/scripts/lane.py"[0m, line [35m257[0m, in [35mcmd_up[0m
+    print("  $ " + [31mshlex.join[0m[1;31m(cmds["check"])[0m)
+                   [31m~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/shlex.py"[0m, line [35m317[0m, in [35mjoin[0m
+    return [31m' '.join[0m[1;31m(quote(arg) for arg in split_command)[0m
+           [31m~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/shlex.py"[0m, line [35m317[0m, in [35m<genexpr>[0m
+    return ' '.join([31mquote[0m[1;31m(arg)[0m for arg in split_command)
+                    [31m~~~~~[0m[1;31m^^^^^[0m
+  File [35m"/usr/lib/python3.14/shlex.py"[0m, line [35m326[0m, in [35mquote[0m
+    raise TypeError(f"expected string object, got {type(s).__name__!r}")
+[1;35mTypeError[0m: [35mexpected string object, got 'int'[0m

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/root-of-toolkit/setup.py", line 2803, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root-of-toolkit/setup.py", line 2796, in main
+    rc = run(io)
+  File "/root-of-toolkit/setup.py", line 2694, in run
+    choice = io.menu("What to do:", idle=getattr(io, "animate_logo", None), items=[
+        "Serve — a lane on the rig (env → assets → deploy → clients/tests)",
+    ...<2 lines>...
+        "Endpoint — layered diagnosis + remote container status",
+    ])
+  File "/root-of-toolkit/setup.py", line 1650, in menu
+    if s.isdigit() and 1 <= int(s) <= len(items):
+                            ~~~^^^
+ValueError: invalid literal for int() with base 10: '²'

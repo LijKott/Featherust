@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2803, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2773, in main
+    return quick_serve(io, " ".join(args.lane).strip(),
+                       skip_assets=args.skip_assets, skip_wait=args.skip_wait)
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2177, in quick_serve
+    ssh_host = (urllib.parse.urlparse(default_base()).hostname
+                                      ~~~~~~~~~~~~^^
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 348, in default_base
+    return omp_provider_base() or DEFAULT_BASE
+           ~~~~~~~~~~~~~~~~~^^
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 338, in omp_provider_base
+    text = f.read()
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 241: invalid start byte

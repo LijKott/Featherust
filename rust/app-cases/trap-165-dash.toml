@@ -1,5 +1,4 @@
 bin.name = "weightless"
-args = ["dash", "héllo wörld", "--once", "--interval", "0.001"]
-env.add.no_proxy = ".invalid"
+args = ["dash", "http://lane.test:8000/dash-plain", "--once", "--interval", "-0.0"]
 status.code = 2
 fs.sandbox = true

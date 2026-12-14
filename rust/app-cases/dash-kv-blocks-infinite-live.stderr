@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/dash.py", line 1222, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/dash.py", line 1203, in main
+    screen.draw(render(args.url, snapshot(), c, info=info, width=width,
+                                 ~~~~~~~~^^
+  File "[REPO]/weightless/scripts/dash.py", line 1147, in snapshot
+    s = lane.snapshot()
+  File "[REPO]/weightless/scripts/dash.py", line 402, in snapshot
+    kv_cap = int(float(label(labels, "num_gpu_blocks") or 0)) * \
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: cannot convert float infinity to integer

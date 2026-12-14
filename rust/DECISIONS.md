@@ -35,6 +35,6 @@ Decision: Linux and macOS, stable Rust, edition 2024. No stop between units: the
 
 ## ADR-008: Accept two dropped trap inputs
 Status: accepted by the user (2026-12-12)
-Context: two generated trap inputs (trap-121-dash, trap-131-dash) start dash's live view without a terminal; the original never exits there, so neither run can be recorded.
+Context: two generated trap inputs (trap-121-dash and trap-131-dash, renumbered trap-130-dash and trap-140-dash after the 2026-12-14 re-record) start dash's live view without a terminal; the original never exits there, so neither run can be recorded.
 Decision: record with RUST_ANYTHING_ALLOW_DROPPED=1 (rust/record-all.sh sets it). Every other case is kept.
 Consequences: the non-tty live view is checked by hand only (pty comparison, see the dash report in MAP.md).

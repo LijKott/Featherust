@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["inspect", "rust/app-fixtures/cv/tb-dirs-gap.gguf"]
+status.code = 1
+fs.sandbox = true

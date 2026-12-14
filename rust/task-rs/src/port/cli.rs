@@ -1,8 +1,12 @@
 //! `python3 scripts/task.py [SESSION] [--all]` (task.py `main`).
 
-use super::{fmt_row_value, getmtime, scan_journal};
+use super::{at, fmt_row_items, getmtime, scan_journal};
 use pycompat::argparse::{Arg, ArgumentParser, Nargs};
+use pycompat::ospath;
+use pycompat::traceback::{self as tb, Kind};
+use std::ffi::OsString;
 use std::io::Write;
+use std::os::unix::ffi::OsStrExt;
 
 fn parser() -> ArgumentParser {
     let mut ap = ArgumentParser::new("task.py")
@@ -23,67 +27,7 @@ fn parser() -> ArgumentParser {
 
 /// `os.path.expanduser("~/.omp/agent/sessions")`.
 fn sessions_dir() -> String {
-    let home = std::env::var("HOME").unwrap_or_default();
-    let home = if home == "/" {
-        String::new()
-    } else {
-        home.trim_end_matches('/').to_string()
-    };
-    format!("{home}/.omp/agent/sessions")
-}
-
-/// The names in `dir` in `os.scandir` order, without hidden ones (`glob`'s `*`).
-fn listdir(dir: &str, dironly: bool) -> Vec<String> {
-    let Ok(rd) = std::fs::read_dir(if dir.is_empty() { "." } else { dir }) else {
-        return Vec::new();
-    };
-    rd.filter_map(Result::ok)
-        .filter(|e| !dironly || std::fs::metadata(e.path()).is_ok_and(|m| m.is_dir()))
-        .map(|e| e.file_name().to_string_lossy().into_owned())
-        .filter(|n| !n.starts_with('.'))
-        .collect()
-}
-
-fn join(a: &str, b: &str) -> String {
-    if b.starts_with('/') || a.is_empty() {
-        b.to_string()
-    } else if a.ends_with('/') {
-        format!("{a}{b}")
-    } else {
-        format!("{a}/{b}")
-    }
-}
-
-/// `glob.glob(os.path.join(SESSIONS, "*", "*.jsonl"))`.
-fn glob_sessions(sessions: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    for d in listdir(sessions, true) {
-        let dir = join(sessions, &d);
-        for n in listdir(&dir, false) {
-            if n.ends_with(".jsonl") {
-                out.push(join(&dir, &n));
-            }
-        }
-    }
-    out
-}
-
-fn dirname(p: &str) -> &str {
-    let i = p.rfind('/').map_or(0, |i| i + 1);
-    let head = &p[..i];
-    if !head.is_empty() && head.chars().any(|c| c != '/') {
-        head.trim_end_matches('/')
-    } else {
-        head
-    }
-}
-
-fn basename(p: &str) -> &str {
-    p.rfind('/').map_or(p, |i| &p[i + 1..])
-}
-
-fn mtime(p: &str) -> f64 {
-    getmtime(p).unwrap_or(f64::NAN)
+    ospath::expanduser("~/.omp/agent/sessions").unwrap_or_else(|_| "~/.omp/agent/sessions".into())
 }
 
 /// The UTC day number of a POSIX time (`datetime.fromtimestamp(t, timezone.utc).date()`).
@@ -93,90 +37,148 @@ fn utc_day(t: f64) -> i64 {
     us.div_euclid(86_400_000_000)
 }
 
+fn main_at(line: usize, seg: &str) -> impl FnOnce(String) -> String + use<> {
+    at(line, "main", seg, Kind::Call)
+}
+
+/// What goes to stderr (`backslashreplace` for surrogates).
+fn err_text(s: &str) -> String {
+    pycompat::pystr::backslashreplace(s)
+}
+
 /// task.py `main`; `argv[0]` is `"task"`.
 pub fn main(argv: &[String]) -> i32 {
-    let args = argv.get(1..).unwrap_or(&[]);
-    let ns = match parser().parse_args(args) {
+    let os: Vec<OsString> = argv.iter().map(OsString::from).collect();
+    main_os(&os)
+}
+
+/// task.py `main` on OS arguments (non-UTF-8 bytes kept, as Python's surrogateescape).
+pub fn main_os(argv: &[OsString]) -> i32 {
+    let strs: Vec<String> = argv
+        .get(1..)
+        .unwrap_or(&[])
+        .iter()
+        .map(|a| pycompat::pystr::from_os(a))
+        .collect();
+    let ns = match parser().parse_args(&strs) {
         Ok(ns) => ns,
         Err(exit) => return exit.emit(),
     };
     let session = ns.get_str("session").filter(|s| !s.is_empty());
     let all = ns.get_bool("all");
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut err = String::new();
-    let code = run(session.as_deref(), all, &mut out, &mut err);
-    let _ = std::io::stdout().write_all(out.as_bytes());
+    let code = match run(session.as_deref(), all, &mut out, &mut err) {
+        Ok(c) => c,
+        Err(e) => {
+            let e = at(139, "<module>", "main()", Kind::Call)(e);
+            err.push_str(&tb::report(&e));
+            1
+        }
+    };
+    let _ = std::io::stdout().write_all(&out);
     let _ = std::io::stdout().flush();
     let _ = std::io::stderr().write_all(err.as_bytes());
     code
 }
 
-fn run(session: Option<&str>, all: bool, out: &mut String, err: &mut String) -> i32 {
+/// `print(text)` to stdout: the encoder's error handler decides what an undecodable byte
+/// does (written back under surrogateescape, UnicodeEncodeError under strict).
+fn print(out: &mut Vec<u8>, text: &str) -> Result<(), String> {
+    let bytes = match pycompat::pystr::to_os(text) {
+        Ok(b) if stdout_escapes() || !pycompat::pystr::has_surrogate(text) => b,
+        _ => {
+            let msg = pycompat::pystr::utf8_encode_error(text, "utf-8").unwrap_or_default();
+            return Err(format!("UnicodeEncodeError: {msg}"));
+        }
+    };
+    out.extend_from_slice(bytes.as_bytes());
+    out.push(b'\n');
+    Ok(())
+}
+
+/// Python's stdout error handler is `surrogateescape` under the C/POSIX locale or UTF-8
+/// mode, else `strict`.
+fn stdout_escapes() -> bool {
+    if std::env::var_os("PYTHONUTF8").is_some_and(|v| v == "1") {
+        return true;
+    }
+    let locale = ["LC_ALL", "LC_CTYPE", "LANG"]
+        .iter()
+        .filter_map(std::env::var_os)
+        .find(|v| !v.is_empty());
+    locale.is_none_or(|l| l == "C" || l == "POSIX")
+}
+
+fn run(
+    session: Option<&str>,
+    all: bool,
+    out: &mut Vec<u8>,
+    err: &mut String,
+) -> Result<i32, String> {
     let files: Vec<String> = if let Some(s) = session {
         vec![s.to_string()]
     } else {
         let sessions = sessions_dir();
-        let mut files = glob_sessions(&sessions);
+        let pattern = ospath::join(&ospath::join(&sessions, "*"), "*.jsonl");
+        let files = ospath::glob(&pattern);
         if files.is_empty() {
-            err.push_str(&format!("no omp sessions under {sessions}\n"));
-            return 1;
+            err.push_str(&format!("no omp sessions under {}\n", err_text(&sessions)));
+            return Ok(1);
         }
         if all {
             let now = std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .map_or(0.0, |d| d.as_secs_f64());
             let today = utc_day(now);
-            files.retain(|f| utc_day(mtime(f)) == today);
-            files.sort_by(|a, b| {
-                mtime(a)
-                    .partial_cmp(&mtime(b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
-            });
-            files
-        } else {
-            // max() keeps the first of equal keys.
-            let mut best = 0;
-            for i in 1..files.len() {
-                if mtime(&files[i]) > mtime(&files[best]) {
-                    best = i;
+            let mut kept = Vec::new();
+            for f in files {
+                let t = getmtime(&f).map_err(main_at(117, "os.path.getmtime(f)"))?;
+                if utc_day(t) == today {
+                    kept.push(f);
                 }
             }
-            vec![files[best].clone()]
+            let mut keyed = Vec::new();
+            for f in kept {
+                let t = getmtime(&f).map_err(main_at(118, "files.sort(key=os.path.getmtime)"))?;
+                keyed.push((t, f));
+            }
+            // list.sort is stable.
+            keyed.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
+            keyed.into_iter().map(|(_, f)| f).collect()
+        } else {
+            // max() keeps the first of equal keys.
+            let mut best: Option<(f64, usize)> = None;
+            for (i, f) in files.iter().enumerate() {
+                let t = getmtime(f).map_err(main_at(120, "max(files, key=os.path.getmtime)"))?;
+                if best.is_none_or(|(b, _)| t > b) {
+                    best = Some((t, i));
+                }
+            }
+            let i = best.map_or(0, |(_, i)| i);
+            vec![files[i].clone()]
         }
     };
     let mut shown = 0;
     for path in &files {
-        let s = match scan_journal(path) {
-            Ok(s) => s,
-            Err(e) => {
-                err.push_str(&traceback(&e));
-                return 1;
-            }
-        };
+        let s = scan_journal(path).map_err(main_at(124, "scan(path)"))?;
         let Some(s) = s else {
             if session.is_some() {
-                err.push_str(&format!("no model usage recorded in {path}\n"));
-                return 1;
+                err.push_str(&format!("no model usage recorded in {}\n", err_text(path)));
+                return Ok(1);
             }
             continue;
         };
         shown += 1;
-        let row = match fmt_row_value(&s.to_value()) {
-            Ok(r) => r,
-            Err(e) => {
-                err.push_str(&traceback(&e));
-                return 1;
-            }
-        };
-        let slug = basename(dirname(path));
-        out.push_str(&format!("{slug}  ·  {}\n", basename(path)));
-        out.push_str(&format!("  {row}\n\n"));
+        let dir = ospath::dirname(path);
+        let line = format!("{}  ·  {}", ospath::basename(&dir), ospath::basename(path));
+        print(out, &line).map_err(main_at(
+            132,
+            "print(f\"{slug}  ·  {os.path.basename(path)}\")",
+        ))?;
+        let row = fmt_row_items(&|k| s.item(k)).map_err(main_at(133, "fmt_row(s)"))?;
+        print(out, &format!("  {row}"))?;
+        print(out, "")?;
     }
-    if shown > 0 { 0 } else { 1 }
-}
-
-/// An uncaught exception: Python prints a traceback and exits 1. Only its last line is
-/// reproduced.
-fn traceback(e: &str) -> String {
-    format!("Traceback (most recent call last):\n{e}\n")
+    Ok(if shown > 0 { 0 } else { 1 })
 }

@@ -1,0 +1,4 @@
+http GET http://lane.test:8000/dash-mdeep/metrics
+http GET http://lane.test:8000/dash-mdeep/metrics
+http GET http://lane.test:8000/dash-mdeep/v1/models
+http GET http://lane.test:8000/dash-mdeep/version

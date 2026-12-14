@@ -4,7 +4,34 @@ use super::http;
 use super::obj::{
     self, Num, P, R, py_add, py_cmp, py_div, py_eq, py_int, py_max, py_mul, py_sub, py_sum,
 };
+use pycompat::traceback::{self as tb, Kind, Site};
 use serde_json::Value;
+
+/// dash.py's path, as Python names it in tracebacks (`__file__` under the toolkit root).
+pub fn dash_py() -> String {
+    pycompat::root()
+        .join("scripts")
+        .join("dash.py")
+        .to_string_lossy()
+        .into_owned()
+}
+
+/// The innermost frame of an exception dash.py raises at `line` (in function `func`), the
+/// failing expression being the `nth` occurrence of `seg` on that line.
+pub fn raised(e: String, func: &str, line: usize, seg: &str, kind: Kind, nth: usize) -> String {
+    tb::at(e, &dash_py(), func, Site::find(line, seg, kind).nth(nth))
+}
+
+/// An outer frame: added only when the frames inside it are known (otherwise the error
+/// keeps no frames and is reported without them).
+pub fn through(e: String, func: &str, line: usize, seg: &str, kind: Kind) -> String {
+    if tb::frames(&e).is_empty() {
+        e
+    } else {
+        tb::at(e, &dash_py(), func, Site::find(line, seg, kind))
+    }
+}
+
 pub const SPARK: [char; 8] = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
 pub const HIST: i64 = 60;
 pub const WINDOW: f64 = 30.0;
@@ -239,8 +266,8 @@ pub fn gf(m: &P, name: &str) -> R<f64> {
 
 pub fn num_f(x: &P) -> R<f64> {
     x.num()
-        .map(Num::f)
-        .ok_or_else(|| obj::type_error(format!("must be real number, not {}", x.type_name())))
+        .ok_or_else(|| obj::type_error(format!("must be real number, not {}", x.type_name())))?
+        .f()
 }
 
 pub fn gmean_p(m: &P, name: &str, default: P) -> R<P> {
@@ -370,11 +397,16 @@ fn ansi_matches(line: &str) -> Vec<(usize, usize)> {
 }
 
 pub fn visible_s(line: &str) -> usize {
-    let mut n = line.chars().count();
+    let mut n = pycompat::pystr::py_len(line);
     for (a, z) in ansi_matches(line) {
-        n -= line[a..z].chars().count();
+        n -= line[a..z].len();
     }
     n
+}
+
+/// `s[:k]` of a Python str (escaped surrogates count as one character).
+fn take_py(s: &str, k: usize) -> String {
+    pycompat::pystr::from_code_points(pycompat::pystr::code_points(s).take(k))
 }
 
 pub fn clip_s(line: &str, width: Option<i64>) -> String {
@@ -389,8 +421,8 @@ pub fn clip_s(line: &str, width: Option<i64>) -> String {
     let mut n = 0usize;
     let mut i = 0usize;
     for (a, z) in ansi_matches(line) {
-        let take: String = line[i..a].chars().take(width - n).collect();
-        n += take.chars().count();
+        let take = take_py(&line[i..a], width - n);
+        n += pycompat::pystr::py_len(&take);
         out.push_str(&take);
         out.push_str(&line[a..z]);
         i = z;
@@ -399,7 +431,7 @@ pub fn clip_s(line: &str, width: Option<i64>) -> String {
         }
     }
     if n < width {
-        out.extend(line[i..].chars().take(width - n));
+        out.push_str(&take_py(&line[i..], width - n));
     }
     let codes = ansi_matches(&out);
     if codes.last().is_none_or(|&(a, z)| &out[a..z] != "\x1b[0m") {
@@ -410,7 +442,11 @@ pub fn clip_s(line: &str, width: Option<i64>) -> String {
 
 fn py_abs(n: &P) -> R<P> {
     match n.num() {
-        Some(Num::I(i)) => Ok(P::Int(i.abs())),
+        Some(Num::I(i)) => Ok(match i.checked_abs() {
+            Some(a) => P::Int(a),
+            None => P::big(num_traits::Signed::abs(&num_bigint::BigInt::from(i))),
+        }),
+        Some(Num::B(b)) => Ok(P::big(num_traits::Signed::abs(&b))),
         Some(Num::F(x)) => Ok(P::Float(x.abs())),
         None => Err(obj::type_error(format!(
             "bad operand type for abs(): '{}'",
@@ -423,10 +459,9 @@ pub fn human_p(n: &P) -> R<String> {
     let a = py_abs(n)?;
     for (scale, suf) in [(1e9, "B"), (1e6, "M"), (1e3, "k")] {
         if py_cmp(">=", &a, &P::Float(scale * 0.99995))? {
-            return Ok(format!(
-                "{}{suf}",
-                py_div(n, &P::Float(scale))?.format(".1f")?
-            ));
+            let q = py_div(n, &P::Float(scale))
+                .map_err(|e| raised(e, "human", 514, "n / scale", Kind::BinOp(1), 0))?;
+            return Ok(format!("{}{suf}", q.format(".1f")?));
         }
     }
     n.format(".0f")
@@ -468,6 +503,10 @@ pub fn fmt_pct_p(p: &P) -> R<String> {
 fn py_mod(a: &P, b: i128) -> R<P> {
     match a.num() {
         Some(Num::I(x)) => Ok(P::Int(x.rem_euclid(b))),
+        Some(Num::B(x)) => {
+            use num_integer::Integer;
+            Ok(P::big(x.mod_floor(&num_bigint::BigInt::from(b))))
+        }
         Some(Num::F(x)) => {
             let y = b as f64;
             let m = x % y;
@@ -484,10 +523,11 @@ fn py_mod(a: &P, b: i128) -> R<P> {
     }
 }
 
-fn py_shr(a: &P, k: u32) -> R<i128> {
+fn py_shr(a: &P, k: u32) -> R<P> {
     match a {
-        P::Int(x) => Ok(x >> k),
-        P::Bool(b) => Ok(i128::from(*b) >> k),
+        P::Int(x) => Ok(P::Int(x >> k)),
+        P::Big(x) => Ok(P::big(x >> k as usize)),
+        P::Bool(b) => Ok(P::Int(i128::from(*b) >> k)),
         other => Err(obj::type_error(format!(
             "unsupported operand type(s) for >>: '{}' and 'int'",
             other.type_name()
@@ -497,12 +537,12 @@ fn py_shr(a: &P, k: u32) -> R<i128> {
 
 pub fn fmt_ctx_p(n: &P) -> R<String> {
     if py_cmp(">=", n, &P::Int(1 << 20))? && py_eq(&py_mod(n, 1 << 20)?, &P::Int(0)) {
-        return Ok(format!("{}M", py_shr(n, 20)?));
+        return Ok(format!("{}M", py_shr(n, 20)?.str()));
     }
     if py_cmp(">=", n, &P::Int(1024))? && py_eq(&py_mod(n, 1024)?, &P::Int(0)) {
-        return Ok(format!("{}k", py_shr(n, 10)?));
+        return Ok(format!("{}k", py_shr(n, 10)?.str()));
     }
-    human_p(n)
+    human_p(n).map_err(|e| through(e, "fmt_ctx", 540, "human(n)", Kind::Call))
 }
 
 /// Python's float `x // y`.
@@ -548,6 +588,10 @@ pub fn fmt_dur_p(seconds: &P) -> R<String> {
     // m = int(seconds // 60), as exact decimal digits
     let m: String = match seconds.num() {
         Some(Num::I(i)) => i.div_euclid(60).to_string(),
+        Some(Num::B(b)) => {
+            use num_integer::Integer;
+            b.div_floor(&num_bigint::BigInt::from(60)).to_string()
+        }
         Some(Num::F(x)) => {
             let q = float_floordiv(x, 60.0);
             if q.is_nan() {
@@ -577,8 +621,7 @@ pub fn fmt_dur_p(seconds: &P) -> R<String> {
 
 /// Python `json.loads` into a [`P`].
 pub fn json_loads(text: &str) -> R<P> {
-    let v =
-        pycompat::json::loads_py(text).map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))?;
+    let v = pycompat::json::loads_exc(text).map_err(|e| e.text())?;
     Ok(from_pyjson(&v))
 }
 
@@ -588,6 +631,7 @@ pub fn from_pyjson(v: &pycompat::json::PyJson) -> P {
         J::Null => P::None,
         J::Bool(b) => P::Bool(*b),
         J::Int(i) => P::Int(*i),
+        J::BigInt(t) => P::int_text(t),
         J::Float(x) => P::Float(*x),
         J::Str(s) => P::Str(s.clone()),
         J::List(items) => P::List(items.iter().map(from_pyjson).collect()),
@@ -607,6 +651,7 @@ pub fn to_pyjson(v: &P) -> R<pycompat::json::PyJson> {
         P::None => J::Null,
         P::Bool(b) => J::Bool(*b),
         P::Int(i) => J::Int(*i),
+        P::Big(b) => J::BigInt(b.to_string()),
         P::Float(x) => J::Float(*x),
         P::Str(s) => J::Str(s.clone()),
         P::List(items) | P::Tuple(items) => {
@@ -618,6 +663,7 @@ pub fn to_pyjson(v: &P) -> R<pycompat::json::PyJson> {
                 let key = match k {
                     P::Str(s) => s.clone(),
                     P::Int(i) => i.to_string(),
+                    P::Big(b) => b.to_string(),
                     P::Float(x) => pycompat::json::float_str(*x),
                     P::Bool(true) => "true".into(),
                     P::Bool(false) => "false".into(),
@@ -678,7 +724,8 @@ pub fn ratio_txt_p(c: &P, current: &P, base: &P) -> R<String> {
     if !base.truthy() || matches!(current, P::None) || py_cmp("<=", current, &P::Int(0))? {
         return Ok(String::new());
     }
-    let ratio = py_div(current, base)?;
+    let ratio = py_div(current, base)
+        .map_err(|e| raised(e, "ratio_txt", 579, "current / base", Kind::BinOp(7), 0))?;
     let col = if py_cmp(">=", &ratio, &P::Float(0.97))? {
         c.at("green")?
     } else if py_cmp(">=", &ratio, &P::Float(0.90))? {
@@ -761,7 +808,9 @@ pub fn render_p(
             bits.push(info.at("model")?.str());
         }
         if info.get_str("ctx")?.truthy() {
-            bits.push(format!("ctx {}", fmt_ctx_p(&info.at("ctx")?)?));
+            let ctx = fmt_ctx_p(&info.at("ctx")?)
+                .map_err(|e| through(e, "render", 599, "fmt_ctx(info['ctx'])", Kind::Call))?;
+            bits.push(format!("ctx {ctx}"));
         }
         if info.get_str("version")?.truthy() {
             bits.push(format!("vllm {}", fs(&info.at("version")?)?));
@@ -794,11 +843,12 @@ pub fn render_p(
             fmt_pct_p(&s.at("cached_pct")?)?
         );
     }
-    pre_extra.push_str(&ratio_txt_p(
-        c,
-        &s.at("prefill")?,
-        &base_or.get_str("prefill_tps")?,
-    )?);
+    pre_extra.push_str(
+        &ratio_txt_p(c, &s.at("prefill")?, &base_or.get_str("prefill_tps")?).map_err(|e| {
+            let seg = "ratio_txt(c, s[\"prefill\"], (baseline or {}).get(\"prefill_tps\"))";
+            through(e, "render", 621, seg, Kind::Call)
+        })?,
+    );
     let mut dec_extra = String::new();
     if !is_none(&s.at("stream_per_req")?) {
         dec_extra = format!(
@@ -806,11 +856,12 @@ pub fn render_p(
             fmt_rate_p(&s.at("stream_per_req")?)?
         );
     }
-    dec_extra.push_str(&ratio_txt_p(
-        c,
-        &s.at("decode")?,
-        &base_or.get_str("decode_tps")?,
-    )?);
+    dec_extra.push_str(
+        &ratio_txt_p(c, &s.at("decode")?, &base_or.get_str("decode_tps")?).map_err(|e| {
+            let seg = "ratio_txt(c, s[\"decode\"], (baseline or {}).get(\"decode_tps\"))";
+            through(e, "render", 625, seg, Kind::Call)
+        })?,
+    );
     let empty = P::Tuple(vec![]);
     for (name, colk, k, extra, hk) in [
         ("prefill", "cyan", "prefill", &pre_extra, "_hist_pre"),
@@ -908,7 +959,9 @@ pub fn render_p(
         NA.to_string()
     };
     let cap = if s.at("kv_capacity_tok")?.truthy() {
-        format!(" of {} tok", human_p(&s.at("kv_capacity_tok")?)?)
+        let cap = human_p(&s.at("kv_capacity_tok")?)
+            .map_err(|e| through(e, "render", 656, "human(s['kv_capacity_tok'])", Kind::Call))?;
+        format!(" of {cap} tok")
     } else {
         String::new()
     };
@@ -1039,10 +1092,10 @@ pub fn expanduser(path: &str) -> String {
     let Some(rest) = path.strip_prefix('~') else {
         return path.to_string();
     };
-    let home = match std::env::var_os("HOME") {
-        Some(h) => h.to_string_lossy().into_owned(),
+    let home = match pycompat::pystr::env("HOME") {
+        Some(h) => h,
         None => match std::env::home_dir() {
-            Some(h) => h.to_string_lossy().into_owned(),
+            Some(h) => pycompat::pystr::from_os(h.as_os_str()),
             None => return path.to_string(),
         },
     };
@@ -1052,10 +1105,17 @@ pub fn expanduser(path: &str) -> String {
 }
 
 pub fn baseline_file() -> String {
-    match std::env::var("WEIGHTLESS_DASH_BASELINES") {
-        Ok(v) if !v.is_empty() => v,
+    match pycompat::pystr::env("WEIGHTLESS_DASH_BASELINES") {
+        Some(v) if !v.is_empty() => v,
         _ => expanduser("~/.cache/weightless/dash/baselines.json"),
     }
+}
+
+/// A Python path str as the OS path `open()` and `os.*` use (`os.fsencode`).
+pub fn os_path(p: &str) -> R<std::path::PathBuf> {
+    pycompat::pystr::to_os(p)
+        .map(std::path::PathBuf::from)
+        .map_err(|m| format!("UnicodeEncodeError: {m}"))
 }
 
 pub fn baseline_key_p(info: &P) -> R<Option<String>> {
@@ -1070,8 +1130,9 @@ pub fn baseline_key_p(info: &P) -> R<Option<String>> {
 }
 
 pub fn load_baselines_p() -> P {
-    let data = std::fs::read(baseline_file())
+    let data = os_path(&baseline_file())
         .ok()
+        .and_then(|p| std::fs::read(p).ok())
         .and_then(|b| String::from_utf8(b).ok())
         .and_then(|t| json_loads(&t).ok());
     match data {
@@ -1116,7 +1177,7 @@ pub fn makedirs(name: &str) -> R<()> {
     if tail.is_empty() {
         (head, tail) = split_path(head);
     }
-    if !head.is_empty() && !tail.is_empty() && !std::path::Path::new(head).exists() {
+    if !head.is_empty() && !tail.is_empty() && !os_path(head)?.exists() {
         match makedirs(head) {
             Ok(()) => {}
             Err(e) if e.starts_with("FileExistsError") => {}
@@ -1126,9 +1187,10 @@ pub fn makedirs(name: &str) -> R<()> {
             return Ok(());
         }
     }
-    match std::fs::create_dir(name) {
+    let os_name = os_path(name)?;
+    match std::fs::create_dir(&os_name) {
         Ok(()) => Ok(()),
-        Err(_) if std::path::Path::new(name).is_dir() => Ok(()),
+        Err(_) if os_name.is_dir() => Ok(()),
         Err(e) => Err(http::os_error(&e, name)),
     }
 }
@@ -1179,8 +1241,8 @@ pub fn save_baseline_p(info: &P, fields: &P) -> R<String> {
     }
     let text = pycompat::json::dumps_py_with(&to_pyjson(&P::Dict(all))?, Some(2), true, true, None);
     let tmp = format!("{path}.tmp");
-    std::fs::write(&tmp, format!("{text}\n")).map_err(|e| http::os_error(&e, &tmp))?;
-    std::fs::rename(&tmp, &path).map_err(|e| {
+    std::fs::write(os_path(&tmp)?, format!("{text}\n")).map_err(|e| http::os_error(&e, &tmp))?;
+    std::fs::rename(os_path(&tmp)?, os_path(&path)?).map_err(|e| {
         format!(
             "OSError: {}: {} -> {}",
             http::errno_text(&e),
@@ -1330,7 +1392,7 @@ pub fn await_counters_p(
     ))
 }
 
-pub fn check_isolation_p(before: &P, after: &P, n: i64, gen_tokens: f64) -> R<P> {
+pub fn check_isolation_p(before: &P, after: &P, n: i64, gen_tokens: &P) -> R<P> {
     let mut delta: Vec<(P, P)> = Vec::new();
     for k in before.iter()? {
         let v = py_sub(&after.getitem(&k)?, &before.getitem(&k)?)?;
@@ -1355,10 +1417,10 @@ pub fn check_isolation_p(before: &P, after: &P, n: i64, gen_tokens: f64) -> R<P>
         ));
     }
     let gen_d = delta.at(GEN_TOK)?;
-    if !py_eq(&gen_d, &P::Float(gen_tokens)) {
+    if !py_eq(&gen_d, gen_tokens) {
         return Err(format!(
             "RuntimeError: generation counter does not isolate the trial: expected {} tokens, counted {}",
-            P::Float(gen_tokens).format("g")?,
+            gen_tokens.format("g")?,
             gen_d.format("g")?
         ));
     }
@@ -1523,8 +1585,8 @@ pub fn run_trial_p(
         args.request_timeout,
     )?;
     let after = await_counters_p(&args.url, args.timeout, &before, 1, 20, 0.25)?;
-    let gen_tokens = num_f(&usage.at("completion_tokens")?)?;
-    let delta = check_isolation_p(&before, &after, 1, gen_tokens)?;
+    let gen_tokens = usage.at("completion_tokens")?;
+    let delta = check_isolation_p(&before, &after, 1, &gen_tokens)?;
     trial_row_p(label, &usage, wall, &delta)
 }
 
@@ -1564,7 +1626,7 @@ pub fn run_wave_p(args: &BenchArgs, model: &str, nonce: &str) -> R<P> {
             .collect::<R<Vec<_>>>()?,
     )?;
     let after = await_counters_p(&args.url, args.timeout, &before, n, 20, 0.25)?;
-    let delta = check_isolation_p(&before, &after, n, num_f(&tokens)?)?;
+    let delta = check_isolation_p(&before, &after, n, &tokens)?;
     let accept = if py_cmp(">", &delta.at(DRAFT_TOK)?, &P::Int(0))? {
         py_mul(
             &py_div(&delta.at(ACC_TOK)?, &delta.at(DRAFT_TOK)?)?,

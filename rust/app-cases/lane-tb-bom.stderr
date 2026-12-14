@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 225, in cmd_up
+    lane = load_lane(name)
+  File "[REPO]/weightless/scripts/lane.py", line 44, in load_lane
+    lane = json.load(open(path))
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 341, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                          s, 0)
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)

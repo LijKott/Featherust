@@ -1,0 +1,2 @@
+lane up: ../../rust/app-fixtures/lane/lanes/run-ref-zero @ 0
+  $ git -C home/.cache/weightless-lanes/tl fetch --depth 200 origin ''

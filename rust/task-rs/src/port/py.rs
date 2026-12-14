@@ -3,13 +3,15 @@
 //! `$datetime`, `$num` and `$int` markers).
 
 use super::dt::{self, DateTime};
+use num_bigint::BigInt;
+use num_traits::{Signed, ToPrimitive, Zero};
 use serde_json::{Map, Value};
 
 #[derive(Debug, Clone)]
 pub enum Py {
     None,
     Bool(bool),
-    Int(i128),
+    Int(BigInt),
     Float(f64),
     Str(String),
     List(Vec<Value>),
@@ -28,9 +30,9 @@ impl Py {
             Value::Bool(b) => Py::Bool(*b),
             Value::Number(n) => {
                 if let Some(i) = n.as_i64() {
-                    Py::Int(i128::from(i))
+                    Py::Int(BigInt::from(i))
                 } else if let Some(u) = n.as_u64() {
-                    Py::Int(i128::from(u))
+                    Py::Int(BigInt::from(u))
                 } else {
                     Py::Float(n.as_f64().unwrap_or(f64::NAN))
                 }
@@ -60,7 +62,7 @@ impl Py {
                             });
                         }
                         ("$int", Value::String(s)) => {
-                            if let Ok(i) = s.parse::<i128>() {
+                            if let Ok(i) = s.parse::<BigInt>() {
                                 return Py::Int(i);
                             }
                             return Py::Float(s.parse().unwrap_or(f64::NAN));
@@ -96,7 +98,7 @@ impl Py {
         match self {
             Py::None => false,
             Py::Bool(b) => *b,
-            Py::Int(i) => *i != 0,
+            Py::Int(i) => !i.is_zero(),
             Py::Float(f) => *f != 0.0,
             Py::Str(s) => !s.is_empty(),
             Py::List(a) => !a.is_empty(),
@@ -113,10 +115,10 @@ impl Py {
     }
 
     /// The number this value is to arithmetic (`bool` is an `int`), if it is one.
-    fn num(&self) -> Option<Num> {
+    pub fn num(&self) -> Option<Num> {
         match self {
-            Py::Bool(b) => Some(Num::Int(i128::from(*b))),
-            Py::Int(i) => Some(Num::Int(*i)),
+            Py::Bool(b) => Some(Num::Int(BigInt::from(u8::from(*b)))),
+            Py::Int(i) => Some(Num::Int(i.clone())),
             Py::Float(f) => Some(Num::Float(*f)),
             _ => None,
         }
@@ -151,7 +153,7 @@ impl Py {
         if let (Some(a), Some(b)) = (self.num(), other.num()) {
             return Ok(match (a, b) {
                 (Num::Int(x), Num::Int(y)) => Py::Int(x - y),
-                (x, y) => Py::Float(x.f() - y.f()),
+                (x, y) => Py::Float(x.f()? - y.f()?),
             });
         }
         match (self, other) {
@@ -226,43 +228,65 @@ impl Py {
     }
 }
 
-#[derive(Clone, Copy)]
-enum Num {
-    Int(i128),
+#[derive(Clone)]
+pub enum Num {
+    Int(BigInt),
     Float(f64),
 }
 
+/// `float(i)`: correctly rounded, OverflowError past the float range.
+pub fn int_to_f64(i: &BigInt) -> Result<f64, String> {
+    match i.to_f64() {
+        Some(f) if f.is_finite() => Ok(f),
+        _ => Err("OverflowError: int too large to convert to float".into()),
+    }
+}
+
 impl Num {
-    fn f(self) -> f64 {
+    pub fn f(&self) -> Result<f64, String> {
         match self {
-            Num::Int(i) => i as f64,
-            Num::Float(f) => f,
+            Num::Int(i) => int_to_f64(i),
+            Num::Float(f) => Ok(*f),
         }
     }
 }
 
-/// `abs(x)` as a float, for `human`'s comparisons; TypeError for a non-number.
-pub fn abs_f(x: &Py) -> Result<f64, String> {
-    x.num()
-        .map(|n| n.f().abs())
-        .ok_or_else(|| format!("TypeError: bad operand type for abs(): '{}'", x.type_name()))
+/// `abs(x)`; TypeError for a non-number.
+pub fn abs(x: &Py) -> Result<Num, String> {
+    match x.num() {
+        Some(Num::Int(i)) => Ok(Num::Int(i.abs())),
+        Some(Num::Float(f)) => Ok(Num::Float(f.abs())),
+        None => Err(format!(
+            "TypeError: bad operand type for abs(): '{}'",
+            x.type_name()
+        )),
+    }
+}
+
+/// `a >= scale` for a number and a float that holds an integer (exact for big ints).
+pub fn ge_scale(a: &Num, scale: f64) -> bool {
+    match a {
+        Num::Float(f) => *f >= scale,
+        Num::Int(i) => BigInt::from(scale as i64) <= *i,
+    }
 }
 
 /// `x / d` (true division by a float or int), for numbers only.
 pub fn truediv(x: &Py, d: f64, d_name: &str) -> Result<f64, String> {
-    x.num().map(|n| n.f() / d).ok_or_else(|| {
-        format!(
+    match x.num() {
+        Some(n) => Ok(n.f()? / d),
+        None => Err(format!(
             "TypeError: unsupported operand type(s) for /: '{}' and '{d_name}'",
             x.type_name()
-        )
-    })
+        )),
+    }
 }
 
 /// `format(x, ".{prec}f")` for a number (an `int` formats as its float).
 pub fn format_f(x: &Py, prec: usize) -> Result<String, String> {
     let spec = format!(".{prec}f");
     match x.num() {
-        Some(n) => Ok(pycompat::fmt::format(&spec, n.f())),
+        Some(n) => Ok(pycompat::fmt::format(&spec, n.f()?)),
         None => Err(format!(
             "ValueError: Unknown format code 'f' for object of type '{}'",
             x.type_name()

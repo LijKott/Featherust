@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["validate", "rust/app-fixtures/cv/tb-name-4301.gguf"]
+env.add.FORCE_COLOR = "1"
+status.code = 1
+fs.sandbox = true

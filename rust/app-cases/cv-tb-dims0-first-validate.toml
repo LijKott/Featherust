@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["validate", "rust/app-fixtures/cv/tb-dims0-first.gguf"]
+status.code = 1
+fs.sandbox = true

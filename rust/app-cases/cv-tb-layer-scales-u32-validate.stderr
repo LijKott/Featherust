@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3430, in <module>
+    main()
+    ~~~~^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3070, in main
+    sys.exit(validate_gguf(a.validate))
+             ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 1175, in validate_gguf
+    glp_alphas(meta, sorted(grouped))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 900, in glp_alphas
+    for pair in raw.split(","):
+                ^^^^^^^^^
+AttributeError: 'int' object has no attribute 'split'

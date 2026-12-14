@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 234, in cmd_up
+    render_config(repo_dir, lane, vector_path, alpha, dry)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/scripts/lane.py", line 183, in render_config
+    print(f"  $ verify {cfg['path']}#{key} has fields {sorted(fields.values())}"
+                                                       ~~~~~~^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'

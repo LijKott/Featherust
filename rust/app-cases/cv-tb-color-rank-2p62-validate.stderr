@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3430[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3070[0m, in [35mmain[0m
+    sys.exit([31mvalidate_gguf[0m[1;31m(a.validate)[0m)
+             [31m~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m1175[0m, in [35mvalidate_gguf[0m
+    [31mglp_alphas[0m[1;31m(meta, sorted(grouped))[0m
+    [31m~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m893[0m, in [35mglp_alphas[0m
+    scales = [float(x) for x in raw.split(",")] if raw else [31m[1.0] [0m[1;31m*[0m[31m k[0m
+                                                            [31m~~~~~~[0m[1;31m^[0m[31m~~[0m
+[1;35mMemoryError[0m

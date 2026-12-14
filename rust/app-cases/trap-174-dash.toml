@@ -1,5 +1,5 @@
 bin.name = "weightless"
-args = ["dash", "http://lane.test:8000/dash-nomodel", "--once", "--save-baseline", "--interval", "-0.0"]
-env.add.WEIGHTLESS_DASH_BASELINES = "bases/dash.json"
+args = ["dash", "héllo wörld", "--once", "--interval", "0.001"]
+env.add.no_proxy = ".invalid"
 status.code = 2
 fs.sandbox = true

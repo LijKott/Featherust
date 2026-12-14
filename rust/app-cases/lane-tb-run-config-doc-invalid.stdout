@@ -1,0 +1,8 @@
+lane up: ../../rust/app-fixtures/lane/lanes/run-config-doc-invalid @ main
+  $ git -C home/.cache/weightless-lanes/tl fetch --depth 200 origin main
+[fake git] -C home/.cache/weightless-lanes/tl fetch --depth 200 origin main
+  $ git -C home/.cache/weightless-lanes/tl checkout --detach FETCH_HEAD
+[fake git] -C home/.cache/weightless-lanes/tl checkout --detach FETCH_HEAD
+  $ git -C home/.cache/weightless-lanes/tl rev-parse HEAD
+c6e14b10f3a2d9e8b7c6a5f4e3d2c1b0a9f8e7d6
+  checkout home/.cache/weightless-lanes/tl pinned: c6e14b10f3a2

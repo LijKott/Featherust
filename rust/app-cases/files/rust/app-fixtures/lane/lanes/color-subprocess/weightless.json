@@ -1,0 +1,1 @@
+{"schema": "weightless/lane/1", "name": "tl", "homepage": "https://x.test/r.git", "pin": {"ref": "main"}, "glp": {"placement": "env", "env": {"path": "GLP_PATH"}}, "commands": {"up": ["nonexistent-cmd-xyz", "a"]}}

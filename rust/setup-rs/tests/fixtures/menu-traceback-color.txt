@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File [35m"/root-of-toolkit/setup.py"[0m, line [35m2803[0m, in [35m<module>[0m
+    sys.exit([31mmain[0m[1;31m()[0m)
+             [31m~~~~[0m[1;31m^^[0m
+  File [35m"/root-of-toolkit/setup.py"[0m, line [35m2796[0m, in [35mmain[0m
+    rc = run(io)
+  File [35m"/root-of-toolkit/setup.py"[0m, line [35m2694[0m, in [35mrun[0m
+    choice = io.menu("What to do:", idle=getattr(io, "animate_logo", None), items=[
+        "Serve — a lane on the rig (env → assets → deploy → clients/tests)",
+    ...<2 lines>...
+        "Endpoint — layered diagnosis + remote container status",
+    ])
+  File [35m"/root-of-toolkit/setup.py"[0m, line [35m1650[0m, in [35mmenu[0m
+    if s.isdigit() and 1 <= [31mint[0m[1;31m(s)[0m <= len(items):
+                            [31m~~~[0m[1;31m^^^[0m
+[1;35mValueError[0m: [35minvalid literal for int() with base 10: '²'[0m

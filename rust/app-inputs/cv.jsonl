@@ -433,3 +433,77 @@
 {"name": "cv-bake-bad-alpha", "args": ["bake", "rust/app-fixtures/cv/good-r1.gguf", "--base", "x", "--out", "d", "--alpha", "strong"]}
 {"name": "cv-bake-missing-file-ok", "args": ["bake", "nope.gguf", "--base", "x", "--out", "d"]}
 {"name": "cv-bake-unknown", "args": ["bake", "rust/app-fixtures/cv/good-r1.gguf", "--base", "x", "--out", "d", "--bogus"]}
+{"name": "cv-tb-dir-scales-f32-validate", "args": ["validate", "rust/app-fixtures/cv/tb-dir-scales-f32.gguf"]}
+{"name": "cv-tb-dir-scales-f32-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-dir-scales-f32.gguf"]}
+{"name": "cv-tb-dir-scales-f32-audit", "args": ["audit", "rust/app-fixtures/cv/tb-dir-scales-f32.gguf"]}
+{"name": "cv-tb-layer-scales-u32-validate", "args": ["validate", "rust/app-fixtures/cv/tb-layer-scales-u32.gguf"]}
+{"name": "cv-tb-layer-scales-u32-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-layer-scales-u32.gguf"]}
+{"name": "cv-tb-layer-scales-u32-audit", "args": ["audit", "rust/app-fixtures/cv/tb-layer-scales-u32.gguf"]}
+{"name": "cv-tb-dose-int-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-dose-int.gguf"]}
+{"name": "cv-tb-resid-float-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-resid-float.gguf"]}
+{"name": "cv-tb-pin-int-validate", "args": ["validate", "rust/app-fixtures/cv/tb-pin-int.gguf"]}
+{"name": "cv-tb-rank-inf-validate", "args": ["validate", "rust/app-fixtures/cv/tb-rank-inf.gguf"]}
+{"name": "cv-tb-rank-inf-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-rank-inf.gguf"]}
+{"name": "cv-tb-rank-inf-audit", "args": ["audit", "rust/app-fixtures/cv/tb-rank-inf.gguf"]}
+{"name": "cv-tb-rank-nan-validate", "args": ["validate", "rust/app-fixtures/cv/tb-rank-nan.gguf"]}
+{"name": "cv-tb-rank-nan-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-rank-nan.gguf"]}
+{"name": "cv-tb-rank-nan-audit", "args": ["audit", "rust/app-fixtures/cv/tb-rank-nan.gguf"]}
+{"name": "cv-tb-spec-str-validate", "args": ["validate", "rust/app-fixtures/cv/tb-spec-str.gguf"]}
+{"name": "cv-tb-spec-str-audit", "args": ["audit", "rust/app-fixtures/cv/tb-spec-str.gguf"]}
+{"name": "cv-tb-spec-inf-hc-validate", "args": ["validate", "rust/app-fixtures/cv/tb-spec-inf-hc.gguf"]}
+{"name": "cv-tb-spec-inf-hc-audit", "args": ["audit", "rust/app-fixtures/cv/tb-spec-inf-hc.gguf"]}
+{"name": "cv-tb-rank-u64max-validate", "args": ["validate", "rust/app-fixtures/cv/tb-rank-u64max.gguf"]}
+{"name": "cv-tb-rank-u64max-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-rank-u64max.gguf"]}
+{"name": "cv-tb-rank-u64max-audit", "args": ["audit", "rust/app-fixtures/cv/tb-rank-u64max.gguf"]}
+{"name": "cv-tb-rank-2p62-validate", "args": ["validate", "rust/app-fixtures/cv/tb-rank-2p62.gguf"]}
+{"name": "cv-tb-rank-2p62-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-rank-2p62.gguf"]}
+{"name": "cv-tb-rank-2p62-audit", "args": ["audit", "rust/app-fixtures/cv/tb-rank-2p62.gguf"]}
+{"name": "cv-tb-rank-bigstr-validate", "args": ["validate", "rust/app-fixtures/cv/tb-rank-bigstr.gguf"]}
+{"name": "cv-tb-rank-bigstr-audit", "args": ["audit", "rust/app-fixtures/cv/tb-rank-bigstr.gguf"]}
+{"name": "cv-tb-rank-bigstr-audit-json", "args": ["audit", "rust/app-fixtures/cv/tb-rank-bigstr.gguf", "--json"]}
+{"name": "cv-tb-name-4301-validate", "args": ["validate", "rust/app-fixtures/cv/tb-name-4301.gguf"]}
+{"name": "cv-tb-name-4301-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-name-4301.gguf"]}
+{"name": "cv-tb-name-4301-audit", "args": ["audit", "rust/app-fixtures/cv/tb-name-4301.gguf"]}
+{"name": "cv-tb-name-4301-export", "args": ["export", "rust/app-fixtures/cv/tb-name-4301.gguf", "--out", "out.safetensors"]}
+{"name": "cv-tb-name-j-4301-validate", "args": ["validate", "rust/app-fixtures/cv/tb-name-j-4301.gguf"]}
+{"name": "cv-tb-name-j-4301-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-name-j-4301.gguf"]}
+{"name": "cv-tb-dims0-first-validate", "args": ["validate", "rust/app-fixtures/cv/tb-dims0-first.gguf"]}
+{"name": "cv-tb-dims0-second-validate", "args": ["validate", "rust/app-fixtures/cv/tb-dims0-second.gguf"]}
+{"name": "cv-tb-layers-u32-validate", "args": ["validate", "rust/app-fixtures/cv/tb-layers-u32.gguf"]}
+{"name": "cv-tb-layers-badint-validate", "args": ["validate", "rust/app-fixtures/cv/tb-layers-badint.gguf"]}
+{"name": "cv-tb-sha-u32-validate", "args": ["validate", "rust/app-fixtures/cv/tb-sha-u32.gguf"]}
+{"name": "cv-tb-dirs-gap-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-dirs-gap.gguf"]}
+{"name": "cv-tb-dirs-gap-inspect-json", "args": ["inspect", "rust/app-fixtures/cv/tb-dirs-gap.gguf", "--json"]}
+{"name": "cv-tb-dirs-bigj-validate", "args": ["validate", "rust/app-fixtures/cv/tb-dirs-bigj.gguf"]}
+{"name": "cv-tb-dirs-bigj-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-dirs-bigj.gguf"]}
+{"name": "cv-tb-rank2-single-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-rank2-single.gguf"]}
+{"name": "cv-tb-rank2-single-inspect-json", "args": ["inspect", "rust/app-fixtures/cv/tb-rank2-single.gguf", "--json"]}
+{"name": "cv-tb-rank2-three-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-rank2-three.gguf"]}
+{"name": "cv-tb-rank2-three-inspect-json", "args": ["inspect", "rust/app-fixtures/cv/tb-rank2-three.gguf", "--json"]}
+{"name": "cv-tb-audit-first-no-d0-audit", "args": ["audit", "rust/app-fixtures/cv/tb-audit-first-no-d0.gguf"]}
+{"name": "cv-tb-audit-first-no-d0-audit-json", "args": ["audit", "rust/app-fixtures/cv/tb-audit-first-no-d0.gguf", "--json"]}
+{"name": "cv-tb-audit-first-no-d0-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-audit-first-no-d0.gguf"]}
+{"name": "cv-tb-audit-later-no-d0-audit", "args": ["audit", "rust/app-fixtures/cv/tb-audit-later-no-d0.gguf"]}
+{"name": "cv-tb-big-index-validate", "args": ["validate", "rust/app-fixtures/cv/tb-big-index.gguf"]}
+{"name": "cv-tb-big-index-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-big-index.gguf"]}
+{"name": "cv-tb-big-index-inspect-json", "args": ["inspect", "rust/app-fixtures/cv/tb-big-index.gguf", "--json"]}
+{"name": "cv-tb-big-index-audit", "args": ["audit", "rust/app-fixtures/cv/tb-big-index.gguf"]}
+{"name": "cv-tb-big-index-audit-json", "args": ["audit", "rust/app-fixtures/cv/tb-big-index.gguf", "--json"]}
+{"name": "cv-tb-big-index-export", "args": ["export", "rust/app-fixtures/cv/tb-big-index.gguf", "--out", "out.safetensors"]}
+{"name": "cv-tb-big-index-r2-validate", "args": ["validate", "rust/app-fixtures/cv/tb-big-index-r2.gguf"]}
+{"name": "cv-tb-big-index-r2-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-big-index-r2.gguf"]}
+{"name": "cv-tb-big-index-r2-inspect-json", "args": ["inspect", "rust/app-fixtures/cv/tb-big-index-r2.gguf", "--json"]}
+{"name": "cv-tb-big-index-r2-audit", "args": ["audit", "rust/app-fixtures/cv/tb-big-index-r2.gguf"]}
+{"name": "cv-tb-huge-index-validate", "args": ["validate", "rust/app-fixtures/cv/tb-huge-index.gguf"]}
+{"name": "cv-tb-huge-index-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-huge-index.gguf"]}
+{"name": "cv-tb-huge-index-inspect-json", "args": ["inspect", "rust/app-fixtures/cv/tb-huge-index.gguf", "--json"]}
+{"name": "cv-tb-huge-index-audit-json", "args": ["audit", "rust/app-fixtures/cv/tb-huge-index.gguf", "--json"]}
+{"name": "cv-tb-huge-index-spiky-audit", "args": ["audit", "rust/app-fixtures/cv/tb-huge-index-spiky.gguf"]}
+{"name": "cv-tb-huge-index-spiky-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-huge-index-spiky.gguf"]}
+{"name": "cv-tb-color-dir-scales-f32-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-dir-scales-f32.gguf"], "env": {"FORCE_COLOR": "1"}}
+{"name": "cv-tb-color-pin-int-validate", "args": ["validate", "rust/app-fixtures/cv/tb-pin-int.gguf"], "env": {"FORCE_COLOR": "1"}}
+{"name": "cv-tb-color-audit-first-no-d0-audit", "args": ["audit", "rust/app-fixtures/cv/tb-audit-first-no-d0.gguf"], "env": {"FORCE_COLOR": "1"}}
+{"name": "cv-tb-color-dirs-bigj-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-dirs-bigj.gguf"], "env": {"FORCE_COLOR": "1"}}
+{"name": "cv-tb-color-rank2-three-inspect", "args": ["inspect", "rust/app-fixtures/cv/tb-rank2-three.gguf"], "env": {"FORCE_COLOR": "1"}}
+{"name": "cv-tb-color-rank-2p62-validate", "args": ["validate", "rust/app-fixtures/cv/tb-rank-2p62.gguf"], "env": {"FORCE_COLOR": "1"}}
+{"name": "cv-tb-color-name-4301-validate", "args": ["validate", "rust/app-fixtures/cv/tb-name-4301.gguf"], "env": {"FORCE_COLOR": "1"}}

@@ -1,0 +1,7 @@
+bin.name = "weightless"
+args = ["lane", "check", "../../rust/app-fixtures/lane/lanes/check-run-intitem"]
+env.add.HOME = "home"
+env.add.PATH = "rust/app-fixtures/lane/bin:/usr/bin:/bin"
+status.code = 1
+fs.sandbox = true
+fs.base = "lane-tb-check-run-intitem.in"

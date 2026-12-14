@@ -1,0 +1,5 @@
+bin.name = "weightless"
+args = ["inspect", "rust/app-fixtures/cv/tb-dir-scales-f32.gguf"]
+env.add.FORCE_COLOR = "1"
+status.code = 1
+fs.sandbox = true

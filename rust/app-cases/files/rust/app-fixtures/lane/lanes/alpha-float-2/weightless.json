@@ -1,0 +1,1 @@
+{"schema": "weightless/lane/1", "name": "tl", "homepage": "https://x.test/r.git", "pin": {"ref": "main"}, "glp": {"placement": "env", "env": {"path": "GLP_PATH", "alpha": "GLP_ALPHA"}}, "commands": {"check": ["python3", "-c", "import os; print(repr(os.environ['GLP_ALPHA']))"], "up": ["python3", "-c", "print(1)"]}}

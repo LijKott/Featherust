@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 234, in cmd_up
+    render_config(repo_dir, lane, vector_path, alpha, dry)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/scripts/lane.py", line 205, in render_config
+    block[fields.get("file", "file")] = os.path.basename(vector_path)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Setup fixture: `docker ps` answers with a name that is not UTF-8 (byte 0xff);
+# everything else goes to the shared fake ssh.
+for a in "$@"; do last=$a; done
+case "$last" in
+  *'docker ps --format'*) printf 'vllm-\377x\n'; exit 0 ;;
+esac
+exec "$(dirname "$0")/../bin/ssh" "$@"

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3430[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3070[0m, in [35mmain[0m
+    sys.exit([31mvalidate_gguf[0m[1;31m(a.validate)[0m)
+             [31m~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m1109[0m, in [35mvalidate_gguf[0m
+    check(bool([31mre.fullmatch[0m[1;31m(r"[0-9a-f]{40}", pin)[0m),
+               [31m~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/re/__init__.py"[0m, line [35m172[0m, in [35mfullmatch[0m
+    return [31m_compile(pattern, flags).fullmatch[0m[1;31m(string)[0m
+           [31m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^[0m
+[1;35mTypeError[0m: [35mexpected string or bytes-like object, got 'int'[0m

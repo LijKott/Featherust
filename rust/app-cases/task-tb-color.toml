@@ -1,0 +1,7 @@
+bin.name = "weightless"
+args = ["task", "j.jsonl"]
+env.add.FORCE_COLOR = "1"
+env.add.HOME = "rust/app-fixtures/task/homes/absent"
+status.code = 1
+fs.sandbox = true
+fs.base = "task-tb-color.in"

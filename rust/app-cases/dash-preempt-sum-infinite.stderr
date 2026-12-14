@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/dash.py", line 1222, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/dash.py", line 1160, in main
+    s = snapshot()
+  File "[REPO]/weightless/scripts/dash.py", line 1147, in snapshot
+    s = lane.snapshot()
+  File "[REPO]/weightless/scripts/dash.py", line 438, in snapshot
+    "preempt_total": int(preempt_life) if has(m, PREEMPT) else None,
+                     ~~~^^^^^^^^^^^^^^
+OverflowError: cannot convert float infinity to integer

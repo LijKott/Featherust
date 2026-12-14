@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Replay every case against the build. The cases were recorded on Linux; on macOS
-three of them hold Linux's errno/getaddrinfo text (ECONNREFUSED 111, EAI_NONAME -2),
+four of them hold Linux's errno/getaddrinfo text (ECONNREFUSED 111, EAI_NONAME -2),
 which Python on macOS prints differently, so exactly those may differ there."""
 import json, subprocess, sys
 
-MACOS_OS_TEXT = {"dash-once-dns-failure", "dash-once-no-proxy-star", "dash-once-refused"}
+MACOS_OS_TEXT = {"dash-once-dns-failure", "dash-once-no-proxy-star", "dash-once-refused",
+                 "dash-env-http-proxy-empty"}
 out = subprocess.run(["rust-anything", "app", "replay", ".", "--build",
                       "rust/app/target/release/weightless", "--json"],
                      capture_output=True, text=True)

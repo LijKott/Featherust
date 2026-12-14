@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3430, in <module>
+    main()
+    ~~~~^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3070, in main
+    sys.exit(validate_gguf(a.validate))
+             ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 1129, in validate_gguf
+    n_embd = dims[0]
+             ~~~~^^^
+IndexError: tuple index out of range

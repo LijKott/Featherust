@@ -15,6 +15,8 @@ serde = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 mimalloc = { version = "0.1", features = ["local_dynamic_tls"] }
 pycompat = { path = "../pycompat" }
+num-bigint = "0.4"
+num-traits = "0.2"
 
 [features]
 default = ["python-module", "global-allocator"]

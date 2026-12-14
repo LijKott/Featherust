@@ -1,0 +1,1 @@
+cannot read http://lane.test:8000/dash-a/é/metrics: 'ascii' codec can't encode character '\xe9' in position 33: ordinal not in range(128)

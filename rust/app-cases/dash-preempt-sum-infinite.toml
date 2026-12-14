@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-preinf", "--once", "--interval", "0.001"]
+status.code = 1
+fs.sandbox = true

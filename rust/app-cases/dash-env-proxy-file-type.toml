@@ -1,0 +1,6 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-a", "--once", "--interval", "0.001"]
+env.add.HTTP_PROXY = "file://localhost/x"
+env.add.http_proxy = "file://localhost/x"
+status.code = 1
+fs.sandbox = true

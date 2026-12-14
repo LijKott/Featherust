@@ -1,0 +1,3 @@
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@localhost] [docker ps --format '{{.Names}}']
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@localhost] [mkdir -p ~/.cache/weightless && touch ~/.cache/weightless/lane-switch.lock]
+ssh [-o] [BatchMode=yes] [-o] [ConnectTimeout=8] [tester@localhost] [ss -tln | grep -q ':8078 ' && echo BUSY || true]

@@ -5,6 +5,11 @@
 //!   serde_json cannot hold NaN/Infinity, so [`loads`] rejects documents containing them.
 //! * [`PyJson`] ([`dumps_py`], [`loads_py`]): a Python-shaped value that can hold
 //!   non-finite floats, used when a document may contain `NaN`/`Infinity`.
+//!
+//! Python ints of any size load as [`PyJson::Int`] or, past `i128`, [`PyJson::BigInt`]
+//! (decimal text). Lone surrogates in `\uXXXX` escapes load as their `pystr` stand-in
+//! chars and dump back as `\udXXX`. The parser keeps its own stack (no recursion), so a
+//! deep document fails with CPython's `RecursionError` text instead of overflowing.
 
 use crate::fmt::float_repr;
 use serde_json::Value;
@@ -16,10 +21,29 @@ pub enum PyJson {
     Null,
     Bool(bool),
     Int(i128),
+    /// An int outside the `i128` range, as its decimal text (`-` and digits). Never holds a
+    /// value that fits [`PyJson::Int`].
+    BigInt(String),
     Float(f64),
     Str(String),
     List(Vec<PyJson>),
     Dict(Vec<(String, PyJson)>),
+}
+
+/// Dropping iterates (a document may nest 52151 levels deep).
+impl Drop for PyJson {
+    fn drop(&mut self) {
+        let mut stack: Vec<PyJson> = Vec::new();
+        let take = |v: &mut PyJson, stack: &mut Vec<PyJson>| match v {
+            PyJson::List(items) => stack.append(items),
+            PyJson::Dict(items) => stack.extend(std::mem::take(items).into_iter().map(|(_, x)| x)),
+            _ => {}
+        };
+        take(self, &mut stack);
+        while let Some(mut v) = stack.pop() {
+            take(&mut v, &mut stack);
+        }
+    }
 }
 
 impl PyJson {
@@ -68,6 +92,9 @@ impl PyJson {
                 } else {
                     return Err(format!("integer {i} does not fit in serde_json::Value"));
                 }
+            }
+            PyJson::BigInt(t) => {
+                return Err(format!("integer {t} does not fit in serde_json::Value"));
             }
             PyJson::Float(f) => {
                 Value::Number(serde_json::Number::from_f64(*f).ok_or_else(|| {
@@ -169,6 +196,7 @@ impl Encoder {
             PyJson::Bool(true) => out.push_str("true"),
             PyJson::Bool(false) => out.push_str("false"),
             PyJson::Int(i) => out.push_str(&i.to_string()),
+            PyJson::BigInt(t) => out.push_str(t),
             PyJson::Float(f) => out.push_str(&float_str(*f)),
             PyJson::Str(s) => encode_str(s, self.ensure_ascii, out),
             PyJson::List(items) => {
@@ -195,7 +223,7 @@ impl Encoder {
                 out.push('{');
                 let mut refs: Vec<&(String, PyJson)> = items.iter().collect();
                 if self.sort_keys {
-                    refs.sort_by(|a, b| a.0.cmp(&b.0));
+                    refs.sort_by(|a, b| crate::pystr::cmp(&a.0, &b.0));
                 }
                 for (i, (k, x)) in refs.into_iter().map(|p| (&p.0, &p.1)).enumerate() {
                     if i > 0 {
@@ -231,27 +259,37 @@ pub fn float_str(f: f64) -> String {
 /// Encode a JSON string literal (`encode_basestring_ascii` / `encode_basestring`).
 pub fn encode_str(s: &str, ensure_ascii: bool, out: &mut String) {
     out.push('"');
-    for c in s.chars() {
-        match c {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            '\x08' => out.push_str("\\b"),
-            '\x0c' => out.push_str("\\f"),
-            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
-            c if ensure_ascii && (c as u32) > 0x7e => {
-                let mut buf = [0u16; 2];
-                for u in c.encode_utf16(&mut buf) {
-                    out.push_str(&format!("\\u{:04x}", u));
+    for cp in crate::pystr::code_points(s) {
+        match cp {
+            0x22 => out.push_str("\\\""),
+            0x5c => out.push_str("\\\\"),
+            0x0a => out.push_str("\\n"),
+            0x0d => out.push_str("\\r"),
+            0x09 => out.push_str("\\t"),
+            0x08 => out.push_str("\\b"),
+            0x0c => out.push_str("\\f"),
+            cp if cp < 0x20 => out.push_str(&format!("\\u{cp:04x}")),
+            cp if ensure_ascii && cp > 0x7e => {
+                if cp >= 0x10000 {
+                    let v = cp - 0x10000;
+                    out.push_str(&format!(
+                        "\\u{:04x}\\u{:04x}",
+                        0xd800 + (v >> 10),
+                        0xdc00 + (v & 0x3ff)
+                    ));
+                } else {
+                    out.push_str(&format!("\\u{cp:04x}"));
                 }
             }
-            c => out.push(c),
+            // ensure_ascii=False keeps the str as it is (escapes included).
+            cp => crate::pystr::push_code_point(out, cp),
         }
     }
     out.push('"');
 }
+
+/// `sys.get_int_max_str_digits()`: the most decimal digits `int(str)` accepts.
+pub const INT_MAX_STR_DIGITS: usize = 4300;
 
 /// `json.loads(s)` into serde_json. Error text equals `str(json.JSONDecodeError)`.
 /// Documents containing NaN/Infinity (valid for Python) are rejected here because
@@ -260,29 +298,71 @@ pub fn loads(s: &str) -> Result<Value, String> {
     loads_py(s)?.to_serde()
 }
 
-/// `json.loads(s)` into a [`PyJson`]. Error text equals `str(json.JSONDecodeError)`.
+/// `json.loads(s)` into a [`PyJson`]. Error text equals `str(exception)`; see
+/// [`loads_exc`] for the exception class.
 pub fn loads_py(s: &str) -> Result<PyJson, String> {
+    loads_exc(s).map_err(|e| e.msg)
+}
+
+/// What `json.loads` raised: the exception class (`json.decoder.JSONDecodeError`,
+/// `ValueError` for an int past the 4300-digit limit, `RecursionError` for nesting past
+/// the C stack) and `str(exception)`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct LoadError {
+    pub class: &'static str,
+    pub msg: String,
+}
+
+impl LoadError {
+    /// `"Class: message"`.
+    pub fn text(&self) -> String {
+        format!("{}: {}", self.class, self.msg)
+    }
+}
+
+pub const DECODE_ERROR: &str = "json.decoder.JSONDecodeError";
+
+/// Nesting depth past which CPython 3.14's C scanner raises `RecursionError`. 3.14 checks
+/// the remaining C stack instead of a counter: with the default 8 MiB stack (`ulimit -s
+/// 8192`) on Linux x86-64, `json.loads` of 52151 nested arrays or objects succeeds and
+/// 52152 fail, reporting 8152 kB used. A different stack size moves the limit.
+pub const MAX_DEPTH: usize = 52151;
+const STACK_USED_KB: usize = 8152;
+
+/// `json.loads(s)` into a [`PyJson`], with the exception class.
+pub fn loads_exc(s: &str) -> Result<PyJson, LoadError> {
     let chars: Vec<char> = s.chars().collect();
     let p = Parser { s: &chars };
+    let decode = |msg: String| LoadError {
+        class: DECODE_ERROR,
+        msg,
+    };
     if chars.first() == Some(&'\u{feff}') {
-        return Err(p.err("Unexpected UTF-8 BOM (decode using utf-8-sig)", 0));
+        return Err(decode(
+            p.err("Unexpected UTF-8 BOM (decode using utf-8-sig)", 0),
+        ));
     }
     let idx = p.ws(0);
     let (v, end) = match p.scan_once(idx) {
         Ok(x) => x,
-        Err(Fail::Stop(i)) => return Err(p.err("Expecting value", i)),
-        Err(Fail::Msg(m)) => return Err(m),
+        Err(Fail::Stop(i)) => return Err(decode(p.err("Expecting value", i))),
+        Err(Fail::Msg(m)) => return Err(decode(m)),
+        Err(Fail::Other(class, msg)) => return Err(LoadError { class, msg }),
     };
     let end = p.ws(end);
     if end != chars.len() {
-        return Err(p.err("Extra data", end));
+        return Err(decode(p.err("Extra data", end)));
     }
     Ok(v)
 }
 
 enum Fail {
+    /// StopIteration(idx): becomes "Expecting value" at the top.
     Stop(usize),
+    /// A JSONDecodeError message.
     Msg(String),
+    /// Another exception (class, message).
+    Other(&'static str, String),
 }
 
 struct Parser<'a> {
@@ -291,6 +371,13 @@ struct Parser<'a> {
 
 fn is_ws(c: char) -> bool {
     matches!(c, ' ' | '\t' | '\n' | '\r')
+}
+
+/// A container being parsed (the explicit stack that replaces the C scanner's recursion).
+enum Open {
+    List(Vec<PyJson>),
+    /// Pairs so far and the key whose value is being parsed.
+    Dict(Vec<(String, PyJson)>, String),
 }
 
 impl Parser<'_> {
@@ -320,7 +407,132 @@ impl Parser<'_> {
         self.s.len() >= i + l.len() && self.s[i..i + l.len()] == l[..]
     }
 
-    fn scan_once(&self, idx: usize) -> Result<(PyJson, usize), Fail> {
+    fn at(&self, i: usize, c: char) -> bool {
+        self.s.get(i) == Some(&c)
+    }
+
+    /// After `{` and whitespace at `idx` (not `}`): the first or next key and its `:`.
+    /// Returns (key, index of the value).
+    fn key(&self, idx: usize) -> Result<(String, usize), Fail> {
+        if !self.at(idx, '"') {
+            return Err(self.fail("Expecting property name enclosed in double quotes", idx));
+        }
+        let (key, next) = self.scanstring(idx + 1)?;
+        let idx = self.ws(next);
+        if !self.at(idx, ':') {
+            return Err(self.fail("Expecting ':' delimiter", idx));
+        }
+        Ok((key, self.ws(idx + 1)))
+    }
+
+    fn too_deep(kind: &str) -> Fail {
+        Fail::Other(
+            "RecursionError",
+            format!(
+                "Stack overflow (used {STACK_USED_KB} kB) while decoding a JSON {kind} from a unicode string"
+            ),
+        )
+    }
+
+    /// `scan_once(s, idx)`, iterative: the same results and errors as the C scanner's
+    /// recursive descent, in the same order.
+    fn scan_once(&self, start: usize) -> Result<(PyJson, usize), Fail> {
+        let mut stack: Vec<Open> = Vec::new();
+        let mut idx = start;
+        loop {
+            // A value starts at idx.
+            let (mut val, mut next) = match self.s.get(idx) {
+                Some('[') => {
+                    if stack.len() >= MAX_DEPTH {
+                        return Err(Self::too_deep("array"));
+                    }
+                    let i = self.ws(idx + 1);
+                    if self.at(i, ']') {
+                        (PyJson::List(Vec::new()), i + 1)
+                    } else {
+                        stack.push(Open::List(Vec::new()));
+                        idx = i;
+                        continue;
+                    }
+                }
+                Some('{') => {
+                    if stack.len() >= MAX_DEPTH {
+                        return Err(Self::too_deep("object"));
+                    }
+                    let i = self.ws(idx + 1);
+                    if self.at(i, '}') {
+                        (PyJson::Dict(Vec::new()), i + 1)
+                    } else {
+                        let (key, vi) = self.key(i)?;
+                        stack.push(Open::Dict(Vec::new(), key));
+                        idx = vi;
+                        continue;
+                    }
+                }
+                _ => self.scalar(idx)?,
+            };
+            // Hand the value to the enclosing containers.
+            loop {
+                match stack.last_mut() {
+                    None => return Ok((val, next)),
+                    Some(Open::List(items)) => {
+                        items.push(val);
+                        let i = self.ws(next);
+                        if self.at(i, ']') {
+                            let Some(Open::List(items)) = stack.pop() else {
+                                unreachable!()
+                            };
+                            val = PyJson::List(items);
+                            next = i + 1;
+                            continue;
+                        }
+                        if !self.at(i, ',') {
+                            return Err(self.fail("Expecting ',' delimiter", i));
+                        }
+                        let j = self.ws(i + 1);
+                        if self.at(j, ']') {
+                            return Err(self.fail("Illegal trailing comma before end of array", i));
+                        }
+                        idx = j;
+                        break;
+                    }
+                    Some(Open::Dict(pairs, key)) => {
+                        let key = std::mem::take(key);
+                        if let Some(slot) = pairs.iter_mut().find(|(k, _)| *k == key) {
+                            slot.1 = val;
+                        } else {
+                            pairs.push((key, val));
+                        }
+                        let i = self.ws(next);
+                        if self.at(i, '}') {
+                            let Some(Open::Dict(pairs, _)) = stack.pop() else {
+                                unreachable!()
+                            };
+                            val = PyJson::Dict(pairs);
+                            next = i + 1;
+                            continue;
+                        }
+                        if !self.at(i, ',') {
+                            return Err(self.fail("Expecting ',' delimiter", i));
+                        }
+                        let j = self.ws(i + 1);
+                        if self.at(j, '}') {
+                            return Err(self.fail("Illegal trailing comma before end of object", i));
+                        }
+                        let (k, vi) = self.key(j)?;
+                        if let Some(Open::Dict(_, slot)) = stack.last_mut() {
+                            *slot = k;
+                        }
+                        idx = vi;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    /// A value that is not a container.
+    fn scalar(&self, idx: usize) -> Result<(PyJson, usize), Fail> {
         let s = self.s;
         let Some(&c) = s.get(idx) else {
             return Err(Fail::Stop(idx));
@@ -330,8 +542,6 @@ impl Parser<'_> {
                 let (st, end) = self.scanstring(idx + 1)?;
                 Ok((PyJson::Str(st), end))
             }
-            '{' => self.object(idx + 1),
-            '[' => self.array(idx + 1),
             'n' if self.starts(idx, "null") => Ok((PyJson::Null, idx + 4)),
             't' if self.starts(idx, "true") => Ok((PyJson::Bool(true), idx + 4)),
             'f' if self.starts(idx, "false") => Ok((PyJson::Bool(false), idx + 5)),
@@ -391,10 +601,20 @@ impl Parser<'_> {
             let f: f64 = text.parse().map_err(|_| Fail::Stop(start))?;
             Ok((PyJson::Float(f), idx))
         } else {
-            let i: i128 = text
-                .parse()
-                .map_err(|_| self.fail("integer too large for this port", start))?;
-            Ok((PyJson::Int(i), idx))
+            let digits = text.trim_start_matches('-').len();
+            if digits > INT_MAX_STR_DIGITS {
+                return Err(Fail::Other(
+                    "ValueError",
+                    format!(
+                        "Exceeds the limit ({INT_MAX_STR_DIGITS} digits) for integer string conversion: value has {digits} digits; use sys.set_int_max_str_digits() to increase the limit"
+                    ),
+                ));
+            }
+            match text.parse::<i128>() {
+                Ok(i) => Ok((PyJson::Int(i), idx)),
+                // "-0..." cannot reach here: it fits.
+                Err(_) => Ok((PyJson::BigInt(text), idx)),
+            }
         }
     }
 
@@ -413,7 +633,11 @@ impl Parser<'_> {
                 } else if (c as u32) <= 0x1f {
                     return Err(self.fail("Invalid control character at", next));
                 }
-                out.push(c);
+                if c == crate::pystr::ESC {
+                    crate::pystr::push_code_point(&mut out, c as u32);
+                } else {
+                    out.push(c);
+                }
                 next += 1;
             }
             if next == len {
@@ -479,74 +703,87 @@ impl Parser<'_> {
                         end -= 6;
                     }
                 }
-                // Lone surrogates cannot live in a Rust String: U+FFFD stands in.
-                out.push(char::from_u32(u).unwrap_or('\u{fffd}'));
+                // A lone surrogate: carried as its stand-in char (see `pystr`).
+                crate::pystr::push_code_point(&mut out, u);
             }
         }
     }
+}
 
-    fn object(&self, mut idx: usize) -> Result<(PyJson, usize), Fail> {
-        let s = self.s;
-        let n = s.len();
-        let mut pairs: Vec<(String, PyJson)> = Vec::new();
-        idx = self.ws(idx);
-        if idx >= n || s[idx] != '}' {
-            loop {
-                if idx >= n || s[idx] != '"' {
-                    return Err(self.fail("Expecting property name enclosed in double quotes", idx));
-                }
-                let (key, next) = self.scanstring(idx + 1)?;
-                idx = self.ws(next);
-                if idx >= n || s[idx] != ':' {
-                    return Err(self.fail("Expecting ':' delimiter", idx));
-                }
-                idx = self.ws(idx + 1);
-                let (val, next) = self.scan_once(idx)?;
-                if let Some(slot) = pairs.iter_mut().find(|(k, _)| *k == key) {
-                    slot.1 = val;
-                } else {
-                    pairs.push((key, val));
-                }
-                idx = self.ws(next);
-                if idx < n && s[idx] == '}' {
-                    break;
-                }
-                if idx >= n || s[idx] != ',' {
-                    return Err(self.fail("Expecting ',' delimiter", idx));
-                }
-                let comma = idx;
-                idx = self.ws(idx + 1);
-                if idx < n && s[idx] == '}' {
-                    return Err(self.fail("Illegal trailing comma before end of object", comma));
-                }
-            }
-        }
-        Ok((PyJson::Dict(pairs), idx + 1))
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn big_ints_round_trip() {
+        let t = "1000000000000000000000000000000000000000";
+        let v = loads_py(&format!("[{t}, -{t}, 5]")).unwrap_or(PyJson::Null);
+        assert_eq!(dumps_py(&v, None), format!("[{t}, -{t}, 5]"));
+        let long = "1".repeat(4301);
+        let e = loads_exc(&long).unwrap_err();
+        assert_eq!(e.class, "ValueError");
+        assert_eq!(
+            e.msg,
+            "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+        );
+        assert!(loads_py(&"9".repeat(4300)).is_ok());
     }
 
-    fn array(&self, mut idx: usize) -> Result<(PyJson, usize), Fail> {
-        let s = self.s;
-        let n = s.len();
-        let mut items = Vec::new();
-        idx = self.ws(idx);
-        if idx >= n || s[idx] != ']' {
-            loop {
-                let (val, next) = self.scan_once(idx)?;
-                items.push(val);
-                idx = self.ws(next);
-                if idx < n && s[idx] == ']' {
-                    break;
-                }
-                if idx >= n || s[idx] != ',' {
-                    return Err(self.fail("Expecting ',' delimiter", idx));
-                }
-                let comma = idx;
-                idx = self.ws(idx + 1);
-                if idx < n && s[idx] == ']' {
-                    return Err(self.fail("Illegal trailing comma before end of array", comma));
-                }
-            }
-        }
-        Ok((PyJson::List(items), idx + 1))
+    #[test]
+    fn private_use_chars_stay_themselves() {
+        // json.dumps('\U0010fffd \U0010f800 \U0010ffff') and the round trip through loads
+        let v = PyJson::Str("\u{10FFFD} \u{10F800}".to_string());
+        assert_eq!(dumps_py(&v, None), r#""\udbff\udffd \udbfe\udc00""#);
+        assert_eq!(
+            dumps_py_with(&v, None, false, false, None),
+            "\"\u{10FFFD} \u{10F800}\""
+        );
+        let back =
+            loads_py("\"\u{10FFFD}\u{10FFFF}\\udbff\\udfff\\ud800\"").unwrap_or(PyJson::Null);
+        assert_eq!(
+            dumps_py(&back, None),
+            r#""\udbff\udffd\udbff\udfff\udbff\udfff\ud800""#
+        );
+    }
+
+    #[test]
+    fn lone_surrogates_survive() {
+        let v = loads_py(r#"{"id": "m\ud800x", "p": "\ud83d\ude00", "q": "\udc00\ud800"}"#)
+            .unwrap_or(PyJson::Null);
+        assert_eq!(
+            dumps_py(&v, None),
+            r#"{"id": "m\ud800x", "p": "\ud83d\ude00", "q": "\udc00\ud800"}"#
+        );
+    }
+
+    #[test]
+    fn deep_nesting_does_not_overflow() {
+        let e = loads_exc(&"[".repeat(200_000)).unwrap_err();
+        assert_eq!(e.class, "RecursionError");
+        assert_eq!(
+            e.msg,
+            "Stack overflow (used 8152 kB) while decoding a JSON array from a unicode string"
+        );
+        let n = MAX_DEPTH;
+        let doc = format!("{}{}", "[".repeat(n), "]".repeat(n));
+        assert!(loads_py(&doc).is_ok());
+        let e = loads_exc(&format!("{}{}", "{\"a\":".repeat(n + 1), "1")).unwrap_err();
+        assert_eq!(e.class, "RecursionError");
+        assert!(e.msg.ends_with("JSON object from a unicode string"));
+        assert_eq!(
+            loads_py("[[1,]]").unwrap_err(),
+            "Illegal trailing comma before end of array: line 1 column 4 (char 3)"
+        );
+        assert_eq!(
+            loads_py("[[[").unwrap_err(),
+            "Expecting value: line 1 column 4 (char 3)"
+        );
+        assert_eq!(
+            loads_py(r#"{"a": {"b" 1}}"#).unwrap_err(),
+            "Expecting ':' delimiter: line 1 column 12 (char 11)"
+        );
+        // dropping a deep value must not overflow either
+        let deep = loads_py(&doc).unwrap_or(PyJson::Null);
+        drop(deep);
     }
 }

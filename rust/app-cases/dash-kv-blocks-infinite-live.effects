@@ -1,0 +1,3 @@
+http GET http://lane.test:8000/dash-kvinf/metrics
+http GET http://lane.test:8000/dash-kvinf/v1/models
+http GET http://lane.test:8000/dash-kvinf/version

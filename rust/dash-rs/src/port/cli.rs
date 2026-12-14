@@ -11,6 +11,7 @@ use pycompat::argparse::{Arg, ArgumentParser, Type, TypeError, Value as AV};
 use super::dash::*;
 use super::obj::{P, R, py_div, py_eq};
 use super::{http, obj};
+use pycompat::traceback::{self as tb, Kind};
 
 // ---------------------------------------------------------------- windows ---
 
@@ -304,28 +305,36 @@ impl Lane {
         let (drafts_tok, acc_tok) = (w(DRAFT_TOK).rate(), w(ACC_TOK).rate());
         let drafts = w(DRAFTS).rate();
         let (d_tot, a_tot, n_tot) = (gf(m, DRAFT_TOK)?, gf(m, ACC_TOK)?, gf(m, DRAFTS)?);
-        let mut by_pos: Vec<(i128, f64)> = Vec::new();
+        let mut by_pos: Vec<(P, f64)> = Vec::new();
         for (labels, v) in series_p(m, PER_POS)? {
             let Some(pos) = label_s(&labels, "position") else {
                 continue;
             };
-            if pos.is_empty() || !pos.chars().all(|c| c.is_ascii_digit()) {
+            if !pycompat::pyint::is_digit(&pos) {
                 continue;
             }
-            let p = obj::parse_int(&pos).unwrap_or(0);
+            // `by_pos[int(pos)] = by_pos.get(int(pos), 0.0) + v`: the right side's int() first.
+            let p = obj::int_str(&pos)
+                .map_err(|e| raised(e, "snapshot", 391, "int(pos)", Kind::Call, 1))?;
             let v = num_f(&v)?;
-            match by_pos.iter_mut().find(|(k, _)| *k == p) {
+            match by_pos.iter_mut().find(|(k, _)| py_eq(k, &p)) {
                 Some(slot) => slot.1 += v,
                 None => by_pos.push((p, 0.0 + v)),
             }
         }
-        by_pos.sort_by_key(|(k, _)| *k);
+        by_pos.sort_by(|(a, _), (b, _)| {
+            obj::cmp_num(
+                &a.num().unwrap_or(obj::Num::I(0)),
+                &b.num().unwrap_or(obj::Num::I(0)),
+            )
+            .unwrap_or(std::cmp::Ordering::Equal)
+        });
         let norm = if n_tot > 0.0 {
             n_tot
         } else {
             by_pos.first().map_or(0.0, |(_, v)| *v)
         };
-        let mut done: Vec<(String, i128)> = Vec::new();
+        let mut done: Vec<(String, P)> = Vec::new();
         for (labels, v) in series_p(m, SUCCESS)? {
             let Some(reason) = label_s(&labels, "finished_reason") else {
                 continue;
@@ -335,26 +344,41 @@ impl Lane {
             }
             let n = obj::float_to_int(num_f(&v)?)?;
             match done.iter_mut().find(|(k, _)| *k == reason) {
-                Some(slot) => slot.1 += n,
-                None => done.push((reason, n)),
+                Some(slot) => slot.1 = obj::py_add(&slot.1, &n)?,
+                None => done.push((reason, obj::py_add(&P::Int(0), &n)?)),
             }
         }
         let mut kv_cap = P::None;
         if let Some((labels, _)) = series_p(m, CACHE_CFG)?.into_iter().next() {
-            let part = |k: &str| -> Option<i128> {
+            // `int(float(...))` raising ValueError (bad text, NaN) is caught; OverflowError
+            // (infinity) is not.
+            let part = |k: &str, line: usize| -> R<Option<P>> {
                 let text = label_s(&labels, k).filter(|s| !s.is_empty());
                 let f = match text {
-                    Some(t) => obj::parse_float(&t)?,
+                    Some(t) => match obj::parse_float(&t) {
+                        Some(f) => f,
+                        None => return Ok(None),
+                    },
                     None => 0.0,
                 };
-                obj::float_to_int(f).ok()
-            };
-            kv_cap = match (part("num_gpu_blocks"), part("block_size")) {
-                (Some(a), Some(b)) => {
-                    let prod = a.saturating_mul(b);
-                    if prod != 0 { P::Int(prod) } else { P::None }
+                match obj::float_to_int(f) {
+                    Ok(n) => Ok(Some(n)),
+                    Err(e) if e.starts_with("ValueError") => Ok(None),
+                    Err(e) => {
+                        let seg = format!("int(float(label(labels, \"{k}\") or 0))");
+                        Err(raised(e, "snapshot", line, &seg, Kind::Call, 0))
+                    }
                 }
-                _ => P::None,
+            };
+            kv_cap = match part("num_gpu_blocks", 402)? {
+                None => P::None,
+                Some(a) => match part("block_size", 403)? {
+                    None => P::None,
+                    Some(b) => {
+                        let prod = obj::py_mul(&a, &b)?;
+                        if prod.truthy() { prod } else { P::None }
+                    }
+                },
             };
         }
         let elapsed = if self.first.is_some() {
@@ -467,8 +491,16 @@ impl Lane {
                     0.0
                 }),
             ),
-            ("running", P::Int(obj::float_to_int(running)?)),
-            ("waiting", P::Int(obj::float_to_int(waiting)?)),
+            (
+                "running",
+                obj::float_to_int(running)
+                    .map_err(|e| raised(e, "snapshot", 431, "int(running)", Kind::Call, 0))?,
+            ),
+            (
+                "waiting",
+                obj::float_to_int(waiting)
+                    .map_err(|e| raised(e, "snapshot", 432, "int(waiting)", Kind::Call, 0))?,
+            ),
             (
                 "kv_pct",
                 if has_p(m, kv_name)? {
@@ -498,7 +530,9 @@ impl Lane {
             (
                 "preempt_total",
                 if has_p(m, PREEMPT)? {
-                    P::Int(obj::float_to_int(preempt_life)?)
+                    obj::float_to_int(preempt_life).map_err(|e| {
+                        raised(e, "snapshot", 438, "int(preempt_life)", Kind::Call, 0)
+                    })?
                 } else {
                     P::None
                 },
@@ -560,10 +594,7 @@ impl Lane {
             ("draft_rate", f(drafts_tok)),
             ("accepted_rate", f(acc_tok)),
             ("per_pos_pct", P::List(per_pos_pct)),
-            (
-                "done",
-                P::dict(done.into_iter().map(|(k, v)| (k, P::Int(v)))),
-            ),
+            ("done", P::dict(done)),
             ("prompt_total", f(gf(m, PROMPT_TOK)?)),
             ("gen_total", f(gf(m, GEN_TOK)?)),
         ]))
@@ -585,7 +616,10 @@ fn computed(m: &P) -> R<f64> {
 static SAVED: Mutex<Option<rustix::termios::Termios>> = Mutex::new(None);
 static IN_SCREEN: Mutex<bool> = Mutex::new(false);
 
+/// Text to stdout (the caller has already raised for surrogates; a Python str's escaped
+/// U+10FFFF is written as itself).
 fn out_write(text: &str) -> bool {
+    let text = pycompat::pystr::to_text(text).unwrap_or_else(|_| text.to_string());
     let mut o = std::io::stdout().lock();
     o.write_all(text.as_bytes()).is_ok() && o.flush().is_ok()
 }
@@ -611,6 +645,9 @@ fn restore_terminal() {
 struct Screen {
     enabled: bool,
     keys: bool,
+    /// `sys.stdin`'s text buffer: decoded chars not yet returned, and the undecoded tail
+    /// of a multibyte character.
+    stdin: std::cell::RefCell<(VecDeque<char>, Vec<u8>)>,
 }
 
 impl Screen {
@@ -618,6 +655,7 @@ impl Screen {
         let mut s = Screen {
             enabled,
             keys: false,
+            stdin: std::cell::RefCell::new((VecDeque::new(), Vec::new())),
         };
         if !enabled {
             return s;
@@ -647,13 +685,31 @@ impl Screen {
         s
     }
 
-    fn draw(&self, text: &str) -> bool {
-        if self.enabled {
+    /// `false` when stdout is gone (BrokenPipeError); `Err` for what `print` raises.
+    fn draw(&self, text: &str) -> R<bool> {
+        let (out, line, seg) = if self.enabled {
             let body: Vec<String> = text.split('\n').map(|l| format!("{l}\x1b[K")).collect();
-            out_write(&format!("\x1b[H{}\x1b[J", body.join("\n")))
+            (
+                format!("\x1b[H{}\x1b[J", body.join("\n")),
+                1042,
+                "print(\"\\033[H\" + body + \"\\033[J\", end=\"\", flush=True)",
+            )
         } else {
-            out_write(&format!("{text}\n\n"))
+            (
+                text.to_string(),
+                1044,
+                "print(text, end=\"\\n\\n\", flush=True)",
+            )
+        };
+        if let Some(msg) = pycompat::pystr::utf8_encode_error(&out, "utf-8") {
+            let e = format!("UnicodeEncodeError: {msg}");
+            return Err(raised(e, "draw", line, seg, Kind::Call, 0));
         }
+        Ok(if self.enabled {
+            out_write(&out)
+        } else {
+            out_write(&format!("{out}\n\n"))
+        })
     }
 
     fn wait(&self, seconds: f64) -> R<Option<char>> {
@@ -680,15 +736,95 @@ impl Screen {
                 tv_nsec: i64::from(left.subsec_nanos()),
             };
             match rustix::event::poll(&mut fds, Some(&ts)) {
-                Ok(n) if n > 0 => {
-                    let mut buf = [0u8; 1];
-                    return Ok(match std::io::stdin().lock().read(&mut buf) {
-                        Ok(1) => Some(buf[0] as char),
-                        _ => Some('\0'),
-                    });
-                }
+                Ok(n) if n > 0 => return self.read_key(),
                 Ok(_) => {}
                 Err(_) => return Ok(None),
+            }
+        }
+    }
+}
+
+impl Screen {
+    /// `sys.stdin.read(1)`: a char already decoded, else read a chunk (up to 8192 bytes,
+    /// as TextIOWrapper does) and decode it incrementally. `'\0'` stands for `''` (EOF).
+    fn read_key(&self) -> R<Option<char>> {
+        let mut st = self.stdin.borrow_mut();
+        loop {
+            if let Some(c) = st.0.pop_front() {
+                return Ok(Some(c));
+            }
+            let mut buf = vec![0u8; 8192];
+            let n = std::io::stdin().lock().read(&mut buf).unwrap_or(0);
+            let mut data = std::mem::take(&mut st.1);
+            data.extend_from_slice(&buf[..n]);
+            let eof = n == 0;
+            if eof && data.is_empty() {
+                return Ok(Some('\0'));
+            }
+            let (text, rest) = decode_incremental(&data, eof).map_err(|m| {
+                let e = format!("UnicodeDecodeError: 'utf-8' codec {m}");
+                let e = tb::at(
+                    e,
+                    "<frozen codecs>",
+                    "decode",
+                    tb::Site::find(325, "", Kind::Plain),
+                );
+                let e = raised(e, "wait", 1059, "sys.stdin.read(1)", Kind::Call, 0);
+                through(
+                    e,
+                    "main",
+                    1208,
+                    "screen.wait(args.interval - (time.monotonic() - now))",
+                    Kind::Call,
+                )
+            })?;
+            st.0.extend(text.chars());
+            st.1 = rest;
+            if eof && st.0.is_empty() {
+                return Ok(Some('\0'));
+            }
+        }
+    }
+}
+
+/// The UTF-8 incremental decoder (`errors='strict'`): (decoded text, undecoded incomplete
+/// tail). `Err` holds Python's message after "'utf-8' codec ".
+fn decode_incremental(data: &[u8], final_: bool) -> Result<(String, Vec<u8>), String> {
+    match std::str::from_utf8(data) {
+        Ok(t) => Ok((t.to_string(), Vec::new())),
+        Err(e) => {
+            let pos = e.valid_up_to();
+            let text = String::from_utf8_lossy(&data[..pos]).into_owned();
+            match e.error_len() {
+                None if !final_ => Ok((text, data[pos..].to_vec())),
+                None => {
+                    let end = data.len() - 1;
+                    Err(if end == pos {
+                        format!(
+                            "can't decode byte 0x{:02x} in position {pos}: unexpected end of data",
+                            data[pos]
+                        )
+                    } else {
+                        format!(
+                            "can't decode bytes in position {pos}-{end}: unexpected end of data"
+                        )
+                    })
+                }
+                Some(1) => {
+                    let b = data[pos];
+                    let why = if (0xC2..=0xF4).contains(&b) {
+                        "invalid continuation byte"
+                    } else {
+                        "invalid start byte"
+                    };
+                    Err(format!(
+                        "can't decode byte 0x{b:02x} in position {pos}: {why}"
+                    ))
+                }
+                Some(k) => Err(format!(
+                    "can't decode bytes in position {pos}-{}: invalid continuation byte",
+                    pos + k - 1
+                )),
             }
         }
     }
@@ -724,16 +860,85 @@ fn sleep_overflow_traceback() -> String {
 
 // ------------------------------------------------------------------- main ---
 
+/// The live view's `screen.draw(render(...))` call spans lines 1203-1204, which the
+/// traceback renderer (single-line segments) cannot locate: its frame is recorded with this
+/// marker and its body written here, as Python 3.14 prints it.
+const LIVE_DRAW: &str = "<live view: screen.draw(render(...))>";
+
+/// Frames whose expression spans several lines, written as Python prints them.
+fn fix_multiline(e: &str, report: String) -> String {
+    let report = live_draw_frame(e, report);
+    let head = format!(
+        "  File \"{}\", line 791, in require_isolation_metrics\n",
+        dash_py()
+    );
+    let line1 = "    raise RuntimeError(\"lane exposes no finished-request counters \"\n";
+    let line2 = "                       \"(vllm:request_generation_tokens) — bench cannot isolate trials\")\n";
+    report.replacen(
+        &format!("{head}{line1}"),
+        &format!("{head}{line1}{line2}"),
+        1,
+    )
+}
+
+fn live_draw_frame(e: &str, report: String) -> String {
+    let frames = tb::frames(e);
+    let Some(i) = frames
+        .iter()
+        .position(|f| f.site.line == 1203 && f.site.seg == LIVE_DRAW)
+    else {
+        return report;
+    };
+    let line1 = "    screen.draw(render(args.url, snapshot(), c, info=info, width=width,\n";
+    let line2 = "                       error=error, paused=paused, baseline=baseline))\n";
+    // The next frame in: render() failed, or draw() did.
+    let inner = i.checked_sub(1).map(|j| frames[j].name.as_str());
+    let (marks1, marks2) = match inner {
+        Some("draw") => (
+            format!("    {}{}\n", "~".repeat(11), "^".repeat(56)),
+            "^".repeat(47),
+        ),
+        _ => (
+            format!("{}{}{}\n", " ".repeat(16), "~".repeat(6), "^".repeat(49)),
+            "^".repeat(46),
+        ),
+    };
+    let marks2 = format!("{}{marks2}\n", " ".repeat(23));
+    let head = format!("  File \"{}\", line 1203, in main\n", dash_py());
+    report.replacen(
+        &format!("{head}{line1}"),
+        &format!("{head}{line1}{marks1}{line2}{marks2}"),
+        1,
+    )
+}
+
 /// `str(e)` of an error string `"Class: message"`.
 pub fn exc_str(e: &str) -> &str {
+    let e = tb::message(e);
     e.split_once(": ").map_or(e, |(_, m)| m)
 }
 
 /// `repr(e)` of an error string `"Class: message"`.
 pub fn exc_repr(e: &str) -> String {
+    let e = tb::message(e);
+    if let Some(r) = http::exc_repr(e) {
+        return r;
+    }
     let (class, msg) = e.split_once(": ").unwrap_or((e, ""));
     let short = class.rsplit('.').next().unwrap_or(class);
     match short {
+        // OSError(errno, strerror): "[Errno 32] Broken pipe" -> BrokenPipeError(32, 'Broken pipe')
+        _ if (short.ends_with("Error") && msg.starts_with("[Errno "))
+            && !matches!(short, "URLError" | "HTTPError") =>
+        {
+            let rest = &msg["[Errno ".len()..];
+            match rest.split_once("] ") {
+                Some((code, text)) if !text.contains(": ") => {
+                    format!("{short}({code}, {})", pycompat::str_repr(text))
+                }
+                _ => format!("{short}({})", pycompat::str_repr(msg)),
+            }
+        }
         "KeyError" => format!("KeyError({msg})"),
         "HTTPError" => {
             let rest = msg.strip_prefix("HTTP Error ").unwrap_or(msg);
@@ -879,8 +1084,13 @@ struct Args {
 }
 
 fn err_print(text: &str) {
+    err_write(&format!("{text}\n"));
+}
+
+/// Text to `sys.stderr` (UTF-8, `errors='backslashreplace'`).
+fn err_write(text: &str) {
     let mut e = std::io::stderr().lock();
-    let _ = e.write_all(format!("{text}\n").as_bytes());
+    let _ = e.write_all(pycompat::pystr::backslashreplace(text).as_bytes());
     let _ = e.flush();
 }
 
@@ -904,11 +1114,34 @@ pub fn main(argv: &[String]) -> i32 {
         err_print("");
         std::process::exit(130);
     });
-    match run(argv.get(1..).unwrap_or(&[])) {
+    // A JSON document may nest 52151 levels (CPython's limit on an 8 MiB stack); the value
+    // helpers recurse over it, so run on a stack that holds that comfortably.
+    let args: Vec<String> = argv.get(1..).unwrap_or(&[]).to_vec();
+    let result = std::thread::Builder::new()
+        .stack_size(512 << 20)
+        .spawn(move || run(&args))
+        .map_err(|e| format!("RuntimeError: can't start new thread: {e}"))
+        .and_then(|h| {
+            h.join()
+                .unwrap_or_else(|_| Err("SystemError: dash thread panicked".into()))
+        });
+    match result {
         Ok(code) => code,
         Err(e) => {
+            let e = through(e, "<module>", 1222, "main()", Kind::Call);
             // An exception the original does not catch: Python prints a traceback, exit 1.
-            err_print(&format!("Traceback (most recent call last):\n{e}"));
+            if tb::frames(&e).is_empty() {
+                err_print(&pycompat::pystr::backslashreplace(&format!(
+                    "Traceback (most recent call last):\n{e}"
+                )));
+            } else {
+                if let Some(ctx) = CONTEXT.lock().ok().and_then(|mut c| c.take()) {
+                    err_write(&format!(
+                        "{ctx}\nDuring handling of the above exception, another exception occurred:\n\n"
+                    ));
+                }
+                err_write(&fix_multiline(&e, tb::report(&e)));
+            }
             1
         }
     }
@@ -966,7 +1199,9 @@ fn run(argv: &[String]) -> R<i32> {
     let origin = Instant::now();
     let mut lane = Lane::new(args.window, LONG_WINDOW);
     let with_hist = |lane: &Lane| -> R<P> {
-        let mut s = lane.snapshot()?;
+        let mut s = lane
+            .snapshot()
+            .map_err(|e| through(e, "snapshot", 1147, "lane.snapshot()", Kind::Call))?;
         if let P::Dict(items) = &mut s {
             items.push((
                 P::s("_hist_pre"),
@@ -997,7 +1232,7 @@ fn run(argv: &[String]) -> R<i32> {
             return Ok(1);
         }
         let info = lane_info_p(&args.url, args.timeout);
-        let s = with_hist(&lane)?;
+        let s = with_hist(&lane).map_err(|e| through(e, "main", 1160, "snapshot()", Kind::Call))?;
         let baseline = load_baseline_p(&info)?;
         if args.save_baseline {
             let or_none = |x: P| if x.truthy() { x } else { P::None };
@@ -1035,9 +1270,21 @@ fn run(argv: &[String]) -> R<i32> {
             print(&json_line(&P::Dict(out), None)?)
         } else {
             let width = terminal.then(|| pycompat::terminal_columns() as i64);
-            print(&render_p(
-                &args.url, &s, &c, &info, width, None, false, &baseline,
-            )?)
+            const CALL: &str = "render(args.url, s, c, info=info, width=width, baseline=baseline)";
+            let text = render_p(&args.url, &s, &c, &info, width, None, false, &baseline)
+                .map_err(|e| through(e, "main", 1183, CALL, Kind::Call))?;
+            if let Some(msg) = pycompat::pystr::utf8_encode_error(&text, "utf-8") {
+                let e = format!("UnicodeEncodeError: {msg}");
+                return Err(raised(
+                    e,
+                    "main",
+                    1183,
+                    &format!("print({CALL})"),
+                    Kind::Call,
+                    0,
+                ));
+            }
+            print(&text)
         };
         let _ = ok;
         return Ok(0);
@@ -1074,25 +1321,36 @@ fn run(argv: &[String]) -> R<i32> {
         }
         let alive = if lane.first.is_some() {
             let width = terminal.then(|| pycompat::terminal_columns() as i64);
-            screen.draw(&render_p(
+            let s =
+                with_hist(&lane).map_err(|e| through(e, "main", 1203, "snapshot()", Kind::Call))?;
+            let text = render_p(
                 &args.url,
-                &with_hist(&lane)?,
+                &s,
                 &c,
                 &info,
                 width,
                 error.as_deref(),
                 paused,
                 &baseline,
-            )?)
+            )
+            .map_err(|e| through(e, "main", 1203, LIVE_DRAW, Kind::Plain))?;
+            screen
+                .draw(&text)
+                .map_err(|e| through(e, "main", 1203, LIVE_DRAW, Kind::Plain))?
         } else if terminal && let Some(err) = &error {
-            screen.draw(&format!(
-                "{}{err}{}  {}retrying every {}s · q quits{}",
-                c.at("red")?.str(),
-                c.at("r")?.str(),
-                c.at("d")?.str(),
-                P::Float(args.interval).format("g")?,
-                c.at("r")?.str()
-            ))
+            screen
+                .draw(&format!(
+                    "{}{err}{}  {}retrying every {}s · q quits{}",
+                    c.at("red")?.str(),
+                    c.at("r")?.str(),
+                    c.at("d")?.str(),
+                    P::Float(args.interval).format("g")?,
+                    c.at("r")?.str()
+                ))
+                .map_err(|e| {
+                    let seg = "screen.draw(f\"{c['red']}{error}{c['r']}  {c['d']}retrying every\"";
+                    through(e, "main", 1206, seg, Kind::Plain)
+                })?
         } else {
             true
         };
@@ -1102,6 +1360,10 @@ fn run(argv: &[String]) -> R<i32> {
         }
         let key = match screen.wait(args.interval - (monotonic(origin) - now)) {
             Ok(key) => key,
+            Err(e) if !tb::frames(&e).is_empty() => {
+                drop(screen);
+                return Err(e);
+            }
             Err(_) => {
                 drop(screen);
                 err_print(&sleep_overflow_traceback());
@@ -1206,7 +1468,27 @@ fn bench(args: &Args, red: &str, reset: &str) -> R<i32> {
         wave: args.wave,
     };
     let result = (|| -> R<()> {
-        require_isolation_metrics(&sample_p(&args.url, args.timeout)?)?;
+        const SAMPLE: &str = "sample(args.url, args.timeout)";
+        let m = sample_p(&args.url, args.timeout).map_err(|e| {
+            if e == NO_VLLM {
+                let e = raised(e, "sample", 1093, NO_VLLM_RAISE, Kind::Plain, 0);
+                through(e, "bench", 951, SAMPLE, Kind::Call)
+            } else {
+                e
+            }
+        })?;
+        require_isolation_metrics(&m).map_err(|e| {
+            let e = raised(
+                e,
+                "require_isolation_metrics",
+                791,
+                RAISE_791,
+                Kind::Plain,
+                0,
+            );
+            let seg = "require_isolation_metrics(sample(args.url, args.timeout))";
+            through(e, "bench", 951, seg, Kind::Call)
+        })?;
         let warm = run_trial_p(
             &bargs,
             &model,
@@ -1217,7 +1499,7 @@ fn bench(args: &Args, red: &str, reset: &str) -> R<i32> {
             64,
         )?;
         set_key(&mut report, "warmup", warm);
-        save(&report)?;
+        save(&report).map_err(|e| save_frames(e, 956))?;
         let mut cases: Vec<P> = Vec::new();
         for (label, prompt, max_tokens) in bench_cases_v() {
             let row = run_trial_p(
@@ -1229,14 +1511,16 @@ fn bench(args: &Args, red: &str, reset: &str) -> R<i32> {
             )?;
             cases.push(row.clone());
             set_key(&mut report, "cases", P::List(cases.clone()));
-            save(&report)?;
+            save(&report).map_err(|e| save_frames(e, 960))?;
             let picked = P::dict(
                 ["label", "decode_tps", "prompt_tps", "ttft_s", "accept_pct"]
                     .iter()
                     .map(|k| Ok((*k, row.at(k)?)))
                     .collect::<R<Vec<_>>>()?,
             );
-            print(&json_line(&picked, None)?);
+            if !print(&json_line(&picked, None)?) {
+                return Err(BROKEN_PIPE.into());
+            }
         }
         let wave = run_wave_p(&bargs, &model, &nonce)?;
         set_key(&mut report, "wave", wave.clone());
@@ -1330,8 +1614,23 @@ fn bench(args: &Args, red: &str, reset: &str) -> R<i32> {
     if let Err(e) = result {
         set_key(&mut report, "status", P::s("failed"));
         set_key(&mut report, "error", P::Str(exc_repr(&e)));
-        save(&report)?;
+        if let Err(e2) = save(&report) {
+            // An exception while handling another: Python prints both (`__context__`).
+            let e2 = save_frames(e2, 989);
+            let e2 = raised(e2, "main", 1143, "bench(args, err_c)", Kind::Call, 0);
+            if !tb::frames(&e).is_empty()
+                && let Ok(mut ctx) = CONTEXT.lock()
+            {
+                *ctx = Some(fix_multiline(&e, tb::report(&e)));
+            }
+            return Err(e2);
+        }
         err_print(&format!("{red}bench failed: {}{reset}", exc_str(&e)));
+        if tb::message(&e) == BROKEN_PIPE {
+            // print() left its line in sys.stdout's buffer; the flush at exit fails again.
+            err_print(STDOUT_FLUSH_FAILED);
+            return Ok(120);
+        }
         return Ok(2);
     }
     save(&report)?;
@@ -1348,16 +1647,68 @@ fn bench(args: &Args, red: &str, reset: &str) -> R<i32> {
         ("summary", P::Dict(summary)),
         ("out", out.clone().map_or(P::None, P::Str)),
     ]);
-    print(&json_line(&line, None)?);
+    // Outside the try: these prints are buffered (8 KiB). A gone stdout surfaces either in
+    // print() (BrokenPipeError -> the __main__ handler, exit 0) once the buffer fills, or
+    // only in the flush at exit (exit 120 with a warning).
+    let mut text = format!("{}\n", json_line(&line, None)?);
     if out.is_none() {
-        print(&json_line(&P::Dict(report), Some(2))?);
+        text.push_str(&format!("{}\n", json_line(&P::Dict(report), Some(2))?));
+    }
+    if !out_write(&text) {
+        if text.len() < 8192 {
+            err_print(STDOUT_FLUSH_FAILED);
+            return Ok(120);
+        }
+        return Ok(0);
     }
     Ok(0)
 }
 
+/// `save()` called from bench's line `line`, failing in `open(args.out, "w")`.
+fn save_frames(e: String, line: usize) -> String {
+    let e = raised(e, "save", 946, "open(args.out, \"w\")", Kind::Call, 0);
+    raised(e, "bench", line, "save()", Kind::Call, 0)
+}
+
+const BROKEN_PIPE: &str = "BrokenPipeError: [Errno 32] Broken pipe";
+const STDOUT_FLUSH_FAILED: &str =
+    "Exception ignored while flushing sys.stdout:\nBrokenPipeError: [Errno 32] Broken pipe";
+const NO_VLLM: &str = "ValueError: endpoint returned no vLLM metrics";
+const NO_VLLM_RAISE: &str = "raise ValueError(\"endpoint returned no vLLM metrics\")";
+/// The `raise RuntimeError(...)` of `require_isolation_metrics`, lines 791-792.
+const RAISE_791: &str = "<raise at lines 791-792>";
+
+/// The traceback of the exception being handled when another one escaped (printed first,
+/// then "During handling of the above exception, another exception occurred:").
+static CONTEXT: Mutex<Option<String>> = Mutex::new(None);
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stdin_decodes_like_textiowrapper() {
+        assert_eq!(
+            decode_incremental("aé".as_bytes(), false),
+            Ok(("aé".to_string(), vec![]))
+        );
+        assert_eq!(
+            decode_incremental(b"a\xe2\x82", false),
+            Ok(("a".to_string(), vec![0xe2, 0x82]))
+        );
+        assert_eq!(
+            decode_incremental(b"\xe2\x82", true),
+            Err("can't decode bytes in position 0-1: unexpected end of data".to_string())
+        );
+        assert_eq!(
+            decode_incremental(b"\xff", false),
+            Err("can't decode byte 0xff in position 0: invalid start byte".to_string())
+        );
+        assert_eq!(
+            decode_incremental(b"x\xe9y", false),
+            Err("can't decode byte 0xe9 in position 1: invalid continuation byte".to_string())
+        );
+    }
 
     #[test]
     fn rate_window_follows_the_original() {

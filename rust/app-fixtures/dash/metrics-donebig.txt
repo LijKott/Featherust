@@ -1,0 +1,4 @@
+vllm:num_requests_running 1
+vllm:request_success_total{finished_reason="stop"} 1e300
+vllm:request_success_total{finished_reason="length",engine="1"} 1.5e300
+vllm:request_success_total{finished_reason="stop",engine="1"} 3

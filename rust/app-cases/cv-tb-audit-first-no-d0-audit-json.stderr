@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3430, in <module>
+    main()
+    ~~~~^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 2968, in main
+    sys.exit(_file_cmd(sys.argv[1], sys.argv[2:]))
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 2220, in _file_cmd
+    rep = audit_gguf(a.file, expect_sha256=a.expect_sha256 or None)
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 1714, in audit_gguf
+    if layer_ids and len(grouped[layer_ids[0]][0]) >= 64:
+                         ~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 0

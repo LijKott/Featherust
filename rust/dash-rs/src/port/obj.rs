@@ -3,6 +3,8 @@
 //! comparisons, truthiness, `str()`, `repr()` and `format()`, each raising the same exception
 //! class (and message) as the interpreter.
 
+use num_bigint::BigInt;
+use num_traits::{Signed, ToPrimitive, Zero};
 use pycompat::fmt as pyfmt;
 use serde_json::{Map, Value, json};
 
@@ -12,6 +14,8 @@ pub enum P {
     None,
     Bool(bool),
     Int(i128),
+    /// An `int` outside the `i128` range (never holds a value that fits `Int`).
+    Big(BigInt),
     Float(f64),
     Str(String),
     List(Vec<P>),
@@ -38,7 +42,7 @@ impl P {
         match self {
             P::None => "NoneType",
             P::Bool(_) => "bool",
-            P::Int(_) => "int",
+            P::Int(_) | P::Big(_) => "int",
             P::Float(_) => "float",
             P::Str(_) => "str",
             P::List(_) => "list",
@@ -56,6 +60,7 @@ impl P {
             P::None => false,
             P::Bool(b) => *b,
             P::Int(i) => *i != 0,
+            P::Big(_) => true,
             P::Float(x) => *x != 0.0,
             P::Str(s) => !s.is_empty(),
             P::List(v) | P::Tuple(v) | P::Set(v) => !v.is_empty(),
@@ -70,6 +75,7 @@ impl P {
         match self {
             P::Bool(b) => Some(Num::I(i128::from(*b))),
             P::Int(i) => Some(Num::I(*i)),
+            P::Big(b) => Some(Num::B(b.clone())),
             P::Float(x) => Some(Num::F(*x)),
             _ => None,
         }
@@ -85,7 +91,24 @@ impl P {
     pub fn from_num(n: Num) -> P {
         match n {
             Num::I(i) => P::Int(i),
+            Num::B(b) => P::big(b),
             Num::F(x) => P::Float(x),
+        }
+    }
+
+    /// An `int` from a big integer (`Int` when it fits).
+    pub fn big(b: BigInt) -> P {
+        match b.to_i128() {
+            Some(i) => P::Int(i),
+            None => P::Big(b),
+        }
+    }
+
+    /// An `int` from normalized decimal text (`-` and ASCII digits).
+    pub fn int_text(t: &str) -> P {
+        match t.parse::<i128>() {
+            Ok(i) => P::Int(i),
+            Err(_) => t.parse::<BigInt>().map_or_else(|_| P::Int(0), P::big),
         }
     }
 
@@ -138,6 +161,9 @@ impl P {
                             if let Ok(i) = t.parse::<i128>() {
                                 return P::Int(i);
                             }
+                            if let Ok(b) = t.parse::<BigInt>() {
+                                return P::big(b);
+                            }
                             return P::Other("int".into(), v.clone());
                         }
                         ("$tuple", Value::Array(items)) => {
@@ -180,7 +206,11 @@ impl P {
                                 .iter()
                                 .map(|u| u.as_u64().unwrap_or(0) as u16)
                                 .collect();
-                            return P::Str(String::from_utf16_lossy(&units));
+                            return P::Str(pycompat::pystr::from_code_points(
+                                char::decode_utf16(units.iter().copied()).map(|r| {
+                                    r.map_or_else(|e| u32::from(e.unpaired_surrogate()), u32::from)
+                                }),
+                            ));
                         }
                         ("$undefined", _) => return P::None,
                         (k, _) if k.starts_with('$') => {
@@ -207,6 +237,7 @@ impl P {
                 Ok(i) => json!(i),
                 Err(_) => json!({"$int": i.to_string()}),
             },
+            P::Big(b) => json!({"$int": b.to_string()}),
             P::Float(x) => float_value(*x),
             P::Str(s) => Value::String(s.clone()),
             P::List(items) => Value::Array(items.iter().map(P::to_value).collect()),
@@ -263,13 +294,15 @@ impl P {
                         key.type_name()
                     )));
                 };
-                let chars: Vec<char> = s.chars().collect();
+                let chars: Vec<u32> = pycompat::pystr::code_points(s).collect();
                 let n = chars.len() as i128;
                 let j = if i < 0 { i + n } else { i };
                 if j < 0 || j >= n {
                     return Err("IndexError: string index out of range".into());
                 }
-                Ok(P::Str(chars[j as usize].to_string()))
+                Ok(P::Str(pycompat::pystr::from_code_points([
+                    chars[j as usize]
+                ])))
             }
             P::Bytes(b) => {
                 let Some(Num::I(i)) = key.num() else {
@@ -355,7 +388,9 @@ impl P {
         match self {
             P::List(items) | P::Tuple(items) | P::Set(items) => Ok(items.clone()),
             P::Dict(items) => Ok(items.iter().map(|(k, _)| k.clone()).collect()),
-            P::Str(s) => Ok(s.chars().map(|c| P::Str(c.to_string())).collect()),
+            P::Str(s) => Ok(pycompat::pystr::code_points(s)
+                .map(|c| P::Str(pycompat::pystr::from_code_points([c])))
+                .collect()),
             P::Bytes(b) => Ok(b.iter().map(|&x| P::Int(i128::from(x))).collect()),
             other => Err(type_error(format!(
                 "'{}' object is not iterable",
@@ -379,6 +414,7 @@ impl P {
             P::Bool(true) => "True".into(),
             P::Bool(false) => "False".into(),
             P::Int(i) => i.to_string(),
+            P::Big(b) => b.to_string(),
             P::Float(x) => pyfmt::float_repr(*x),
             P::Str(s) => pycompat::str_repr(s),
             P::List(items) => format!("[{}]", join_repr(items)),
@@ -404,6 +440,7 @@ impl P {
         match self {
             P::Float(x) => pyfmt::try_format(spec, *x).map_err(|e| format!("ValueError: {e}")),
             P::Int(i) => format_int(*i, spec),
+            P::Big(b) => format_big(b, spec),
             P::Bool(b) if spec.is_empty() => Ok(if *b { "True" } else { "False" }.into()),
             P::Bool(b) => format_int(i128::from(*b), spec),
             P::Str(s) => format_str(s, spec),
@@ -461,6 +498,32 @@ fn format_int(i: i128, spec: &str) -> R<String> {
     }
 }
 
+fn format_big(b: &BigInt, spec: &str) -> R<String> {
+    if spec.is_empty() || spec == "d" {
+        return Ok(b.to_string());
+    }
+    let parsed = pyfmt::parse_spec(spec).map_err(|e| format!("ValueError: {e}"))?;
+    match parsed.typ {
+        Some('e' | 'E' | 'f' | 'F' | 'g' | 'G' | '%') => {
+            pyfmt::try_format(spec, big_to_f64(b)?).map_err(|e| format!("ValueError: {e}"))
+        }
+        // Grouping, width and alignment on ints beyond 128 bits: not used by dash.py.
+        _ => Err(format!(
+            "OverflowError: int too large to format with {spec}"
+        )),
+    }
+}
+
+const TOO_BIG: &str = "OverflowError: int too large to convert to float";
+
+/// `float(n)` for a big int: `OverflowError` past the float range.
+pub fn big_to_f64(b: &BigInt) -> R<f64> {
+    match b.to_f64() {
+        Some(x) if x.is_finite() => Ok(x),
+        _ => Err(TOO_BIG.into()),
+    }
+}
+
 fn format_str(s: &str, spec: &str) -> R<String> {
     if spec.is_empty() {
         return Ok(s.to_string());
@@ -512,84 +575,118 @@ pub fn float_value(x: f64) -> Value {
     }
 }
 
-/// A Python number: `int` (bools included) or `float`.
-#[derive(Clone, Copy, Debug)]
+/// A Python number: `int` (bools included; `B` beyond 128 bits) or `float`.
+#[derive(Clone, Debug)]
 pub enum Num {
     I(i128),
+    B(BigInt),
     F(f64),
 }
 
 impl Num {
-    pub fn f(self) -> f64 {
+    /// `float(x)`: `OverflowError` for an int past the float range.
+    pub fn f(&self) -> R<f64> {
         match self {
-            Num::I(i) => i as f64,
-            Num::F(x) => x,
+            Num::I(i) => Ok(*i as f64),
+            Num::B(b) => big_to_f64(b),
+            Num::F(x) => Ok(*x),
         }
     }
 
-    pub fn plus(self, o: Num) -> Num {
-        match (self, o) {
-            (Num::I(a), Num::I(b)) => a.checked_add(b).map_or(Num::F(a as f64 + b as f64), Num::I),
-            (a, b) => Num::F(a.f() + b.f()),
+    fn big(&self) -> Option<BigInt> {
+        match self {
+            Num::I(i) => Some(BigInt::from(*i)),
+            Num::B(b) => Some(b.clone()),
+            Num::F(_) => None,
         }
     }
 
-    pub fn minus(self, o: Num) -> Num {
-        match (self, o) {
-            (Num::I(a), Num::I(b)) => a.checked_sub(b).map_or(Num::F(a as f64 - b as f64), Num::I),
-            (a, b) => Num::F(a.f() - b.f()),
+    fn norm(b: BigInt) -> Num {
+        match b.to_i128() {
+            Some(i) => Num::I(i),
+            None => Num::B(b),
         }
     }
 
-    pub fn times(self, o: Num) -> Num {
-        match (self, o) {
-            (Num::I(a), Num::I(b)) => a.checked_mul(b).map_or(Num::F(a as f64 * b as f64), Num::I),
-            (Num::I(a), Num::F(b)) => Num::F(a as f64 * b),
-            (Num::F(a), Num::I(b)) => Num::F(a * b as f64),
-            (Num::F(a), Num::F(b)) => Num::F(a * b),
-        }
+    pub fn plus(self, o: Num) -> R<Num> {
+        Ok(match (&self, &o) {
+            (Num::I(a), Num::I(b)) => match a.checked_add(*b) {
+                Some(v) => Num::I(v),
+                None => Num::norm(BigInt::from(*a) + BigInt::from(*b)),
+            },
+            (Num::F(_), _) | (_, Num::F(_)) => Num::F(self.f()? + o.f()?),
+            _ => Num::norm(self.big().unwrap_or_default() + o.big().unwrap_or_default()),
+        })
+    }
+
+    pub fn minus(self, o: Num) -> R<Num> {
+        Ok(match (&self, &o) {
+            (Num::I(a), Num::I(b)) => match a.checked_sub(*b) {
+                Some(v) => Num::I(v),
+                None => Num::norm(BigInt::from(*a) - BigInt::from(*b)),
+            },
+            (Num::F(_), _) | (_, Num::F(_)) => Num::F(self.f()? - o.f()?),
+            _ => Num::norm(self.big().unwrap_or_default() - o.big().unwrap_or_default()),
+        })
+    }
+
+    pub fn times(self, o: Num) -> R<Num> {
+        Ok(match (&self, &o) {
+            (Num::I(a), Num::I(b)) => match a.checked_mul(*b) {
+                Some(v) => Num::I(v),
+                None => Num::norm(BigInt::from(*a) * BigInt::from(*b)),
+            },
+            (Num::F(_), _) | (_, Num::F(_)) => Num::F(self.f()? * o.f()?),
+            _ => Num::norm(self.big().unwrap_or_default() * o.big().unwrap_or_default()),
+        })
     }
 
     /// `/`.
     pub fn true_div(self, o: Num) -> R<f64> {
-        match (self, o) {
-            (Num::I(_), Num::I(0)) => Err("ZeroDivisionError: division by zero".into()),
-            (Num::I(a), Num::I(b)) => Ok(int_true_div(a, b)),
-            (a, b) => {
-                let d = b.f();
+        match (&self, &o) {
+            (Num::F(_), _) | (_, Num::F(_)) => {
+                let (a, d) = (self.f()?, o.f()?);
                 if d == 0.0 {
                     return Err("ZeroDivisionError: float division by zero".into());
                 }
-                Ok(a.f() / d)
+                Ok(a / d)
             }
+            (Num::I(_), Num::I(0)) => Err("ZeroDivisionError: division by zero".into()),
+            (Num::I(a), Num::I(b)) => Ok(int_true_div(*a, *b)),
+            _ => big_true_div(
+                &self.big().unwrap_or_default(),
+                &o.big().unwrap_or_default(),
+            ),
         }
     }
 
-    pub fn lt(self, o: Num) -> bool {
+    pub fn lt(&self, o: &Num) -> bool {
         cmp_num(self, o) == Some(std::cmp::Ordering::Less)
     }
 
-    pub fn gt(self, o: Num) -> bool {
+    pub fn gt(&self, o: &Num) -> bool {
         cmp_num(self, o) == Some(std::cmp::Ordering::Greater)
     }
 
-    pub fn same(self, o: Num) -> bool {
+    pub fn same(&self, o: &Num) -> bool {
         cmp_num(self, o) == Some(std::cmp::Ordering::Equal)
     }
 }
 
 /// Exact comparison of two Python numbers (an int against a float compares exactly).
-pub fn cmp_num(a: Num, b: Num) -> Option<std::cmp::Ordering> {
+pub fn cmp_num(a: &Num, b: &Num) -> Option<std::cmp::Ordering> {
     use std::cmp::Ordering;
     match (a, b) {
-        (Num::I(x), Num::I(y)) => Some(x.cmp(&y)),
-        (Num::F(x), Num::F(y)) => x.partial_cmp(&y),
-        (Num::I(x), Num::F(y)) => cmp_int_float(x, y),
-        (Num::F(x), Num::I(y)) => cmp_int_float(y, x).map(Ordering::reverse),
+        (Num::I(x), Num::I(y)) => Some(x.cmp(y)),
+        (Num::F(x), Num::F(y)) => x.partial_cmp(y),
+        (Num::F(x), i) => cmp_int_float(i, *x).map(Ordering::reverse),
+        (i, Num::F(y)) => cmp_int_float(i, *y),
+        (x, y) => Some(x.big().cmp(&y.big())),
     }
 }
 
-fn cmp_int_float(i: i128, x: f64) -> Option<std::cmp::Ordering> {
+/// `int <=> float`, exactly.
+fn cmp_int_float(i: &Num, x: f64) -> Option<std::cmp::Ordering> {
     use std::cmp::Ordering;
     if x.is_nan() {
         return None;
@@ -601,16 +698,9 @@ fn cmp_int_float(i: i128, x: f64) -> Option<std::cmp::Ordering> {
             Ordering::Greater
         });
     }
-    if x.abs() >= 1.7e38 {
-        return Some(if x > 0.0 {
-            Ordering::Less
-        } else {
-            Ordering::Greater
-        });
-    }
     let t = x.trunc();
-    let ti = t as i128;
-    match i.cmp(&ti) {
+    let ti = BigInt::from_f64_exact(t);
+    match i.big().unwrap_or_default().cmp(&ti) {
         Ordering::Equal => {
             let frac = x - t;
             if frac > 0.0 {
@@ -625,41 +715,104 @@ fn cmp_int_float(i: i128, x: f64) -> Option<std::cmp::Ordering> {
     }
 }
 
+trait FromF64Exact {
+    fn from_f64_exact(x: f64) -> BigInt;
+}
+
+impl FromF64Exact for BigInt {
+    /// The exact integer value of a finite, integral float.
+    fn from_f64_exact(x: f64) -> BigInt {
+        num_traits::FromPrimitive::from_f64(x).unwrap_or_default()
+    }
+}
+
 /// `a / b` for two ints, correctly rounded as CPython's `long_true_divide`.
 pub fn int_true_div(a: i128, b: i128) -> f64 {
     const EXACT: u128 = 1 << 53;
-    let neg = (a < 0) != (b < 0);
-    let (na, nb) = (a.unsigned_abs(), b.unsigned_abs());
-    if na <= EXACT && nb <= EXACT {
+    if a.unsigned_abs() <= EXACT && b.unsigned_abs() <= EXACT {
         return a as f64 / b as f64;
     }
-    let bits = |x: u128| 128 - x.leading_zeros() as i32;
-    let shift = (55 + bits(nb) - bits(na)).max(0);
-    if bits(na) + shift > 127 {
-        return a as f64 / b as f64;
+    big_true_div(&BigInt::from(a), &BigInt::from(b)).unwrap_or(f64::NAN)
+}
+
+/// `a / b` for two ints of any size, correctly rounded (round half to even), with
+/// CPython's `OverflowError` when the quotient is past the float range.
+pub fn big_true_div(a: &BigInt, b: &BigInt) -> R<f64> {
+    if b.is_zero() {
+        return Err("ZeroDivisionError: division by zero".into());
     }
-    let num = na << shift;
-    let q = num / nb;
-    let sticky = num % nb != 0;
-    let n = bits(q);
-    let drop = n - 53;
-    let (mut mant, rest, half) = if drop > 0 {
-        (q >> drop, q & ((1u128 << drop) - 1), 1u128 << (drop - 1))
+    if a.is_zero() {
+        return Ok(if a.is_negative() != b.is_negative() {
+            -0.0
+        } else {
+            0.0
+        });
+    }
+    let neg = a.is_negative() != b.is_negative();
+    let (na, nb) = (a.abs(), b.abs());
+    let bits = |x: &BigInt| x.bits() as i64;
+    // Scale so the quotient has at least 55 significant bits (2 guard bits for rounding).
+    let shift = 55 + bits(&nb) - bits(&na);
+    let (num, den) = if shift >= 0 {
+        (na << shift as usize, nb)
     } else {
-        (q, 0, 0)
+        (na, nb << (-shift) as usize)
     };
-    if drop > 0 && (rest > half || (rest == half && (sticky || mant & 1 == 1))) {
-        mant += 1;
+    let q = &num / &den;
+    let sticky = !(&num % &den).is_zero();
+    // value = q * 2^-shift; q has 55 or 56 bits. Keep 53, considering subnormals.
+    let qbits = bits(&q);
+    let mut exp = qbits - shift; // value in [2^(exp-1), 2^exp)
+    let mut keep: i64 = 53;
+    if exp < -1021 {
+        keep = 53 - (-1021 - exp);
     }
-    let exp = drop.max(0) - shift;
-    let value = (mant as f64) * 2f64.powi(exp);
-    if neg { -value } else { value }
+    let drop = qbits - keep;
+    let mut mant: BigInt;
+    if drop <= 0 {
+        mant = q << (-drop) as usize;
+    } else {
+        mant = &q >> drop as usize;
+        let rest = &q - (&mant << drop as usize);
+        let half = BigInt::from(1) << (drop - 1) as usize;
+        let odd = (&mant % 2u32) == BigInt::from(1);
+        if rest > half || (rest == half && (sticky || odd)) {
+            mant += 1;
+        }
+    }
+    // value = mant * 2^(drop - shift)
+    let e2 = drop - shift;
+    let m = mant.to_f64().unwrap_or(f64::INFINITY);
+    exp = e2;
+    let value = if exp > 0 {
+        let mut v = m;
+        let mut e = exp;
+        while e > 0 && v.is_finite() {
+            let step = e.min(1000);
+            v *= 2f64.powi(step as i32);
+            e -= step;
+        }
+        v
+    } else {
+        let mut v = m;
+        let mut e = -exp;
+        while e > 0 {
+            let step = e.min(1000);
+            v /= 2f64.powi(step as i32);
+            e -= step;
+        }
+        v
+    };
+    if value.is_infinite() {
+        return Err("OverflowError: integer division result too large for a float".into());
+    }
+    Ok(if neg { -value } else { value })
 }
 
 /// `==` between two values.
 pub fn py_eq(a: &P, b: &P) -> bool {
     if let (Some(x), Some(y)) = (a.num(), b.num()) {
-        return x.same(y);
+        return x.same(&y);
     }
     match (a, b) {
         (P::None, P::None) => true,
@@ -692,10 +845,10 @@ pub fn py_cmp(op: &str, a: &P, b: &P) -> R<bool> {
         ))
     };
     let ord: Option<Ordering> = if let (Some(x), Some(y)) = (a.num(), b.num()) {
-        cmp_num(x, y)
+        cmp_num(&x, &y)
     } else {
         match (a, b) {
-            (P::Str(x), P::Str(y)) => Some(x.chars().cmp(y.chars())),
+            (P::Str(x), P::Str(y)) => Some(pycompat::pystr::cmp(x, y)),
             (P::Bytes(x), P::Bytes(y)) => Some(x.cmp(y)),
             (P::List(x), P::List(y)) | (P::Tuple(x), P::Tuple(y)) => {
                 for (p, q) in x.iter().zip(y) {
@@ -738,7 +891,7 @@ fn binop_error(op: &str, a: &P, b: &P) -> String {
 /// `a + b`.
 pub fn py_add(a: &P, b: &P) -> R<P> {
     if let (Some(x), Some(y)) = (a.num(), b.num()) {
-        return Ok(P::from_num(x.plus(y)));
+        return Ok(P::from_num(x.plus(y)?));
     }
     match (a, b) {
         (P::Str(x), P::Str(y)) => Ok(P::Str(format!("{x}{y}"))),
@@ -764,7 +917,7 @@ pub fn py_add(a: &P, b: &P) -> R<P> {
 /// `a - b`.
 pub fn py_sub(a: &P, b: &P) -> R<P> {
     if let (Some(x), Some(y)) = (a.num(), b.num()) {
-        return Ok(P::from_num(x.minus(y)));
+        return Ok(P::from_num(x.minus(y)?));
     }
     match (a, b) {
         (P::Set(x), P::Set(y)) => Ok(P::Set(
@@ -780,11 +933,12 @@ pub fn py_sub(a: &P, b: &P) -> R<P> {
 /// `a * b` for numbers (sequence repetition is not used by dash.py's arithmetic).
 pub fn py_mul(a: &P, b: &P) -> R<P> {
     if let (Some(x), Some(y)) = (a.num(), b.num()) {
-        return Ok(P::from_num(x.times(y)));
+        return Ok(P::from_num(x.times(y)?));
     }
     let repeat = |items: &[P], n: Num| -> Option<Vec<P>> {
         match n {
             Num::I(k) if k <= 0 => Some(Vec::new()),
+            Num::B(k) if k.is_negative() => Some(Vec::new()),
             Num::I(k) if (k as usize).saturating_mul(items.len()) < 1 << 24 => Some(
                 items
                     .iter()
@@ -831,13 +985,9 @@ pub fn py_int(x: &P) -> R<P> {
     match x {
         P::Bool(b) => Ok(P::Int(i128::from(*b))),
         P::Int(i) => Ok(P::Int(*i)),
-        P::Float(f) => float_to_int(*f).map(P::Int),
-        P::Str(s) => parse_int(s).map(P::Int).ok_or_else(|| {
-            format!(
-                "ValueError: invalid literal for int() with base 10: {}",
-                pycompat::str_repr(s)
-            )
-        }),
+        P::Big(b) => Ok(P::Big(b.clone())),
+        P::Float(f) => float_to_int(*f),
+        P::Str(s) => int_str(s),
         other => Err(type_error(format!(
             "int() argument must be a string, a bytes-like object or a real number, not '{}'",
             other.type_name()
@@ -845,8 +995,28 @@ pub fn py_int(x: &P) -> R<P> {
     }
 }
 
-/// `int(f)` for a float.
-pub fn float_to_int(f: f64) -> R<i128> {
+/// Python's limit on decimal digits in int <-> str conversions (`sys.get_int_max_str_digits()`).
+pub const INT_MAX_STR_DIGITS: usize = 4300;
+
+/// `int(s)` for a str (base 10), with the 4300-digit limit.
+pub fn int_str(s: &str) -> R<P> {
+    let Some(text) = pycompat::pyint::int_digits(s) else {
+        return Err(format!(
+            "ValueError: invalid literal for int() with base 10: {}",
+            pycompat::str_repr(s)
+        ));
+    };
+    let n = pycompat::pyint::digit_count(&text);
+    if n > INT_MAX_STR_DIGITS {
+        return Err(format!(
+            "ValueError: Exceeds the limit ({INT_MAX_STR_DIGITS} digits) for integer string conversion: value has {n} digits; use sys.set_int_max_str_digits() to increase the limit"
+        ));
+    }
+    Ok(P::int_text(&text))
+}
+
+/// `int(f)` for a float (exact, any size).
+pub fn float_to_int(f: f64) -> R<P> {
     if f.is_nan() {
         return Err("ValueError: cannot convert float NaN to integer".into());
     }
@@ -854,10 +1024,10 @@ pub fn float_to_int(f: f64) -> R<i128> {
         return Err("OverflowError: cannot convert float infinity to integer".into());
     }
     let t = f.trunc();
-    if t.abs() >= 1.7e38 {
-        return Err("OverflowError: int too large for this port (beyond 128 bits)".into());
+    if t.abs() < 1e38 {
+        return Ok(P::Int(t as i128));
     }
-    Ok(t as i128)
+    Ok(P::big(BigInt::from_f64_exact(t)))
 }
 
 /// Python `int(str)` (base 10): surrounding whitespace, a sign, `_` between digits.
@@ -1026,7 +1196,7 @@ pub fn py_sum(values: &[P]) -> R<P> {
                 }
                 item @ (P::Int(_) | P::Bool(_)) => {
                     let Some(n) = item.num() else { break };
-                    f += n.f();
+                    f += n.f()?;
                     i += 1;
                 }
                 _ => {
@@ -1116,6 +1286,47 @@ mod tests {
     fn int_division_is_correctly_rounded() {
         assert_eq!(int_true_div(1, 3), 1.0 / 3.0);
         assert_eq!(int_true_div(i128::from(i64::MAX), 3), 3.0744573456182584e18);
+    }
+
+    #[test]
+    fn big_ints_follow_python() {
+        let big = |t: &str| t.parse::<BigInt>().unwrap_or_default();
+        let Ok(P::Big(b)) = float_to_int(1e300) else {
+            panic!("big")
+        };
+        let Ok(P::Big(sq)) = py_mul(&P::Big(b.clone()), &P::Big(b)) else {
+            panic!("product")
+        };
+        assert_eq!(
+            (sq / big(&format!("1{}", "0".repeat(590)))).to_string(),
+            "10000000000"
+        );
+        let r = big_true_div(
+            &((BigInt::from(1) << 200usize) + 3),
+            &big("717897987691852588770249"),
+        );
+        assert_eq!(r, Ok(2.238393297946874e36));
+        assert_eq!(
+            big_to_f64(&big("18446744073709553664")),
+            Ok(18446744073709551616.0)
+        );
+        assert_eq!(
+            big_to_f64(&big("18446744073709553665")),
+            Ok(18446744073709555712.0)
+        );
+        let ten = |n: usize| big(&format!("1{}", "0".repeat(n)));
+        assert_eq!(big_true_div(&ten(400), &(ten(399) + 7)), Ok(10.0));
+        assert_eq!(
+            big_true_div(&ten(400), &BigInt::from(1)),
+            Err("OverflowError: integer division result too large for a float".into())
+        );
+        assert_eq!(
+            py_div(&P::Float(1.0), &P::big(ten(400))).err().as_deref(),
+            Some("OverflowError: int too large to convert to float")
+        );
+        assert!(py_cmp(">", &P::big(ten(309)), &P::Float(1e308)).unwrap_or(false));
+        assert!(!py_eq(&P::big(ten(30)), &P::Float(1e30)));
+        assert_eq!(P::int_text(&"9".repeat(40)).str(), "9".repeat(40));
     }
 
     #[test]

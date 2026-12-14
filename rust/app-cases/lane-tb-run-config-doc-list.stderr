@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 234, in cmd_up
+    render_config(repo_dir, lane, vector_path, alpha, dry)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/scripts/lane.py", line 192, in render_config
+    cur = lane_config_vector(repo_dir, lane)
+  File "[REPO]/weightless/scripts/lane.py", line 130, in lane_config_vector
+    block = json.load(open(path)).get(key, {})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'

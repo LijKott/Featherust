@@ -4,12 +4,19 @@
 //! subset of the standard library the weightless scripts use. See each module.
 
 pub mod argparse;
+pub mod codecs;
 pub mod difflib;
 pub mod fmt;
 pub mod json;
 pub mod oserr;
+pub mod ospath;
+pub mod pyint;
+pub mod pysort;
+pub mod pystr;
 pub mod shlex;
 pub mod textwrap;
+pub mod traceback;
+pub mod urllib;
 
 use std::io::IsTerminal;
 use std::path::PathBuf;
@@ -43,14 +50,26 @@ pub fn root() -> PathBuf {
     PathBuf::from("weightless")
 }
 
+/// `int(os.environ[name])` as `shutil.get_terminal_size` reads it: `Some` when it is a
+/// positive int (Python's int(): whitespace, sign, `_`, Unicode digits; more than 4300
+/// digits is a ValueError). Huge values saturate at 2^48 (every width compares the same).
+fn env_size(name: &str) -> Option<usize> {
+    parse_size(&pystr::env(name)?)
+}
+
+fn parse_size(raw: &str) -> Option<usize> {
+    let text = pyint::int_digits(raw)?;
+    if text.starts_with('-') || text == "0" || pyint::digit_count(&text) > 4300 {
+        return None;
+    }
+    Some(text.parse::<usize>().map_or(1 << 48, |n| n.min(1 << 48)))
+}
+
 /// `shutil.get_terminal_size().columns`: `$COLUMNS` if it is a positive int, else
 /// the size of the terminal on stdout (fd 1), else 80.
 pub fn terminal_columns() -> usize {
-    if let Ok(c) = std::env::var("COLUMNS")
-        && let Ok(n) = c.trim().parse::<i64>()
-        && n > 0
-    {
-        return n as usize;
+    if let Some(n) = env_size("COLUMNS") {
+        return n;
     }
     match rustix::termios::tcgetwinsize(std::io::stdout()) {
         Ok(ws) if ws.ws_col > 0 => ws.ws_col as usize,
@@ -60,11 +79,8 @@ pub fn terminal_columns() -> usize {
 
 /// `shutil.get_terminal_size().lines` (same rules, `$LINES`, fallback 24).
 pub fn terminal_lines() -> usize {
-    if let Ok(c) = std::env::var("LINES")
-        && let Ok(n) = c.trim().parse::<i64>()
-        && n > 0
-    {
-        return n as usize;
+    if let Some(n) = env_size("LINES") {
+        return n;
     }
     match rustix::termios::tcgetwinsize(std::io::stdout()) {
         Ok(ws) if ws.ws_row > 0 => ws.ws_row as usize,
@@ -122,7 +138,12 @@ pub fn str_repr(s: &str) -> String {
     };
     let mut out = String::new();
     out.push(q);
-    for c in s.chars() {
+    for cp in pystr::code_points(s) {
+        let Some(c) = char::from_u32(cp) else {
+            // a lone surrogate
+            out.push_str(&format!("\\u{cp:04x}"));
+            continue;
+        };
         match c {
             '\\' => out.push_str("\\\\"),
             '\t' => out.push_str("\\t"),
@@ -140,4 +161,24 @@ pub fn str_repr(s: &str) -> String {
     }
     out.push(q);
     out
+}
+
+#[cfg(test)]
+mod env_size_tests {
+    #[test]
+    fn columns_parse_like_int() {
+        let cases = [
+            (" 1_20 ", Some(120)),
+            ("٣", Some(3)),
+            ("+90", Some(90)),
+            ("0", None),
+            ("-5", None),
+            ("1__0", None),
+            ("abc", None),
+            ("99999999999999999999999", Some(1 << 48)),
+        ];
+        for (raw, want) in cases {
+            assert_eq!(super::parse_size(raw), want, "{raw:?}");
+        }
+    }
 }

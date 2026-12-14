@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/dash.py", line 1222, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/dash.py", line 1160, in main
+    s = snapshot()
+  File "[REPO]/weightless/scripts/dash.py", line 1147, in snapshot
+    s = lane.snapshot()
+  File "[REPO]/weightless/scripts/dash.py", line 391, in snapshot
+    by_pos[int(pos)] = by_pos.get(int(pos), 0.0) + v
+                                  ~~~^^^^^
+ValueError: invalid literal for int() with base 10: '²'

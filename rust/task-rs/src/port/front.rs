@@ -107,7 +107,8 @@ fn err(s: &str) {
     let _ = std::io::stderr().lock().write_all(s.as_bytes());
 }
 
-/// weightless.py `main`. `argv` is what follows the program name; `dispatch(cmd, rest)`
+/// weightless.py `main`. `argv` is what follows the program name (Python strs: undecodable
+/// bytes as `pycompat::pystr` surrogates); `dispatch(cmd, rest)`
 /// runs a ported command in process and returns its exit code, or `None` to exec the
 /// original script as weightless.py does.
 pub fn main(argv: &[String], dispatch: &dyn Fn(&str, &[String]) -> Option<i32>) -> i32 {
@@ -173,10 +174,10 @@ pub fn main(argv: &[String], dispatch: &dyn Fn(&str, &[String]) -> Option<i32>) 
         target.extend(rest);
         let e = execvp(&target);
         let errno = e.raw_os_error().unwrap_or(0);
-        err(&format!(
+        err(&pycompat::pystr::backslashreplace(&format!(
             "weightless: cannot start {cmd}: [Errno {errno}] {}\n",
             strerror(errno)
-        ));
+        )));
         return if errno == 2 { 127 } else { 126 };
     }
     let names: Vec<&str> = COMMANDS.iter().map(|c| c.0).collect();
@@ -205,11 +206,12 @@ fn strerror(errno: i32) -> String {
 fn execvp(args: &[String]) -> std::io::Error {
     use std::os::unix::process::CommandExt;
     let file = &args[0];
+    let os = |s: &str| pycompat::pystr::to_os(s).unwrap_or_else(|_| s.into());
     let exec = |full: &str| {
         // SPAWNS: weightless.py execs the script with os.execvp.
-        std::process::Command::new(full)
-            .arg0(file)
-            .args(&args[1..])
+        std::process::Command::new(os(full))
+            .arg0(os(file))
+            .args(args[1..].iter().map(|a| os(a)))
             .exec()
     };
     if file.contains('/') {

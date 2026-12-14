@@ -1,0 +1,7 @@
+  [PASS] glp.mode = 'project'
+  [PASS] glp.spec_version = 2
+  [PASS] glp.hook_point = 'residual_stream_post_layer'
+  [PASS] glp.derived_at = 'residual_stream_post_layer'
+  [PASS] glp.alpha_default present
+  [PASS] glp.rank present
+  [PASS] glp.orthonormal present

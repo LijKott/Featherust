@@ -1,0 +1,6 @@
+bin.name = "weightless"
+args = ["task"]
+env.add.HOME = "h[1]"
+status.code = 0
+fs.sandbox = true
+fs.base = "task-home-glob-brackets.in"

@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 228, in cmd_up
+    repo_dir = clone_at_pin(lane, ref, dry)
+  File "[REPO]/weightless/scripts/lane.py", line 106, in clone_at_pin
+    run(["git", "-C", dest, "fetch", "--depth", "200", "origin", ref])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/scripts/lane.py", line 81, in run
+    print("  $ " + shlex.join(argv))
+                   ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/shlex.py", line 317, in join
+    return ' '.join(quote(arg) for arg in split_command)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shlex.py", line 317, in <genexpr>
+    return ' '.join(quote(arg) for arg in split_command)
+                    ~~~~~^^^^^
+  File "/usr/lib/python3.14/shlex.py", line 326, in quote
+    raise TypeError(f"expected string object, got {type(s).__name__!r}")
+TypeError: expected string object, got 'int'

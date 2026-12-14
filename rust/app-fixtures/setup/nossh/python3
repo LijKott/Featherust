@@ -1,0 +1,26 @@
+#!/bin/sh
+# Setup fixture: the real python3 (next on PATH), except that when the case
+# sets WEIGHTLESS_ROOT and this starts weightless.py, the original runs from
+# that toolkit root (weightless.py and setup.py linked in for the run only),
+# the way the Rust port reads WEIGHTLESS_ROOT. Its HERE is then that root.
+self_dir=$(cd "$(dirname "$0")" && pwd)
+real=
+old_ifs=$IFS; IFS=:
+for d in $PATH; do
+  [ -n "$d" ] || continue
+  dd=$(cd "$d" 2>/dev/null && pwd) || continue
+  [ "$dd" = "$self_dir" ] && continue
+  if [ -x "$dd/python3" ]; then real=$dd/python3; break; fi
+done
+IFS=$old_ifs
+[ -n "$real" ] || { echo "fake python3: no real python3 on PATH" >&2; exit 127; }
+if [ -n "$WEIGHTLESS_ROOT" ] && [ "${1##*/}" = weightless.py ]; then
+  src=$(dirname "$1"); shift
+  root=$(cd "$WEIGHTLESS_ROOT" && pwd)
+  ln -s "$src/weightless.py" "$root/weightless.py"
+  ln -s "$src/setup.py" "$root/setup.py"
+  "$real" "$root/weightless.py" "$@"; rc=$?
+  rm -f "$root/weightless.py" "$root/setup.py"
+  exit $rc
+fi
+exec "$real" "$@"

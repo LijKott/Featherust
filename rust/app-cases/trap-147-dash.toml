@@ -1,4 +1,4 @@
 bin.name = "weightless"
-args = ["dash", "héllo wörld", "--once", "--json", "--interval", "0.001"]
+args = ["dash", ""]
 status.code = 2
 fs.sandbox = true

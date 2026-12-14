@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 237, in cmd_up
+    verify_vector(vector_path, None)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/scripts/lane.py", line 167, in verify_vector
+    got = sha256_file(path)
+  File "[REPO]/weightless/scripts/lane.py", line 74, in sha256_file
+    with open(path, "rb") as f:
+         ~~~~^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: 'home'

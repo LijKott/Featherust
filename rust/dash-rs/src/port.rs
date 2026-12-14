@@ -236,7 +236,7 @@ pub fn check_isolation(
     n: i64,
     gen_tokens: f64,
 ) -> Result<serde_json::Value, String> {
-    Ok(check_isolation_p(&val(&before), &val(&after), n, gen_tokens)?.to_value())
+    Ok(check_isolation_p(&val(&before), &val(&after), n, &P::Float(gen_tokens))?.to_value())
 }
 
 /// Port of `chat_completion` (`weightless/scripts/dash.py:834`).

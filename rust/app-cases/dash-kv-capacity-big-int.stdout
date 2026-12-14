@@ -1,0 +1,13 @@
+weightless dash — http://lane.test:8000/dash-kvbig · watching 0m · window 30s · [..]
+  lane  zai-org/GLM-4.5-Air-FP8 · ctx 128k
+
+  prefill     0.0 tok/s  now    0.0  peak    0.0  ▁
+  decode      0.0 tok/s  now    0.0  peak    0.0  ▁
+
+  requests   running 1  waiting 0  decode 0.0 tok/s/req
+  engine     busy 100%
+  kv cache   — used of 1000000000000000159374448147476112089437590976987136.0B tok    prefix hit —
+  ttft       p50 —  p90 —  mean —   lifetime — (incl. queue wait)
+
+  done 0  ()
+  tokens    prompt 0   gen 0   this dash: +0 prompt   +0 gen

@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/dash.py", line 951, in bench
+    require_isolation_metrics(sample(args.url, args.timeout))
+                              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/scripts/dash.py", line 1093, in sample
+    raise ValueError("endpoint returned no vLLM metrics")
+ValueError: endpoint returned no vLLM metrics
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/dash.py", line 1222, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/dash.py", line 1143, in main
+    return bench(args, err_c)
+  File "[REPO]/weightless/scripts/dash.py", line 989, in bench
+    save()
+    ~~~~^^
+  File "[REPO]/weightless/scripts/dash.py", line 946, in save
+    with open(args.out, "w") as f:
+         ~~~~^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'nodir/r.json'

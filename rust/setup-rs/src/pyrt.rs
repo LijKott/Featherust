@@ -62,6 +62,8 @@ impl PyExc {
                 | "TimeoutError"
                 | "ConnectionRefusedError"
                 | "FileExistsError"
+                | "shutil.SameFileError"
+                | "shutil.SpecialFileError"
         )
     }
     pub fn is_exception(&self) -> bool {
@@ -315,9 +317,93 @@ pub fn ljust(s: &str, width: usize) -> String {
 }
 
 /// `str.isdigit()` for the ASCII digits the prompts take.
+/// `str.isdigit()`: every char has Numeric_Type Decimal or Digit (Unicode 16, as
+/// CPython 3.14), e.g. '١' and '²' are digits.
 pub fn isdigit(s: &str) -> bool {
-    !s.is_empty() && s.chars().all(|c| c.is_ascii_digit())
+    !s.is_empty()
+        && s.chars().all(|c| {
+            decimal_value(c).is_some()
+                || DIGIT_ONLY
+                    .iter()
+                    .any(|&(a, b)| (a..=b).contains(&(c as u32)))
+        })
 }
+
+/// The value of a decimal digit (Numeric_Type=Decimal), as `int()` reads it.
+pub fn decimal_value(c: char) -> Option<u32> {
+    let u = c as u32;
+    let i = DECIMAL_ZEROS.partition_point(|&z| z <= u);
+    let zero = *DECIMAL_ZEROS.get(i.checked_sub(1)?)?;
+    (u - zero < 10).then_some(u - zero)
+}
+
+/// `int(s)` for a string that `str.isdigit()` accepted: `Ok(None)` when the value
+/// is beyond `u128` (only compared against small bounds), `Err` with Python's
+/// ValueError text otherwise.
+pub fn int_of_digits(s: &str) -> PyResult<Option<u128>> {
+    let t = strip(s);
+    let mut v: Option<u128> = Some(0);
+    let mut n = 0usize;
+    for c in t.chars() {
+        let Some(d) = decimal_value(c) else {
+            return Err(PyExc::value_error(format!(
+                "invalid literal for int() with base 10: {}",
+                pycompat::str_repr(s)
+            )));
+        };
+        n += 1;
+        v = v
+            .and_then(|x| x.checked_mul(10))
+            .and_then(|x| x.checked_add(u128::from(d)));
+    }
+    if n == 0 {
+        return Err(PyExc::value_error(format!(
+            "invalid literal for int() with base 10: {}",
+            pycompat::str_repr(s)
+        )));
+    }
+    if n > 4300 {
+        return Err(PyExc::value_error(format!(
+            "Exceeds the limit (4300 digits) for integer string conversion: value has {n} digits; use sys.set_int_max_str_digits() to increase the limit"
+        )));
+    }
+    Ok(v)
+}
+
+/// First code point of every run of ten decimal digits (Unicode 16).
+const DECIMAL_ZEROS: [u32; 76] = [
+    0x30, 0x660, 0x6F0, 0x7C0, 0x966, 0x9E6, 0xA66, 0xAE6, 0xB66, 0xBE6, 0xC66, 0xCE6, 0xD66,
+    0xDE6, 0xE50, 0xED0, 0xF20, 0x1040, 0x1090, 0x17E0, 0x1810, 0x1946, 0x19D0, 0x1A80, 0x1A90,
+    0x1B50, 0x1BB0, 0x1C40, 0x1C50, 0xA620, 0xA8D0, 0xA900, 0xA9D0, 0xA9F0, 0xAA50, 0xABF0, 0xFF10,
+    0x104A0, 0x10D30, 0x10D40, 0x11066, 0x110F0, 0x11136, 0x111D0, 0x112F0, 0x11450, 0x114D0,
+    0x11650, 0x116C0, 0x116D0, 0x116DA, 0x11730, 0x118E0, 0x11950, 0x11BF0, 0x11C50, 0x11D50,
+    0x11DA0, 0x11F50, 0x16130, 0x16A60, 0x16AC0, 0x16B50, 0x16D70, 0x1CCF0, 0x1D7CE, 0x1D7D8,
+    0x1D7E2, 0x1D7EC, 0x1D7F6, 0x1E140, 0x1E2F0, 0x1E4F0, 0x1E5F1, 0x1E950, 0x1FBF0,
+];
+
+/// Ranges of Numeric_Type=Digit code points (isdigit but not isdecimal).
+const DIGIT_ONLY: [(u32, u32); 20] = [
+    (0xB2, 0xB3),
+    (0xB9, 0xB9),
+    (0x1369, 0x1371),
+    (0x19DA, 0x19DA),
+    (0x2070, 0x2070),
+    (0x2074, 0x2079),
+    (0x2080, 0x2089),
+    (0x2460, 0x2468),
+    (0x2474, 0x247C),
+    (0x2488, 0x2490),
+    (0x24EA, 0x24EA),
+    (0x24F5, 0x24FD),
+    (0x24FF, 0x24FF),
+    (0x2776, 0x277E),
+    (0x2780, 0x2788),
+    (0x278A, 0x2792),
+    (0x10A40, 0x10A43),
+    (0x10E60, 0x10E68),
+    (0x11052, 0x1105A),
+    (0x1F100, 0x1F10A),
+];
 
 /// Universal newlines, as `text=True` pipes decode child output.
 pub fn universal_newlines(b: &[u8]) -> String {
@@ -422,15 +508,43 @@ pub fn expanduser(path: &str) -> String {
     if s.is_empty() { "/".into() } else { s }
 }
 
-/// `open(p).read()` in text mode (universal newlines).
+/// `bytes.decode("utf-8")` (strict) with the exact `UnicodeDecodeError` text.
+pub fn decode_utf8(bytes: Vec<u8>) -> PyResult<String> {
+    String::from_utf8(bytes).map_err(|e| {
+        let err = e.utf8_error();
+        PyExc::new("UnicodeDecodeError", utf8_error_text(e.as_bytes(), &err))
+    })
+}
+
+/// `str(UnicodeDecodeError)` of the UTF-8 codec for `err` in `bytes`.
+pub fn utf8_error_text(bytes: &[u8], err: &std::str::Utf8Error) -> String {
+    let pos = err.valid_up_to();
+    let b = bytes[pos];
+    let (end, reason) = match err.error_len() {
+        Some(n) if matches!(b, 0xC2..=0xF4) => (pos + n, "invalid continuation byte"),
+        Some(n) => (pos + n, "invalid start byte"),
+        None => (bytes.len(), "unexpected end of data"),
+    };
+    if end - pos == 1 {
+        format!("'utf-8' codec can't decode byte 0x{b:02x} in position {pos}: {reason}")
+    } else {
+        format!(
+            "'utf-8' codec can't decode bytes in position {pos}-{}: {reason}",
+            end - 1
+        )
+    }
+}
+
+/// The frame `f.read()` adds when the text decoder fails.
+pub const CODECS_FRAME: &str = "  File \"<frozen codecs>\", line 325, in decode\n";
+
+/// `open(p).read()` in text mode (universal newlines). A decode failure carries
+/// the `<frozen codecs>` frame Python prints for it.
 pub fn read_text(p: &str) -> PyResult<String> {
     match std::fs::read(p) {
-        Ok(b) => match String::from_utf8(b) {
+        Ok(b) => match decode_utf8(b) {
             Ok(s) => Ok(s.replace("\r\n", "\n").replace('\r', "\n")),
-            Err(_) => Err(PyExc::new(
-                "UnicodeDecodeError",
-                "'utf-8' codec can't decode bytes",
-            )),
+            Err(e) => Err(e.frame(CODECS_FRAME)),
         },
         Err(e) => Err(os_error(&e, Some(p))),
     }
@@ -449,27 +563,104 @@ pub fn makedirs(p: &str) -> PyResult<()> {
     std::fs::create_dir_all(p).map_err(|e| os_error(&e, Some(p)))
 }
 
-/// `shutil.copy(src, dst)`
+/// `shutil.copy(src, dst)`: a directory destination receives `basename(src)`;
+/// `SameFileError`, named-pipe refusal, and errors that name the file that
+/// failed (source on open, destination on create/write/chmod).
 pub fn copy(src: &str, dst: &str) -> PyResult<()> {
-    std::fs::copy(src, dst)
-        .map(|_| ())
-        .map_err(|e| os_error(&e, Some(src)))
+    use std::os::unix::fs::{FileTypeExt, MetadataExt, PermissionsExt};
+    let mut dst = dst.to_string();
+    if std::fs::metadata(&dst).is_ok_and(|m| m.is_dir()) {
+        dst = join(&dst, &basename(src));
+    }
+    // _samefile: os.path.samefile, OSError counts as "not the same".
+    if let (Ok(a), Ok(b)) = (std::fs::metadata(src), std::fs::metadata(&dst))
+        && a.dev() == b.dev()
+        && a.ino() == b.ino()
+    {
+        return Err(PyExc::new(
+            "shutil.SameFileError",
+            format!(
+                "{} and {} are the same file",
+                pycompat::str_repr(src),
+                pycompat::str_repr(&dst)
+            ),
+        ));
+    }
+    for f in [src, dst.as_str()] {
+        if std::fs::metadata(f).is_ok_and(|m| m.file_type().is_fifo()) {
+            return Err(PyExc::new(
+                "shutil.SpecialFileError",
+                format!("`{f}` is a named pipe"),
+            ));
+        }
+    }
+    let mut fsrc = std::fs::File::open(src).map_err(|e| os_error(&e, Some(src)))?;
+    let mut fdst = match std::fs::File::create(&dst) {
+        Ok(f) => f,
+        Err(e) if e.raw_os_error() == Some(21) && !exists(&dst) => {
+            return Err(PyExc::new(
+                "FileNotFoundError",
+                format!("Directory does not exist: {dst}"),
+            ));
+        }
+        Err(e) => return Err(os_error(&e, Some(&dst))),
+    };
+    let mut buf = Vec::new();
+    fsrc.read_to_end(&mut buf)
+        .map_err(|e| os_error(&e, Some(src)))?;
+    fdst.write_all(&buf).map_err(|e| os_error(&e, Some(&dst)))?;
+    drop(fdst);
+    let mode = std::fs::metadata(src)
+        .map_err(|e| os_error(&e, Some(src)))?
+        .permissions()
+        .mode()
+        & 0o7777;
+    std::fs::set_permissions(&dst, std::fs::Permissions::from_mode(mode))
+        .map_err(|e| os_error(&e, Some(&dst)))
 }
 
-/// `shutil.which(name)`
+/// `shutil.which(name)`: a name with a directory is checked as given; PATH unset
+/// falls back to `confstr("CS_PATH")`, an empty PATH finds nothing, an empty
+/// entry means the current directory; a hit exists, is executable and is not a
+/// directory.
 pub fn which(name: &str) -> Option<String> {
-    let path = std::env::var("PATH").unwrap_or_else(|_| "/bin:/usr/bin".into());
-    for dir in path.split(':') {
-        let cand = join(dir, name);
-        if let Ok(m) = std::fs::metadata(&cand)
-            && m.is_file()
-            && rustix::fs::access(Path::new(&cand), rustix::fs::Access::EXEC_OK).is_ok()
-        {
+    let check = |cand: &str| {
+        std::fs::metadata(cand).is_ok_and(|m| !m.is_dir())
+            && rustix::fs::access(Path::new(cand), rustix::fs::Access::EXEC_OK).is_ok()
+    };
+    let dir = dirname(name);
+    let base = basename(name);
+    let dirs: Vec<String> = if !dir.is_empty() {
+        vec![dir]
+    } else {
+        let path = match std::env::var_os("PATH") {
+            Some(p) => p.to_string_lossy().into_owned(),
+            None => CS_PATH.to_string(),
+        };
+        if path.is_empty() {
+            return None;
+        }
+        path.split(':').map(str::to_string).collect()
+    };
+    let mut seen: Vec<&str> = Vec::new();
+    for d in &dirs {
+        if seen.contains(&d.as_str()) {
+            continue;
+        }
+        seen.push(d);
+        let cand = join(d, &base);
+        if check(&cand) {
             return Some(cand);
         }
     }
     None
 }
+
+/// `os.confstr("CS_PATH")`.
+#[cfg(target_os = "macos")]
+const CS_PATH: &str = "/usr/bin:/bin:/usr/sbin:/sbin";
+#[cfg(not(target_os = "macos"))]
+const CS_PATH: &str = "/bin:/usr/bin";
 
 pub fn env(name: &str) -> Option<String> {
     std::env::var_os(name).map(|v| v.to_string_lossy().into_owned())
@@ -491,6 +682,30 @@ fn spawn_error(e: &std::io::Error, argv: &[String]) -> PyExc {
     os_error(e, Some(&argv[0]))
 }
 
+/// The stdlib file the frames below name (CPython 3.14 as the cases were
+/// recorded; the original's traceback prints its interpreter's own path).
+pub const SUBPROCESS_PY: &str = "/usr/lib/python3.14/subprocess.py";
+
+/// A failed exec raised from `Popen(...)` inside `subprocess.<api>` (`call` or
+/// `run`), with the frames CPython 3.14 prints for it.
+fn popen_error(e: &std::io::Error, argv: &[String], api: &str) -> PyExc {
+    let (line, var) = if api == "call" {
+        (396, "p")
+    } else {
+        (555, "process")
+    };
+    spawn_error(e, argv)
+        .frame(format!(
+            "  File \"{SUBPROCESS_PY}\", line 1990, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\n"
+        ))
+        .frame(format!(
+            "  File \"{SUBPROCESS_PY}\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+        ))
+        .frame(format!(
+            "  File \"{SUBPROCESS_PY}\", line {line}, in {api}\n    with Popen(*popenargs, **kwargs) as {var}:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"
+        ))
+}
+
 fn returncode(st: std::process::ExitStatus) -> i32 {
     use std::os::unix::process::ExitStatusExt;
     match st.code() {
@@ -501,7 +716,9 @@ fn returncode(st: std::process::ExitStatus) -> i32 {
 
 /// `subprocess.call(argv)`
 pub fn call(argv: &[String]) -> PyResult<i32> {
-    let st = command(argv).status().map_err(|e| spawn_error(&e, argv))?;
+    let st = command(argv)
+        .status()
+        .map_err(|e| popen_error(&e, argv, "call"))?;
     Ok(returncode(st))
 }
 
@@ -511,7 +728,7 @@ pub fn run_input(argv: &[String], input: Option<&str>) -> PyResult<i32> {
     if input.is_some() {
         c.stdin(Stdio::piped());
     }
-    let mut child = c.spawn().map_err(|e| spawn_error(&e, argv))?;
+    let mut child = c.spawn().map_err(|e| popen_error(&e, argv, "run"))?;
     if let Some(data) = input
         && let Some(mut si) = child.stdin.take()
     {
@@ -544,7 +761,7 @@ pub fn run_capture(
             c.env(k, v);
         }
     }
-    let mut child = c.spawn().map_err(|e| spawn_error(&e, argv))?;
+    let mut child = c.spawn().map_err(|e| popen_error(&e, argv, "run"))?;
     let mut so = child.stdout.take();
     let mut se = child.stderr.take();
     let t_out = std::thread::spawn(move || {
@@ -582,11 +799,35 @@ pub fn run_capture(
     };
     let out = t_out.join().unwrap_or_default();
     let err = t_err.join().unwrap_or_default();
+    // text=True: communicate() decodes strictly, stdout before stderr.
+    let stdout = text_mode(out, "stdout", 2194)?;
+    let stderr = text_mode(err, "stderr", 2198)?;
     Ok(Some(Completed {
         returncode: returncode(status),
-        stdout: universal_newlines(&out),
-        stderr: universal_newlines(&err),
+        stdout,
+        stderr,
     }))
+}
+
+/// `Popen._translate_newlines` of one captured stream, raising like
+/// `subprocess.run(..., text=True)` does on bytes that are not UTF-8.
+fn text_mode(b: Vec<u8>, stream: &str, line: u32) -> PyResult<String> {
+    match decode_utf8(b) {
+        Ok(s) => Ok(s.replace("\r\n", "\n").replace('\r', "\n")),
+        Err(e) => Err(e
+            .frame(format!(
+                "  File \"{SUBPROCESS_PY}\", line 1099, in _translate_newlines\n    data = data.decode(encoding, errors)\n"
+            ))
+            .frame(format!(
+                "  File \"{SUBPROCESS_PY}\", line {line}, in _communicate\n    {stream} = self._translate_newlines({stream},\n                                      self.{stream}.encoding,\n                                      self.{stream}.errors)\n"
+            ))
+            .frame(format!(
+                "  File \"{SUBPROCESS_PY}\", line 1221, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+            ))
+            .frame(format!(
+                "  File \"{SUBPROCESS_PY}\", line 557, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n"
+            ))),
+    }
 }
 
 /// `subprocess.run(argv, capture_output=True, text=True)`
@@ -605,6 +846,68 @@ pub fn sv(items: &[&str]) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn utf8_errors_read_like_python() {
+        // Expected texts: str(UnicodeDecodeError) from CPython 3.14.
+        let cases: [(&[u8], &str); 8] = [
+            (
+                b"a\xff",
+                "can't decode byte 0xff in position 1: invalid start byte",
+            ),
+            (
+                b"\xe2\x82",
+                "can't decode bytes in position 0-1: unexpected end of data",
+            ),
+            (
+                b"\xe2\x82(",
+                "can't decode bytes in position 0-1: invalid continuation byte",
+            ),
+            (
+                b"\xed\xa0\x80",
+                "can't decode byte 0xed in position 0: invalid continuation byte",
+            ),
+            (
+                b"ab\xc0\xaf",
+                "can't decode byte 0xc0 in position 2: invalid start byte",
+            ),
+            (
+                b"\xf4\x90\x80\x80",
+                "can't decode byte 0xf4 in position 0: invalid continuation byte",
+            ),
+            (
+                b"\xf0\x9f\x98",
+                "can't decode bytes in position 0-2: unexpected end of data",
+            ),
+            (
+                b"x\xe2",
+                "can't decode byte 0xe2 in position 1: unexpected end of data",
+            ),
+        ];
+        for (bytes, want) in cases {
+            let Err(e) = decode_utf8(bytes.to_vec()) else {
+                panic!("{bytes:?} must fail")
+            };
+            assert_eq!(e.text(), format!("'utf-8' codec {want}"));
+        }
+    }
+
+    #[test]
+    fn digits_like_python() {
+        assert!(isdigit("123") && isdigit("١") && isdigit("²") && isdigit("①"));
+        assert!(!isdigit("") && !isdigit("1_0") && !isdigit("½") && !isdigit(" 1"));
+        assert_eq!(int_of_digits("٤").ok().flatten(), Some(4));
+        assert_eq!(int_of_digits("1١").ok().flatten(), Some(11));
+        let Err(e) = int_of_digits("²") else {
+            panic!("int('²') must fail")
+        };
+        assert_eq!(e.text(), "invalid literal for int() with base 10: '²'");
+        let Err(e) = int_of_digits(&"1".repeat(4400)) else {
+            panic!("over the digit limit")
+        };
+        assert!(e.text().contains("value has 4400 digits"));
+        assert_eq!(int_of_digits(&"9".repeat(60)).ok(), Some(None));
+    }
 
     #[test]
     fn splitlines_like_python() {

@@ -1,0 +1,13 @@
+weightless dash — http://lane.test:8000/dash-arabic · watching 0m · window 30s · [..]
+
+  prefill     0.0 tok/s  now    0.0  peak    0.0  ▁
+  decode      0.0 tok/s  now    0.0  peak    0.0  ▁
+
+  requests   running 1  waiting 0  decode 0.0 tok/s/req
+  engine     busy 100%
+  kv cache   — used    prefix hit —
+  ttft       p50 —  p90 —  mean —   lifetime — (incl. queue wait)
+  spec dec   accept 0%   acc.len 1.00   draft 0.0 → accepted 0.0 tok/s   per-pos 30 50 20
+
+  done 0  ()
+  tokens    prompt 0   gen 0   this dash: +0 prompt   +0 gen

@@ -1,8 +1,0 @@
-bin.name = "weightless"
-args = ["lane", "héllo wörld", "x00byte-dual-spark"]
-env.add.FAKE_CHECK_FAIL = "1"
-env.add.HOME = "home"
-env.add.PATH = "rust/app-fixtures/lane/bin:/usr/bin:/bin"
-status.code = 2
-fs.sandbox = true
-fs.base = "trap-222-lane.in"

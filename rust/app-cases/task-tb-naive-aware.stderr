@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/task.py", line 139, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/task.py", line 133, in main
+    print(f"  {fmt_row(s)}")
+               ~~~~~~~^^^
+  File "[REPO]/weightless/scripts/task.py", line 89, in fmt_row
+    dur = (s["last"] - s["first"]) if s["first"] and s["last"] else None
+           ~~~~~~~~~~^~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes

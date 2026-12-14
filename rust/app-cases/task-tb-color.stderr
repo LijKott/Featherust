@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/scripts/task.py"[0m, line [35m139[0m, in [35m<module>[0m
+    sys.exit([31mmain[0m[1;31m()[0m)
+             [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/scripts/task.py"[0m, line [35m133[0m, in [35mmain[0m
+    print(f"  {[31mfmt_row[0m[1;31m(s)[0m}")
+               [31m~~~~~~~[0m[1;31m^^^[0m
+  File [35m"[REPO]/weightless/scripts/task.py"[0m, line [35m95[0m, in [35mfmt_row[0m
+    f"context  {[31mhuman[0m[1;31m(s['ctx'])[0m} tok ({s['ctx'] / CTX_WINDOW * 100:.0f}% of {human(CTX_WINDOW)})",
+                [31m~~~~~[0m[1;31m^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/scripts/task.py"[0m, line [35m32[0m, in [35mhuman[0m
+    a = abs(n)
+[1;35mTypeError[0m: [35mbad operand type for abs(): 'str'[0m

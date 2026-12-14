@@ -1,0 +1,4 @@
+vllm:num_requests_running 1
+vllm:spec_decode_num_accepted_tokens_per_pos_total{position="99999999999999999999999999999999999999999999"} 5
+vllm:spec_decode_num_accepted_tokens_per_pos_total{position="7"} 1
+vllm:spec_decode_num_draft_tokens_total 20

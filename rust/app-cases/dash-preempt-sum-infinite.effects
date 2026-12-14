@@ -1,0 +1,4 @@
+http GET http://lane.test:8000/dash-preinf/metrics
+http GET http://lane.test:8000/dash-preinf/metrics
+http GET http://lane.test:8000/dash-preinf/v1/models
+http GET http://lane.test:8000/dash-preinf/version

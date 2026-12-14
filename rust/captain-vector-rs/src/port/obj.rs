@@ -3,15 +3,28 @@
 //! with Python's truthiness, `str`/`repr`, `==`, `<`, indexing, `int()`/`float()`
 //! parsing, `format()` and the builtins `sum`/`min`/`max`.
 
+pub use num_bigint::BigInt;
+use num_traits::{FromPrimitive, Signed, ToPrimitive, Zero};
 use pycompat::fmt as pyfmt;
 use pycompat::json::PyJson;
+use pycompat::traceback::{self as tb, Site};
 use serde_json::{Map, Value, json};
 
-/// A Python exception: class name and message.
+/// A Python exception: class name, message, and the traceback frames it has passed
+/// through (innermost first, in `pycompat::traceback`'s encoding; empty for none).
 #[derive(Clone, Debug, PartialEq)]
 pub struct PyErr {
     pub kind: &'static str,
     pub msg: String,
+    pub tb: String,
+}
+
+/// `captain_vector.py` as `weightless.py` execs it (`os.path.join(HERE, ...)`).
+pub fn cv_file() -> String {
+    pycompat::root()
+        .join("tools/captain-vector/captain_vector.py")
+        .to_string_lossy()
+        .into_owned()
 }
 
 impl PyErr {
@@ -19,6 +32,7 @@ impl PyErr {
         PyErr {
             kind,
             msg: msg.into(),
+            tb: String::new(),
         }
     }
     pub fn value(msg: impl Into<String>) -> Self {
@@ -48,6 +62,26 @@ impl PyErr {
     pub fn render(&self) -> String {
         format!("{}: {}", self.kind, self.msg)
     }
+    /// The error with its frames, as `pycompat::traceback::report` takes it.
+    pub fn full(&self) -> String {
+        format!("{}{}", self.render(), self.tb)
+    }
+    /// The exception passes out through the frame `func` of `file` at `site`.
+    pub fn at_file(mut self, file: &str, func: &str, site: Site) -> Self {
+        let head = self.render();
+        let all = tb::at(self.full(), file, func, site);
+        self.tb = all[head.len()..].to_string();
+        self
+    }
+    /// The exception passes out through the captain_vector.py function `func` at `site`.
+    pub fn at(self, func: &str, site: Site) -> Self {
+        self.at_file(&cv_file(), func, site)
+    }
+}
+
+/// `|e| e.at(func, site)` for `map_err`.
+pub fn frame(func: &'static str, site: Site) -> impl FnOnce(PyErr) -> PyErr {
+    move |e| e.at(func, site)
 }
 
 /// Python's `OSError` for a failed `open()`/read/write on `path`.
@@ -80,7 +114,7 @@ pub fn os_error(e: &std::io::Error, path: &str) -> PyErr {
 pub enum Obj {
     None,
     Bool(bool),
-    Int(i128),
+    Int(BigInt),
     Float(f64),
     Str(String),
     List(Vec<Obj>),
@@ -127,7 +161,7 @@ impl Obj {
         match self {
             Obj::None => false,
             Obj::Bool(b) => *b,
-            Obj::Int(i) => *i != 0,
+            Obj::Int(i) => !i.is_zero(),
             Obj::Float(f) => *f != 0.0,
             Obj::Str(x) => !x.is_empty(),
             Obj::List(x) | Obj::Tuple(x) => !x.is_empty(),
@@ -169,8 +203,8 @@ impl Obj {
 
     fn num(&self) -> Option<Num> {
         match self {
-            Obj::Bool(b) => Some(Num::I(i128::from(*b))),
-            Obj::Int(i) => Some(Num::I(*i)),
+            Obj::Bool(b) => Some(Num::I(BigInt::from(u8::from(*b)))),
+            Obj::Int(i) => Some(Num::I(i.clone())),
             Obj::Float(f) => Some(Num::F(*f)),
             _ => None,
         }
@@ -213,7 +247,7 @@ impl Obj {
                         key.type_name()
                     )));
                 };
-                index(items.len(), i)
+                index(items.len(), &i)?
                     .map(|i| items[i].clone())
                     .ok_or_else(|| PyErr::new("IndexError", format!("{what} index out of range")))
             }
@@ -225,7 +259,7 @@ impl Obj {
                     )));
                 };
                 let chars: Vec<char> = x.chars().collect();
-                index(chars.len(), i)
+                index(chars.len(), &i)?
                     .map(|i| Obj::Str(chars[i].to_string()))
                     .ok_or_else(|| PyErr::new("IndexError", "string index out of range"))
             }
@@ -348,8 +382,8 @@ impl Obj {
         match self {
             Obj::Float(f) => pyfmt::try_format(spec, *f).map_err(PyErr::value),
             Obj::Bool(_) if spec.is_empty() => Ok(self.str()),
-            Obj::Bool(b) => fmt_int(spec, i128::from(*b)),
-            Obj::Int(i) => fmt_int(spec, *i),
+            Obj::Bool(b) => fmt_int(spec, &BigInt::from(u8::from(*b))),
+            Obj::Int(i) => fmt_int(spec, i),
             Obj::Str(x) => pycompat_format_str(spec, x),
             _ if spec.is_empty() => Ok(self.str()),
             _ => Err(PyErr::type_(format!(
@@ -363,7 +397,7 @@ impl Obj {
     pub fn to_float(&self) -> R<f64> {
         match self {
             Obj::Bool(b) => Ok(f64::from(u8::from(*b))),
-            Obj::Int(i) => Ok(*i as f64),
+            Obj::Int(i) => int_to_float(i),
             Obj::Float(f) => Ok(*f),
             Obj::Str(x) => parse_float(x),
             _ => Err(PyErr::type_(format!(
@@ -374,16 +408,16 @@ impl Obj {
     }
 
     /// Python `int(self)`.
-    pub fn to_int(&self) -> R<i128> {
+    pub fn to_int(&self) -> R<BigInt> {
         match self {
-            Obj::Bool(b) => Ok(i128::from(*b)),
-            Obj::Int(i) => Ok(*i),
+            Obj::Bool(b) => Ok(BigInt::from(u8::from(*b))),
+            Obj::Int(i) => Ok(i.clone()),
             Obj::Float(f) if f.is_nan() => Err(PyErr::value("cannot convert float NaN to integer")),
             Obj::Float(f) if f.is_infinite() => Err(PyErr::new(
                 "OverflowError",
                 "cannot convert float infinity to integer",
             )),
-            Obj::Float(f) => Ok(f.trunc() as i128),
+            Obj::Float(f) => Ok(BigInt::from_f64(f.trunc()).unwrap_or_default()),
             Obj::Str(x) => parse_int(x),
             _ => Err(PyErr::type_(format!(
                 "int() argument must be a string, a bytes-like object or a real number, not '{}'",
@@ -413,7 +447,10 @@ impl Obj {
         Ok(match self {
             Obj::None => PyJson::Null,
             Obj::Bool(b) => PyJson::Bool(*b),
-            Obj::Int(i) => PyJson::Int(*i),
+            Obj::Int(i) => match i.to_i128() {
+                Some(v) => PyJson::Int(v),
+                None => PyJson::BigInt(i.to_string()),
+            },
             Obj::Float(f) => PyJson::Float(*f),
             Obj::Str(x) => PyJson::Str(x.clone()),
             Obj::List(items) | Obj::Tuple(items) => {
@@ -453,9 +490,9 @@ impl Obj {
         match self {
             Obj::None => Value::Null,
             Obj::Bool(b) => Value::Bool(*b),
-            Obj::Int(i) => match i64::try_from(*i) {
-                Ok(v) => json!(v),
-                Err(_) => json!({"$int": i.to_string()}),
+            Obj::Int(i) => match i.to_i64() {
+                Some(v) => json!(v),
+                None => json!({"$int": i.to_string()}),
             },
             Obj::Float(f) => float_value(*f),
             Obj::Str(x) => Value::String(x.clone()),
@@ -492,8 +529,8 @@ impl Obj {
             Value::Null => Obj::None,
             Value::Bool(b) => Obj::Bool(*b),
             Value::Number(n) => match (n.as_i64(), n.as_u64()) {
-                (Some(i), _) => Obj::Int(i128::from(i)),
-                (_, Some(u)) => Obj::Int(i128::from(u)),
+                (Some(i), _) => Obj::Int(BigInt::from(i)),
+                (_, Some(u)) => Obj::Int(BigInt::from(u)),
                 _ => Obj::Float(n.as_f64().unwrap_or(f64::NAN)),
             },
             Value::String(x) => Obj::Str(x.clone()),
@@ -522,7 +559,7 @@ impl Obj {
                         }
                         "$int" => {
                             let text = inner.as_str().unwrap_or("0");
-                            return match text.parse::<i128>() {
+                            return match text.parse::<BigInt>() {
                                 Ok(i) => Obj::Int(i),
                                 Err(_) => Obj::Other("int".into(), true),
                             };
@@ -580,12 +617,124 @@ fn pycompat_format_str(spec: &str, x: &str) -> R<String> {
     }
 }
 
-fn fmt_int(spec: &str, i: i128) -> R<String> {
-    match i64::try_from(i) {
-        Ok(v) => pyfmt::try_format_int(spec, v).map_err(PyErr::value),
-        Err(_) if spec.is_empty() => Ok(i.to_string()),
-        Err(_) => pyfmt::try_format(spec, i as f64).map_err(PyErr::value),
+fn fmt_int(spec: &str, i: &BigInt) -> R<String> {
+    match i.to_i64() {
+        Some(v) => pyfmt::try_format_int(spec, v).map_err(PyErr::value),
+        None => fmt_bigint(spec, i),
     }
+}
+
+/// `int(x)` to `float` (`OverflowError` beyond the float range).
+pub fn int_to_float(i: &BigInt) -> R<f64> {
+    match i.to_f64() {
+        Some(f) if f.is_finite() => Ok(f),
+        _ => Err(PyErr::new(
+            "OverflowError",
+            "int too large to convert to float",
+        )),
+    }
+}
+
+/// `format(i, spec)` for an int outside the `i64` range (CPython's
+/// `format_long_internal`).
+fn fmt_bigint(spec: &str, i: &BigInt) -> R<String> {
+    let s = pyfmt::parse_spec(spec).map_err(PyErr::value)?;
+    match s.typ {
+        Some('e' | 'E' | 'f' | 'F' | 'g' | 'G' | '%') => {
+            return pyfmt::try_format(spec, int_to_float(i)?).map_err(PyErr::value);
+        }
+        Some('n' | 'd' | 'b' | 'o' | 'x' | 'X' | 'c') | None => {}
+        Some(t) => {
+            return Err(PyErr::value(format!(
+                "Unknown format code '{t}' for object of type 'int'"
+            )));
+        }
+    }
+    if s.precision.is_some() {
+        return Err(PyErr::value(
+            "Precision not allowed in integer format specifier",
+        ));
+    }
+    let t = s.typ.unwrap_or('d');
+    if s.grouping == Some(',') && t != 'd' {
+        return Err(PyErr::value(format!("Cannot specify ',' with '{t}'.")));
+    }
+    if t == 'c' {
+        if s.sign.is_some() {
+            return Err(PyErr::value(
+                "Sign not allowed with integer format specifier 'c'",
+            ));
+        }
+        return Err(PyErr::new("OverflowError", "%c arg not in range(0x110000)"));
+    }
+    let mag = i.abs();
+    let (digits, prefix, glen) = match t {
+        'b' => (mag.to_str_radix(2), "0b", 4),
+        'o' => (mag.to_str_radix(8), "0o", 4),
+        'x' => (mag.to_str_radix(16), "0x", 4),
+        'X' => (mag.to_str_radix(16).to_uppercase(), "0X", 4),
+        _ => (mag.to_string(), "", 3),
+    };
+    let prefix = if s.alternate { prefix } else { "" };
+    let sign = if i.is_negative() {
+        "-"
+    } else {
+        match s.sign {
+            Some('+') => "+",
+            Some(' ') => " ",
+            _ => "",
+        }
+    };
+    let width = s.width.unwrap_or(0);
+    let group = |d: &str, min: usize| -> String {
+        let Some(sep) = s.grouping else {
+            return d.to_string();
+        };
+        let mut chars: Vec<char> = d.chars().collect();
+        // zero padding inside the grouping (the `0` flag with `=` alignment)
+        loop {
+            let n = chars.len();
+            let len = n + (n.max(1) - 1) / glen;
+            if len >= min {
+                break;
+            }
+            chars.insert(0, '0');
+        }
+        let mut out: Vec<char> = Vec::new();
+        for (k, c) in chars.iter().rev().enumerate() {
+            if k > 0 && k % glen == 0 {
+                out.push(sep);
+            }
+            out.push(*c);
+        }
+        out.reverse();
+        let text: String = out.into_iter().collect();
+        if text.chars().count() > min && text.starts_with(sep) {
+            text[sep.len_utf8()..].to_string()
+        } else {
+            text
+        }
+    };
+    let zero_pad = s.align == Some('=') && s.fill == '0' && s.grouping.is_some();
+    let lead = sign.len() + prefix.len();
+    let body = if zero_pad {
+        group(&digits, width.saturating_sub(lead))
+    } else {
+        group(&digits, 0)
+    };
+    let text_len = lead + body.chars().count();
+    let pad = width.saturating_sub(text_len);
+    let fill = |k: usize| -> String { std::iter::repeat_n(s.fill, k).collect() };
+    Ok(match s.align.unwrap_or('>') {
+        '<' => format!("{sign}{prefix}{body}{}", fill(pad)),
+        '^' => format!(
+            "{}{sign}{prefix}{body}{}",
+            fill(pad / 2),
+            fill(pad - pad / 2)
+        ),
+        '=' => format!("{sign}{prefix}{}{body}", fill(pad)),
+        _ => format!("{}{sign}{prefix}{body}", fill(pad)),
+    })
 }
 
 pub fn float_value(f: f64) -> Value {
@@ -612,19 +761,28 @@ fn join_repr(items: &[Obj]) -> String {
     items.iter().map(Obj::repr).collect::<Vec<_>>().join(", ")
 }
 
-fn index(len: usize, i: i128) -> Option<usize> {
+/// The position `i` in a sequence of `len` items (`IndexError` for an int that does
+/// not fit a `Py_ssize_t`).
+fn index(len: usize, i: &BigInt) -> R<Option<usize>> {
+    let Some(i) = i.to_i64() else {
+        return Err(PyErr::new(
+            "IndexError",
+            "cannot fit 'int' into an index-sized integer",
+        ));
+    };
     let len = len as i128;
+    let i = i128::from(i);
     let i = if i < 0 { i + len } else { i };
-    (0..len).contains(&i).then_some(i as usize)
+    Ok((0..len).contains(&i).then_some(i as usize))
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 enum Num {
-    I(i128),
+    I(BigInt),
     F(f64),
 }
 
-fn int_float_cmp(i: i128, f: f64) -> Option<std::cmp::Ordering> {
+fn int_float_cmp(i: &BigInt, f: f64) -> Option<std::cmp::Ordering> {
     if f.is_nan() {
         return None;
     }
@@ -636,14 +794,7 @@ fn int_float_cmp(i: i128, f: f64) -> Option<std::cmp::Ordering> {
         });
     }
     let t = f.trunc();
-    // |i| < 2**127, so a float beyond that range decides by sign.
-    if t >= 1.7e38 {
-        return Some(std::cmp::Ordering::Less);
-    }
-    if t <= -1.7e38 {
-        return Some(std::cmp::Ordering::Greater);
-    }
-    let ti = t as i128;
+    let ti = BigInt::from_f64(t)?;
     Some(i.cmp(&ti).then(if f > t {
         std::cmp::Ordering::Less
     } else if f < t {
@@ -653,19 +804,19 @@ fn int_float_cmp(i: i128, f: f64) -> Option<std::cmp::Ordering> {
     }))
 }
 
-fn num_cmp(a: Num, b: Num) -> Option<std::cmp::Ordering> {
+fn num_cmp(a: &Num, b: &Num) -> Option<std::cmp::Ordering> {
     match (a, b) {
-        (Num::I(x), Num::I(y)) => Some(x.cmp(&y)),
-        (Num::F(x), Num::F(y)) => x.partial_cmp(&y),
-        (Num::I(x), Num::F(y)) => int_float_cmp(x, y),
-        (Num::F(x), Num::I(y)) => int_float_cmp(y, x).map(std::cmp::Ordering::reverse),
+        (Num::I(x), Num::I(y)) => Some(x.cmp(y)),
+        (Num::F(x), Num::F(y)) => x.partial_cmp(y),
+        (Num::I(x), Num::F(y)) => int_float_cmp(x, *y),
+        (Num::F(x), Num::I(y)) => int_float_cmp(y, *x).map(std::cmp::Ordering::reverse),
     }
 }
 
 /// Python `a == b`.
 pub fn py_eq(a: &Obj, b: &Obj) -> bool {
     if let (Some(x), Some(y)) = (a.num(), b.num()) {
-        return num_cmp(x, y) == Some(std::cmp::Ordering::Equal);
+        return num_cmp(&x, &y) == Some(std::cmp::Ordering::Equal);
     }
     match (a, b) {
         (Obj::None, Obj::None) => true,
@@ -685,7 +836,7 @@ pub fn py_eq(a: &Obj, b: &Obj) -> bool {
 /// Python `a > b` where `b` is a number.
 pub fn py_gt(a: &Obj, b: &Obj) -> R<bool> {
     match (a.num(), b.num()) {
-        (Some(x), Some(y)) => Ok(num_cmp(x, y) == Some(std::cmp::Ordering::Greater)),
+        (Some(x), Some(y)) => Ok(num_cmp(&x, &y) == Some(std::cmp::Ordering::Greater)),
         _ => Err(PyErr::type_(format!(
             "'>' not supported between instances of '{}' and '{}'",
             a.type_name(),
@@ -697,18 +848,13 @@ pub fn py_gt(a: &Obj, b: &Obj) -> R<bool> {
 /// Python `a * b`.
 pub fn py_mul(a: &Obj, b: &Obj) -> R<Obj> {
     match (a.num(), b.num()) {
-        (Some(Num::I(x)), Some(Num::I(y))) => {
-            return x
-                .checked_mul(y)
-                .map(Obj::Int)
-                .ok_or_else(|| PyErr::new("OverflowError", "int too large"));
-        }
+        (Some(Num::I(x)), Some(Num::I(y))) => return Ok(Obj::Int(x * y)),
         (Some(x), Some(y)) => {
             let f = |n: Num| match n {
-                Num::I(i) => i as f64,
-                Num::F(v) => v,
+                Num::I(i) => int_to_float(&i),
+                Num::F(v) => Ok(v),
             };
-            return Ok(Obj::Float(f(x) * f(y)));
+            return Ok(Obj::Float(f(x)? * f(y)?));
         }
         _ => {}
     }
@@ -716,7 +862,11 @@ pub fn py_mul(a: &Obj, b: &Obj) -> R<Obj> {
         let Some(Num::I(times)) = n.num().filter(|_| !matches!(n, Obj::Float(_))) else {
             return None;
         };
-        let times = usize::try_from(times.max(0)).ok()?;
+        let times = if times.is_negative() {
+            0
+        } else {
+            times.to_usize()?
+        };
         Some(match seq {
             Obj::Str(x) => Obj::Str(x.repeat(times)),
             Obj::List(x) => Obj::List(x.iter().cloned().cycle().take(x.len() * times).collect()),
@@ -790,13 +940,13 @@ pub fn fsum(xs: impl IntoIterator<Item = f64>) -> f64 {
 
 /// `sum(gen)` with Python's int/float/other paths, consuming lazily.
 pub fn py_sum_lazy(items: impl Iterator<Item = R<Obj>>) -> R<Obj> {
-    let mut acc_i: i128 = 0;
+    let mut acc_i = BigInt::zero();
     let mut rest = items;
     let first_float = loop {
         match rest.next().transpose()? {
             None => return Ok(Obj::Int(acc_i)),
             Some(Obj::Int(x)) => acc_i += x,
-            Some(Obj::Bool(b)) => acc_i += i128::from(b),
+            Some(Obj::Bool(b)) => acc_i += u8::from(b),
             Some(Obj::Float(f)) => break f,
             Some(other) => {
                 return Err(PyErr::type_(format!(
@@ -807,13 +957,13 @@ pub fn py_sum_lazy(items: impl Iterator<Item = R<Obj>>) -> R<Obj> {
         }
     };
     let mut acc = FSum {
-        hi: acc_i as f64 + first_float,
+        hi: int_to_float(&acc_i)? + first_float,
         lo: 0.0,
     };
     for item in rest {
         match item? {
             Obj::Float(f) => acc.add(f),
-            Obj::Int(x) => acc.add(x as f64),
+            Obj::Int(x) => acc.add(int_to_float(&x)?),
             Obj::Bool(b) => acc.add(f64::from(u8::from(b))),
             other => {
                 return Err(PyErr::type_(format!(
@@ -908,7 +1058,7 @@ fn digits_us(x: &str) -> Option<String> {
 }
 
 /// Python `int(x)` for a str.
-pub fn parse_int(x: &str) -> R<i128> {
+pub fn parse_int(x: &str) -> R<BigInt> {
     let err = || {
         PyErr::value(format!(
             "invalid literal for int() with base 10: {}", // recorded-literal: CPython's int() text
@@ -921,7 +1071,13 @@ pub fn parse_int(x: &str) -> R<i128> {
         None => (false, t.strip_prefix('+').unwrap_or(&t)),
     };
     let digits = digits_us(body).ok_or_else(err)?;
-    let v: i128 = digits.parse().unwrap_or(i128::MAX);
+    if digits.len() > 4300 {
+        return Err(PyErr::value(format!(
+            "Exceeds the limit (4300 digits) for integer string conversion: value has {} digits; use sys.set_int_max_str_digits() to increase the limit",
+            digits.len()
+        )));
+    }
+    let v: BigInt = digits.parse().map_err(|_| err())?;
     Ok(if neg { -v } else { v })
 }
 
@@ -993,8 +1149,10 @@ mod tests {
 
     #[test]
     fn parses_like_python() {
-        assert_eq!(parse_int(" 1_0 ").ok(), Some(10));
-        assert_eq!(parse_int("\u{0663}").ok(), Some(3));
+        assert_eq!(parse_int(" 1_0 ").ok(), Some(BigInt::from(10)));
+        assert_eq!(parse_int("\u{0663}").ok(), Some(BigInt::from(3)));
+        assert!(parse_int(&"1".repeat(4300)).is_ok());
+        assert!(parse_int(&"0".repeat(4301)).is_err());
         assert!(parse_int("1__0").is_err());
         assert_eq!(parse_float(" 1_0.5 ").ok(), Some(10.5));
         assert_eq!(parse_float("-Infinity").ok(), Some(f64::NEG_INFINITY));

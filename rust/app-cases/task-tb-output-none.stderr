@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/task.py", line 139, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/task.py", line 124, in main
+    s = scan(path)
+  File "[REPO]/weightless/scripts/task.py", line 74, in scan
+    out += u.get("output", 0)
+TypeError: unsupported operand type(s) for +=: 'int' and 'NoneType'

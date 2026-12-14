@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3430, in <module>
+    main()
+    ~~~~^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 3070, in main
+    sys.exit(validate_gguf(a.validate))
+             ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 1120, in validate_gguf
+    pj = _parse_direction_name(name)
+  File "[REPO]/weightless/tools/captain-vector/captain_vector.py", line 875, in _parse_direction_name
+    return int(m.group(1)), int(m.group(2) or 0)
+           ~~~^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit

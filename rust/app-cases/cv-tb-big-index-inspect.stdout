@@ -1,0 +1,25 @@
+  tb-big-index.gguf
+  metadata:
+    general.base_model.0.name            Model
+    general.base_model.0.organization    org
+    general.base_model.0.repo_url        https://huggingface.co/org/Model
+    general.base_model.0.version         0123456789abcdef0123456789abcdef01234567
+    glp.alpha_default                    1.0
+    glp.contrast                         harmful-vs-harmless
+    glp.created                          2026-09-04
+    glp.derived_at                       residual_stream_post_layer
+    glp.dose_cos                         1:0.1,999999999999999999999999999999999999999999:0.3
+    glp.hook_point                       residual_stream_post_layer
+    glp.layer_ids_zero_based             1,999999999999999999999999999999999999999999
+    glp.layer_scales                     999999999999999999999999999999999999999999:0.5
+    glp.method                           dom
+    glp.mode                             project
+    glp.orthonormal                      True
+    glp.rank                             1
+    glp.spec_version                     2
+  2 steered layers (2 direction tensors), layers 1..999999999999999999999999999999999999999999, n_embd 4, rank 1
+  layer     norm  cos(prev)   top dims by |value|
+      1   1.0000          -   0:+0.500 1:+0.500 2:+0.500 3:+0.500
+  999999999999999999999999999999999999999999   1.0000    +0.5000   0:+1.000 1:+0.000 2:+0.000 3:+0.000
+  dose (mean|cos| at alpha=1): mean 0.200, max 0.300 at L999999999999999999999999999999999999999999
+  residual norm median: not recorded; at alpha_default 1 the average push is 0.20x the residual norm

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 228, in cmd_up
+    repo_dir = clone_at_pin(lane, ref, dry)
+  File "[REPO]/weightless/scripts/lane.py", line 97, in clone_at_pin
+    home = lane["homepage"]
+           ~~~~^^^^^^^^^^^^
+KeyError: 'homepage'

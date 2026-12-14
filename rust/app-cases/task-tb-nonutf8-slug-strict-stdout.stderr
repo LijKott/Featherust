@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/task.py", line 139, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/task.py", line 132, in main
+    print(f"{slug}  ·  {os.path.basename(path)}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'utf-8' codec can't encode character '\udcff' in position 1: surrogates not allowed

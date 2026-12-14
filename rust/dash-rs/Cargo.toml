@@ -17,6 +17,9 @@ mimalloc = { version = "0.1", features = ["local_dynamic_tls"] }
 pycompat = { path = "../pycompat" }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 sha2 = "0.10"
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
 rustix = { version = "1", default-features = false, features = ["std", "termios", "event", "time"] }
 ctrlc = "3"
 unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }

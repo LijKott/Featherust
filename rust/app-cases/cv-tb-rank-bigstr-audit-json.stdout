@@ -1,0 +1,128 @@
+{
+  "file": "tb-rank-bigstr.gguf",
+  "path": "rust/app-fixtures/cv/tb-rank-bigstr.gguf",
+  "identity": {
+    "sha256": "97c620131647487788c6f9df32a33e5333d1faafae862b97f3d0dca2c5e06876",
+    "bytes": 928,
+    "tensors": 2,
+    "direction_tensors": 2,
+    "metadata_keys": 15
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "check": "tensor payloads do not overlap",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "no trailing bytes",
+      "detail": "928 bytes, all in the header, metadata and tensor payloads"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.2: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.2: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "uniform width",
+      "detail": "all directions 4 wide"
+    },
+    {
+      "level": "PASS",
+      "check": "direction tensors",
+      "detail": "2 steered layers"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.mode",
+      "detail": "add: additive, still unconditional and input-independent but outside the GLP contract -- know why you are serving it"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.spec_version",
+      "detail": "2"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.hook_point",
+      "detail": "residual_stream_post_layer"
+    },
+    {
+      "level": "PASS",
+      "check": "rank-k basis",
+      "detail": "rank 123456789012345678901234567890, orthonormal declared"
+    },
+    {
+      "level": "PASS",
+      "check": "rank-k basis orthonormal",
+      "detail": "max |cos| 0.00e+00"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.name",
+      "detail": "Model"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.organization",
+      "detail": "org"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.version",
+      "detail": "0123456789abcdef0123456789abcdef01234567"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.repo_url",
+      "detail": "https://huggingface.co/org/Model"
+    },
+    {
+      "level": "PASS",
+      "check": "base commit pin",
+      "detail": "0123456789ab\u2026 is a full sha"
+    },
+    {
+      "level": "PASS",
+      "check": "unit directions",
+      "detail": "norms in [1.0000, 1.0000]"
+    },
+    {
+      "level": "PASS",
+      "check": "adjacent-layer alignment",
+      "detail": "cos(direction.L, direction.L+1) in [+0.500, +0.500], median +0.500: smooth across depth, the signature of a measured feature"
+    }
+  ],
+  "stats": {
+    "norm_min": 1.0,
+    "norm_max": 1.0,
+    "cos_prev_min": 0.5,
+    "cos_prev_median": 0.5
+  },
+  "verdict": {
+    "ok": true,
+    "fails": 0,
+    "warns": 0,
+    "statements": [
+      "every byte is accounted for: 2 direction tensors and 15 metadata keys over 928 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab\u2026)",
+      "what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately"
+    ]
+  }
+}

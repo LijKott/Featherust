@@ -24,6 +24,41 @@ fn marker(v: &Value) -> Option<(&str, &Value)> {
     }
 }
 
+/// The items of a dict value: a plain JSON object, or a dict that crossed as
+/// `{"$object": {...}}` (a dict whose only key starts with `$`).
+pub fn dict_map(v: &Value) -> Option<&Map<String, Value>> {
+    match marker(v) {
+        Some(("$object", Value::Object(inner))) => Some(inner),
+        Some(_) => None,
+        None => v.as_object(),
+    }
+}
+
+/// [`dict_map`], mutable.
+pub fn dict_map_mut(v: &mut Value) -> Option<&mut Map<String, Value>> {
+    let wrapped = matches!(marker(v), Some(("$object", Value::Object(_))));
+    let plain = marker(v).is_none();
+    let Value::Object(m) = v else {
+        return None;
+    };
+    if wrapped {
+        return match m.get_mut("$object") {
+            Some(Value::Object(inner)) => Some(inner),
+            _ => None,
+        };
+    }
+    if plain { Some(m) } else { None }
+}
+
+/// A dict value from its items (wrapped when it would read as a marker).
+pub fn dict_value(m: Map<String, Value>) -> Value {
+    if m.len() == 1 && m.keys().next().is_some_and(|k| k.starts_with('$')) {
+        serde_json::json!({"$object": Value::Object(m)})
+    } else {
+        Value::Object(m)
+    }
+}
+
 /// `type(v).__name__`.
 pub fn tname(v: &Value) -> &'static str {
     match v {
@@ -40,7 +75,8 @@ pub fn tname(v: &Value) -> &'static str {
             Some(("$set", _)) => "set",
             Some(("$bytes", _)) => "bytes",
             Some(("$undefined", _)) => "NoneType",
-            _ => "dict",
+            Some(("$object", Value::Object(_))) | None => "dict",
+            _ => "object",
         },
     }
 }
@@ -58,6 +94,7 @@ pub fn truthy(v: &Value) -> bool {
         Value::String(s) => !s.is_empty(),
         Value::Array(a) => !a.is_empty(),
         Value::Object(m) => match marker(v) {
+            Some(("$object", Value::Object(inner))) => !inner.is_empty(),
             Some(("$num", Value::String(s))) => s != "-0",
             Some(("$int", Value::String(s))) => !s.trim_start_matches(['-', '0']).is_empty(),
             Some(("$undefined", _)) => false,
@@ -98,7 +135,9 @@ pub fn repr(v: &Value) -> String {
             }
             _ => format!(
                 "{{{}}}",
-                m.iter()
+                dict_map(v)
+                    .unwrap_or(m)
+                    .iter()
                     .map(|(k, v)| format!("{}: {}", pycompat::str_repr(k), repr(v)))
                     .collect::<Vec<_>>()
                     .join(", ")
@@ -123,7 +162,7 @@ pub fn get<'a>(v: &'a Value, key: &str) -> PyResult<Option<&'a Value>> {
             tname(v)
         ));
     }
-    Ok(v.as_object().and_then(|m| m.get(key)))
+    Ok(dict_map(v).and_then(|m| m.get(key)))
 }
 
 /// `v.get(key, default)` returning an owned value.
@@ -140,19 +179,24 @@ pub fn get_any<'a>(v: &'a Value, key: &Value) -> PyResult<Option<&'a Value>> {
         ));
     }
     match key {
-        Value::String(k) => Ok(v.as_object().and_then(|m| m.get(k))),
-        Value::Array(_) => Err("TypeError: unhashable type: 'list'".into()),
-        k if is_dict(k) => Err("TypeError: unhashable type: 'dict'".into()),
+        Value::String(k) => Ok(dict_map(v).and_then(|m| m.get(k))),
+        k if unhashable(k).is_some() => Err(unhashable(k).unwrap_or_default()),
         // JSON objects only have str keys: any other hashable key is absent.
         _ => Ok(None),
     }
 }
 
+/// The TypeError for using `k` as a dict key, when it is unhashable.
+pub fn unhashable(k: &Value) -> Option<String> {
+    let t = tname(k);
+    matches!(t, "list" | "dict" | "set")
+        .then(|| format!("TypeError: cannot use '{t}' as a dict key (unhashable type: '{t}')"))
+}
+
 /// `v[key]` with a str key.
 pub fn getitem<'a>(v: &'a Value, key: &str) -> PyResult<&'a Value> {
     match tname(v) {
-        "dict" => v
-            .as_object()
+        "dict" => dict_map(v)
             .and_then(|m| m.get(key))
             .ok_or_else(|| format!("KeyError: {}", pycompat::str_repr(key))),
         "str" => Err("TypeError: string indices must be integers, not 'str'".into()),
@@ -226,12 +270,12 @@ pub fn basename(p: &str) -> &str {
 
 /// `os.path.isfile` (False on any error, NUL included).
 pub fn isfile(p: &str) -> bool {
-    !p.contains('\0') && std::fs::metadata(p).is_ok_and(|m| m.is_file())
+    !p.contains('\0') && std::fs::metadata(os(p)).is_ok_and(|m| m.is_file())
 }
 
 /// `os.path.isdir`.
 pub fn isdir(p: &str) -> bool {
-    !p.contains('\0') && std::fs::metadata(p).is_ok_and(|m| m.is_dir())
+    !p.contains('\0') && std::fs::metadata(os(p)).is_ok_and(|m| m.is_dir())
 }
 
 /// The OSError subclass CPython raises for an errno.
@@ -263,13 +307,28 @@ pub fn os_error(e: &std::io::Error, filename: Option<&str>) -> String {
     msg
 }
 
-/// `open(path)` + read, as text (UTF-8), with Python's errors.
+/// A str path as the OS gets it (`os.fsencode`; surrogates are undecodable bytes).
+pub fn os(p: &str) -> std::ffi::OsString {
+    pycompat::pystr::to_os(p).unwrap_or_else(|_| p.into())
+}
+
+/// `open(path).read()` in text mode: UTF-8 (the UnicodeDecodeError carries the frames of
+/// `json.load`'s `fp.read()`), universal newlines.
 pub fn read_text(path: &str) -> PyResult<String> {
     let bytes = read_bytes(path)?;
-    String::from_utf8(bytes).map_err(|e| {
-        let pos = e.utf8_error().valid_up_to();
-        format!("UnicodeDecodeError: 'utf-8' codec can't decode byte at position {pos}")
-    })
+    let text = match String::from_utf8(bytes) {
+        Ok(t) => t,
+        Err(e) => {
+            let msg = pycompat::codecs::utf8_decode_error(e.as_bytes()).unwrap_or_default();
+            return Err(super::tb::json_read_frames(format!(
+                "UnicodeDecodeError: {msg}"
+            )));
+        }
+    };
+    if !text.contains('\r') {
+        return Ok(text);
+    }
+    Ok(text.replace("\r\n", "\n").replace('\r', "\n"))
 }
 
 /// `open(path, "rb").read()` with Python's errors.
@@ -277,21 +336,22 @@ pub fn read_bytes(path: &str) -> PyResult<Vec<u8>> {
     if path.contains('\0') {
         return Err("ValueError: embedded null byte".into());
     }
-    if std::fs::metadata(path).is_ok_and(|m| m.is_dir()) {
+    if std::fs::metadata(os(path)).is_ok_and(|m| m.is_dir()) {
         return Err(format!(
             "IsADirectoryError: [Errno 21] Is a directory: {}",
             pycompat::str_repr(path)
         ));
     }
-    std::fs::read(path).map_err(|e| os_error(&e, Some(path)))
+    std::fs::read(os(path)).map_err(|e| os_error(&e, Some(path)))
 }
 
-/// `json.load(open(path))` as bridge values.
+/// `json.load(open(path))` as bridge values. An error of `open` has no frames; the
+/// others carry the frames inside `json.load`.
 pub fn json_load(path: &str) -> PyResult<Value> {
     let text = read_text(path)?;
-    pycompat::json::loads_py(&text)
+    pycompat::json::loads_exc(&text)
         .map(|j| from_pyjson(&j))
-        .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))
+        .map_err(|e| super::tb::json_loads_frames(e.text()))
 }
 
 pub fn from_pyjson(v: &PyJson) -> Value {
@@ -307,6 +367,7 @@ pub fn from_pyjson(v: &PyJson) -> Value {
                 serde_json::json!({"$int": i.to_string()})
             }
         }
+        PyJson::BigInt(t) => serde_json::json!({"$int": t}),
         PyJson::Float(f) => float_value(*f),
         PyJson::Str(s) => Value::String(s.clone()),
         PyJson::List(a) => Value::Array(a.iter().map(from_pyjson).collect()),
@@ -315,7 +376,7 @@ pub fn from_pyjson(v: &PyJson) -> Value {
             for (k, v) in items {
                 m.insert(k.clone(), from_pyjson(v));
             }
-            Value::Object(m)
+            dict_value(m)
         }
     }
 }
@@ -342,7 +403,10 @@ pub fn to_pyjson(v: &Value) -> PyJson {
                 "-Infinity" => f64::NEG_INFINITY,
                 _ => -0.0,
             }),
-            Some(("$int", Value::String(s))) => PyJson::Int(s.parse().unwrap_or(0)),
+            Some(("$int", Value::String(s))) => match s.parse() {
+                Ok(i) => PyJson::Int(i),
+                Err(_) => PyJson::BigInt(s.clone()),
+            },
             _ => PyJson::Dict(m.iter().map(|(k, v)| (k.clone(), to_pyjson(v))).collect()),
         },
     }
@@ -375,31 +439,150 @@ pub fn iterate(v: &Value) -> PyResult<Vec<Value>> {
         "tuple" | "set" => Ok(marker(v)
             .and_then(|(_, a)| a.as_array().cloned())
             .unwrap_or_default()),
-        "dict" => Ok(v
-            .as_object()
+        "dict" => Ok(dict_map(v)
             .map(|m| m.keys().map(|k| Value::String(k.clone())).collect())
             .unwrap_or_default()),
         other => Err(format!("TypeError: '{other}' object is not iterable")),
     }
 }
 
-/// `shlex.join(argv)`.
-pub fn shlex_join(argv: &Value) -> PyResult<(Vec<String>, String)> {
-    let items = iterate(argv)?;
+/// `shlex.join(argv)`: iterates `argv`; a falsy item quotes as `''`, a truthy non-str
+/// raises TypeError (both errors carry shlex's frames). Returns the items and the text.
+pub fn shlex_join(argv: &Value) -> PyResult<(Vec<Value>, String)> {
+    let items = iterate(argv).map_err(super::tb::shlex_not_iterable)?;
     let mut words = Vec::with_capacity(items.len());
     for it in &items {
         match it {
-            Value::String(s) => words.push(s.clone()),
+            Value::String(s) => words.push(pycompat::shlex::quote(s)),
+            other if !truthy(other) => words.push("''".to_string()),
             other => {
-                return Err(format!(
-                    "TypeError: expected string or bytes-like object, got '{}'",
+                return Err(super::tb::shlex_quote_frames(format!(
+                    "TypeError: expected string object, got '{}'",
                     tname(other)
-                ));
+                )));
             }
         }
     }
-    let joined = pycompat::shlex::join(&words);
-    Ok((words, joined))
+    Ok((items, words.join(" ")))
+}
+
+/// Python's stdout error handler is `surrogateescape` under the C/POSIX locale or UTF-8
+/// mode, else `strict`.
+pub fn stdout_escapes() -> bool {
+    if std::env::var_os("PYTHONUTF8").is_some_and(|v| v == "1") {
+        return true;
+    }
+    let locale = ["LC_ALL", "LC_CTYPE", "LANG"]
+        .iter()
+        .filter_map(std::env::var_os)
+        .find(|v| !v.is_empty());
+    locale.is_none_or(|l| l == "C" || l == "POSIX")
+}
+
+/// `print(text)` to the stdout buffer: the UnicodeEncodeError Python raises for a
+/// surrogate stdout cannot encode.
+pub fn print(out: &mut String, text: &str) -> PyResult<()> {
+    use pycompat::pystr;
+    if pystr::has_surrogate(text) {
+        let bad = if stdout_escapes() {
+            pystr::code_points(text)
+                .enumerate()
+                .find(|(_, u)| (0xD800..=0xDFFF).contains(u) && !(0xDC80..=0xDCFF).contains(u))
+        } else {
+            None
+        };
+        if !stdout_escapes() {
+            let msg = pystr::utf8_encode_error(text, "utf-8").unwrap_or_default();
+            return Err(format!("UnicodeEncodeError: {msg}"));
+        }
+        if let Some((i, u)) = bad {
+            return Err(format!(
+                "UnicodeEncodeError: 'utf-8' codec can't encode character '\\u{u:04x}' in position {i}: surrogates not allowed"
+            ));
+        }
+    }
+    out.push_str(text);
+    out.push('\n');
+    Ok(())
+}
+
+/// The bytes stdout gets for the buffered text (surrogates as the bytes they escape).
+pub fn stdout_bytes(text: &str) -> Vec<u8> {
+    use std::os::unix::ffi::OsStringExt;
+    pycompat::pystr::to_os(text)
+        .map(OsStringExt::into_vec)
+        .unwrap_or_else(|_| text.as_bytes().to_vec())
+}
+
+/// A number's value for comparisons (`bool` is an int).
+fn num(v: &Value) -> Option<f64> {
+    match v {
+        Value::Bool(b) => Some(f64::from(u8::from(*b))),
+        Value::Number(n) => n.as_f64(),
+        _ => match marker(v) {
+            Some(("$num", Value::String(s))) => Some(match s.as_str() {
+                "NaN" => f64::NAN,
+                "Infinity" => f64::INFINITY,
+                "-Infinity" => f64::NEG_INFINITY,
+                _ => -0.0,
+            }),
+            Some(("$int", Value::String(s))) => s.parse().ok(),
+            _ => None,
+        },
+    }
+}
+
+/// `a == b`.
+pub fn eq(a: &Value, b: &Value) -> bool {
+    if let (Some(x), Some(y)) = (num(a), num(b)) {
+        if let (Some(("$int", Value::String(s))), Some(("$int", Value::String(t)))) =
+            (marker(a), marker(b))
+        {
+            return s == t;
+        }
+        return x == y;
+    }
+    match (a, b) {
+        (Value::Null, Value::Null) => true,
+        (Value::String(x), Value::String(y)) => x == y,
+        (Value::Array(x), Value::Array(y)) => {
+            x.len() == y.len() && x.iter().zip(y).all(|(p, q)| eq(p, q))
+        }
+        _ => match (dict_map(a), dict_map(b)) {
+            (Some(x), Some(y)) if is_dict(a) && is_dict(b) => {
+                x.len() == y.len() && x.iter().all(|(k, v)| y.get(k).is_some_and(|w| eq(v, w)))
+            }
+            _ => false,
+        },
+    }
+}
+
+/// `a < b`, or the TypeError for unorderable types.
+pub fn lt(a: &Value, b: &Value) -> PyResult<bool> {
+    if let (Some(x), Some(y)) = (num(a), num(b)) {
+        return Ok(x < y);
+    }
+    match (a, b) {
+        (Value::String(x), Value::String(y)) => Ok(pycompat::pystr::cmp(x, y).is_lt()),
+        (Value::Array(x), Value::Array(y)) => {
+            for (p, q) in x.iter().zip(y) {
+                if !eq(p, q) {
+                    return lt(p, q);
+                }
+            }
+            Ok(x.len() < y.len())
+        }
+        _ => Err(format!(
+            "TypeError: '<' not supported between instances of '{}' and '{}'",
+            tname(a),
+            tname(b)
+        )),
+    }
+}
+
+/// `sorted(values)` with CPython's comparison order (so the same TypeError).
+pub fn sorted(values: &[Value]) -> PyResult<Vec<Value>> {
+    pycompat::pysort::try_sorted(values, lt)
 }
 
 /// The last `n` characters of `s` (`s[-n:]`).
@@ -440,6 +623,10 @@ mod tests {
         assert!(!truthy(&json!({"$num": "-0"})));
         assert_eq!(tname(&json!({"$tuple": [1]})), "tuple");
         assert_eq!(shlex_join(&json!("ab")).map(|r| r.1), Ok("a b".to_string()));
+        assert_eq!(
+            shlex_join(&json!(["a", 0, null])).map(|r| r.1),
+            Ok("a '' ''".to_string())
+        );
         assert!(shlex_join(&json!(["a", 1])).is_err());
         assert_eq!(tail_chars("héllo", 3), "llo");
     }

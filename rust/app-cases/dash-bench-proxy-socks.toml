@@ -1,0 +1,6 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-a", "--bench"]
+env.add.HTTP_PROXY = "socks5://127.0.0.1:1"
+env.add.http_proxy = "socks5://127.0.0.1:1"
+status.code = 2
+fs.sandbox = true

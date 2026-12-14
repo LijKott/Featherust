@@ -1,0 +1,14 @@
+weightless dash — http://lane.test:8000/dash-mdeep · watching 0m · window 30s · [..]
+  lane  vllm 0.11.2
+
+  prefill     0.0 tok/s  now    0.0  peak    0.0  admitted 0.0 · cached —  ▁
+  decode      0.0 tok/s  now    0.0  peak    0.0  ▁
+
+  requests   running 0  waiting 0
+  engine     steps 0.0/s   busy 0%   preempt 3 (+0.00/s)
+  kv cache   4% used of 375.0k tok    prefix hit —  lifetime 64%
+  ttft       p50 —  p90 —  mean —   lifetime 392ms (incl. queue wait)
+  spec dec   accept 66%   acc.len 2.97   draft 0.0 → accepted 0.0 tok/s   per-pos 84 66 47
+
+  done 1412  (abort 4, length 97, stop 1311)
+  tokens    prompt 9.8M   gen 1.5M   this dash: +0 prompt   +0 gen

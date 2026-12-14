@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "[CWD]/rust/app-fixtures/setup/root-badenv/setup.py", line 2803, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[CWD]/rust/app-fixtures/setup/root-badenv/setup.py", line 2773, in main
+    return quick_serve(io, " ".join(args.lane).strip(),
+                       skip_assets=args.skip_assets, skip_wait=args.skip_wait)
+  File "[CWD]/rust/app-fixtures/setup/root-badenv/setup.py", line 2176, in quick_serve
+    values = read_lane_env()
+  File "[CWD]/rust/app-fixtures/setup/root-badenv/setup.py", line 589, in read_lane_env
+    env = dict(re.findall(r"(?m)^([A-Z_]+)=(\S+)", f.read()))
+                                                   ~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 26-27: invalid continuation byte

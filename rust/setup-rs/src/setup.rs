@@ -11,12 +11,12 @@ use std::time::{Duration, Instant};
 
 use base64::Engine;
 use indexmap::IndexMap;
+use pycompat::json::PyJson;
 use regex::{NoExpand, Regex};
 use serde_json::Value;
 
 use crate::pyrt::{self, PyExc, PyResult, clen, join, print, sv};
 use crate::tui::TuiIO;
-use crate::urllib;
 
 pub type Values = IndexMap<String, String>;
 pub type Env = IndexMap<String, String>;
@@ -436,7 +436,13 @@ pub fn omp_provider_base() -> PyResult<Option<String>> {
     if !pyrt::exists(path) {
         return Ok(None);
     }
-    let text = pyrt::read_text(path)?;
+    let text = pyrt::read_text(path).map_err(|e| {
+        e.frame(setup_frame(
+            338,
+            "omp_provider_base",
+            "    text = f.read()\n",
+        ))
+    })?;
     let body = match yaml_block(&text, "providers", 0) {
         Some((s, e)) => text[s..e].to_string(),
         None => String::new(),
@@ -449,7 +455,14 @@ pub fn omp_provider_base() -> PyResult<Option<String>> {
 }
 
 pub fn default_base() -> PyResult<String> {
-    Ok(omp_provider_base()?
+    Ok(omp_provider_base()
+        .map_err(|e| {
+            e.frame(setup_frame(
+                348,
+                "default_base",
+                "    return omp_provider_base() or DEFAULT_BASE\n           ~~~~~~~~~~~~~~~~~^^\n",
+            ))
+        })?
         .filter(|b| !b.is_empty())
         .unwrap_or_else(|| DEFAULT_BASE.to_string()))
 }
@@ -681,13 +694,16 @@ pub fn mdns_hosts(timeout: f64) -> Vec<String> {
                 break;
             }
             if Instant::now() >= deadline {
-                let _ = child.kill();
-                let _ = child.wait();
+                // TimeoutExpired is swallowed; Python leaves the child running.
                 return None;
             }
             std::thread::sleep(Duration::from_millis(20));
         }
-        reader.join().ok().map(|b| pyrt::universal_newlines(&b))
+        // text=True decodes strictly: one bad byte raises, and the except
+        // swallows every host.
+        let b = reader.join().ok()?;
+        let text = String::from_utf8(b).ok()?;
+        Some(text.replace("\r\n", "\n").replace('\r', "\n"))
     })();
     if let Some(out) = out {
         for line in pyrt::splitlines(&out, false) {
@@ -878,7 +894,13 @@ pub fn read_lane_env() -> PyResult<Values> {
         if !pyrt::exists(&path) {
             continue;
         }
-        let env = env_dict(&pyrt::read_text(&path)?);
+        let env = env_dict(&pyrt::read_text(&path).map_err(|e| {
+            e.frame(setup_frame(
+                589,
+                "read_lane_env",
+                "    env = dict(re.findall(r\"(?m)^([A-Z_]+)=(\\S+)\", f.read()))\n                                                   ~~~~~~^^\n",
+            ))
+        })?);
         if let Some(v) = truthy(&env, "MASTER_ADDR") {
             set(&mut vals, "head-ip", v);
             set(&mut vals, "host", v);
@@ -917,7 +939,18 @@ pub fn lane_env(lane_idx: usize, values: &Values) -> PyResult<Env> {
     };
     let mut env = Env::new();
     for c in rx(r"(?m)^([A-Z0-9_]+)=(.*)$").captures_iter(&text) {
-        let words = pycompat::shlex::split_with(&c[2], true).map_err(PyExc::value_error)?;
+        let words = pycompat::shlex::split_with(&c[2], true).map_err(|m| {
+            let raise = if m == "No closing quotation" {
+                "  File \"/usr/lib/python3.14/shlex.py\", line 189, in read_token\n    raise ValueError(\"No closing quotation\")\n"
+            } else {
+                "  File \"/usr/lib/python3.14/shlex.py\", line 208, in read_token\n    raise ValueError(\"No escaped character\")\n"
+            };
+            PyExc::value_error(m).frame(raise).frame(SHLEX_SPLIT_FRAMES).frame(setup_frame(
+                621,
+                "lane_env",
+                "    words = shlex.split(value, comments=True)\n",
+            ))
+        })?;
         env.insert(c[1].to_string(), words.join(" "));
     }
     Ok(env)
@@ -986,14 +1019,23 @@ pub fn lane_workers(lane_idx: usize, env: &Env) -> Vec<String> {
         .collect()
 }
 
-pub fn hf_token() -> String {
+/// `hf_token()`: only `OSError` is swallowed; a token file that is not UTF-8
+/// raises `UnicodeDecodeError` through it.
+pub fn hf_token() -> PyResult<String> {
     let mut token = pyrt::strip(&pyrt::env_or("HF_TOKEN", "")).to_string();
-    if token.is_empty()
-        && let Ok(t) = pyrt::read_text(&pyrt::expanduser("~/.cache/huggingface/token"))
-    {
-        token = pyrt::strip(&t).to_string();
+    if token.is_empty() {
+        match pyrt::read_text(&pyrt::expanduser("~/.cache/huggingface/token")) {
+            Ok(t) => token = pyrt::strip(&t).to_string(),
+            Err(e) if e.is_oserror() => {}
+            Err(e) => {
+                return Err(e.frame(format!(
+                    "  File \"{}\", line 659, in hf_token\n    token = f.read().strip()\n            ~~~~~~^^\n",
+                    join(&g().here, "setup.py")
+                )));
+            }
+        }
     }
-    token
+    Ok(token)
 }
 
 pub type Step = (String, Vec<String>);
@@ -1268,7 +1310,12 @@ pub fn prepare_assets(
         io.info("demo: asset preparation skipped");
         return Ok(true);
     }
-    let token = hf_token();
+    let token = hf_token().map_err(|e| {
+        e.frame(format!(
+            "  File \"{}\", line 797, in prepare_assets\n    token = hf_token()\n",
+            join(&g().here, "setup.py")
+        ))
+    })?;
     let env = lane_env(lane_idx, values)?;
     if (truthy(&env, lanes()[lane_idx].steer_key).is_some()
         || get(&env, "STEER_MODE") == Some("lora"))
@@ -1864,7 +1911,13 @@ pub fn detect_current_lanes(
         return Ok(Vec::new());
     }
     let argv = node_command(values, ssh_host, "docker ps --format '{{.Names}}'", worker);
-    let r = pyrt::run(&argv)?;
+    let r = pyrt::run(&argv).map_err(|e| {
+        e.frame(setup_frame(
+            2074,
+            "_node_container_names",
+            "    r = subprocess.run(argv, capture_output=True, text=True)\n",
+        ))
+    })?;
     if r.returncode != 0 {
         let at = worker
             .filter(|w| !w.is_empty())
@@ -2196,26 +2249,23 @@ pub fn boot_command(lane_idx: usize, values: &Values, ssh_host: Option<&str>) ->
 }
 
 /// Python `str()` of a JSON value from `json.load`.
-pub fn py_str(v: &Value) -> String {
+pub fn py_str(v: &PyJson) -> String {
     match v {
-        Value::String(s) => s.clone(),
+        PyJson::Str(s) => s.clone(),
         other => py_repr(other),
     }
 }
 
-fn py_repr(v: &Value) -> String {
+fn py_repr(v: &PyJson) -> String {
     match v {
-        Value::Null => "None".into(),
-        Value::Bool(b) => if *b { "True" } else { "False" }.into(),
-        Value::Number(n) => match (n.as_i64(), n.as_u64(), n.as_f64()) {
-            (Some(i), _, _) => i.to_string(),
-            (None, Some(u), _) => u.to_string(),
-            (_, _, Some(f)) => pycompat::fmt::float_repr(f),
-            _ => n.to_string(),
-        },
-        Value::String(s) => pycompat::str_repr(s),
-        Value::Array(a) => format!("[{}]", a.iter().map(py_repr).collect::<Vec<_>>().join(", ")),
-        Value::Object(o) => format!(
+        PyJson::Null => "None".into(),
+        PyJson::Bool(b) => if *b { "True" } else { "False" }.into(),
+        PyJson::Int(i) => i.to_string(),
+        PyJson::BigInt(t) => t.clone(),
+        PyJson::Float(f) => pycompat::fmt::float_repr(*f),
+        PyJson::Str(s) => pycompat::str_repr(s),
+        PyJson::List(a) => format!("[{}]", a.iter().map(py_repr).collect::<Vec<_>>().join(", ")),
+        PyJson::Dict(o) => format!(
             "{{{}}}",
             o.iter()
                 .map(|(k, v)| format!("{}: {}", pycompat::str_repr(k), py_repr(v)))
@@ -2225,47 +2275,51 @@ fn py_repr(v: &Value) -> String {
     }
 }
 
-fn type_name(v: &Value) -> &'static str {
+fn type_name(v: &PyJson) -> &'static str {
     match v {
-        Value::Null => "NoneType",
-        Value::Bool(_) => "bool",
-        Value::Number(n) if n.is_f64() => "float",
-        Value::Number(_) => "int",
-        Value::String(_) => "str",
-        Value::Array(_) => "list",
-        Value::Object(_) => "dict",
+        PyJson::Null => "NoneType",
+        PyJson::Bool(_) => "bool",
+        PyJson::Float(_) => "float",
+        PyJson::Int(_) | PyJson::BigInt(_) => "int",
+        PyJson::Str(_) => "str",
+        PyJson::List(_) => "list",
+        PyJson::Dict(_) => "dict",
     }
 }
 
-fn load_json(body: &[u8]) -> Result<Value, String> {
-    let text = String::from_utf8_lossy(body);
-    pycompat::json::loads(&text)
+/// `json.load(response)`: `json.loads(bytes)` decodes with `detect_encoding` and
+/// `surrogatepass`, then parses (big ints, NaN, lone surrogates and the depth limit as
+/// CPython has them). `Err` is `str(exception)`.
+fn load_json(body: &[u8]) -> Result<PyJson, String> {
+    let text = pycompat::codecs::json_bytes_decode(body)?;
+    pycompat::json::loads_py(&text)
 }
 
 /// `[m["id"] for m in data.get("data", [])]`, with the str() of what it raises.
-fn model_ids(data: &Value) -> Result<Vec<Value>, String> {
-    let Value::Object(o) = data else {
+fn model_ids(data: &PyJson) -> Result<Vec<PyJson>, String> {
+    let PyJson::Dict(o) = data else {
         return Err(format!(
             "'{}' object has no attribute 'get'",
             type_name(data)
         ));
     };
-    let list = match o.get("data") {
+    let list: Vec<PyJson> = match data.get("data") {
         None => return Ok(Vec::new()),
-        Some(Value::Array(a)) => a.clone(),
-        Some(Value::Object(m)) => m.keys().map(|k| Value::String(k.clone())).collect(),
-        Some(Value::String(s)) => s.chars().map(|c| Value::String(c.to_string())).collect(),
+        Some(PyJson::List(a)) => a.clone(),
+        Some(PyJson::Dict(m)) => m.iter().map(|(k, _)| PyJson::Str(k.clone())).collect(),
+        Some(PyJson::Str(s)) => s.chars().map(|c| PyJson::Str(c.to_string())).collect(),
         Some(other) => return Err(format!("'{}' object is not iterable", type_name(other))),
     };
+    let _ = o;
     let mut ids = Vec::new();
     for m in &list {
         match m {
-            Value::Object(e) => match e.get("id") {
+            PyJson::Dict(_) => match m.get("id") {
                 Some(id) => ids.push(id.clone()),
                 None => return Err("'id'".into()),
             },
-            Value::String(_) => return Err("string indices must be integers, not 'str'".into()),
-            Value::Array(_) => {
+            PyJson::Str(_) => return Err("string indices must be integers, not 'str'".into()),
+            PyJson::List(_) => {
                 return Err("list indices must be integers or slices, not str".into());
             }
             other => {
@@ -2279,12 +2333,13 @@ fn model_ids(data: &Value) -> Result<Vec<Value>, String> {
     Ok(ids)
 }
 
-pub fn probe_models(base: &str) -> (Option<Vec<Value>>, Option<String>) {
+pub fn probe_models(base: &str) -> (Option<Vec<PyJson>>, Option<String>) {
     if g().demo {
-        return (Some(vec![Value::String(DEFAULT_MODEL.into())]), None);
+        return (Some(vec![PyJson::Str(DEFAULT_MODEL.into())]), None);
     }
     let url = format!("{}/models", base.trim_end_matches('/'));
-    match urllib::urlopen(&url, None, None, Duration::from_secs(10))
+    match pycompat::urllib::urlopen(&url, 10.0)
+        .map_err(|e| e.msg)
         .and_then(|b| load_json(&b))
         .and_then(|d| model_ids(&d))
     {
@@ -2293,8 +2348,8 @@ pub fn probe_models(base: &str) -> (Option<Vec<Value>>, Option<String>) {
     }
 }
 
-fn ids_contain(ids: &[Value], want: &str) -> bool {
-    ids.iter().any(|v| v.as_str() == Some(want))
+fn ids_contain(ids: &[PyJson], want: &str) -> bool {
+    ids.iter().any(|v| matches!(v, PyJson::Str(s) if s == want))
 }
 
 pub fn probe_generation(base: &str, model: &str) -> (Option<String>, Option<String>) {
@@ -2309,19 +2364,20 @@ pub fn probe_generation(base: &str, model: &str) -> (Option<String>, Option<Stri
     });
     let body = pycompat::json::dumps(&payload, None);
     let url = format!("{}/chat/completions", base.trim_end_matches('/'));
-    let r = urllib::urlopen(
+    let r = pycompat::urllib::urlopen_request(
         &url,
         Some(body.as_bytes()),
-        Some("application/json"),
-        Duration::from_secs(180),
+        &[("Content-Type", "application/json")],
+        180.0,
     )
+    .map_err(|e| e.msg)
     .and_then(|b| load_json(&b));
     let data = match r {
         Ok(d) => d,
         Err(e) => return (None, Some(e)),
     };
     let choice0 = match data.get("choices") {
-        Some(Value::Array(a)) => match a.first() {
+        Some(PyJson::List(a)) => match a.first() {
             Some(c) => c.clone(),
             None => return (None, Some("list index out of range".into())),
         },
@@ -2333,8 +2389,9 @@ pub fn probe_generation(base: &str, model: &str) -> (Option<String>, Option<Stri
         None => return (None, Some("'message'".into())),
     };
     let content = match message.get("content") {
-        Some(Value::String(s)) => pyrt::strip(s).to_string(),
-        Some(Value::Null) | None => String::new(),
+        Some(PyJson::Str(s)) => pyrt::strip(s).to_string(),
+        Some(PyJson::Null) | None => String::new(),
+        Some(other) if !py_truthy(other) => String::new(),
         Some(other) => {
             return (
                 None,
@@ -2346,7 +2403,7 @@ pub fn probe_generation(base: &str, model: &str) -> (Option<String>, Option<Stri
         }
     };
     if content.is_empty() {
-        if choice0.get("finish_reason").and_then(|v| v.as_str()) == Some("length") {
+        if matches!(choice0.get("finish_reason"), Some(PyJson::Str(s)) if s == "length") {
             return (None, Some("generation exhausted its output budget before answering; retry with a larger budget".into()));
         }
         return (None, Some("generation returned no answer".into()));
@@ -2354,28 +2411,63 @@ pub fn probe_generation(base: &str, model: &str) -> (Option<String>, Option<Stri
     (Some(content), None)
 }
 
-/// An int from `json.load` (bool counts, as `isinstance(True, int)` does).
-#[derive(Clone, Copy, Debug)]
+/// `bool(x)` of a JSON value.
+fn py_truthy(v: &PyJson) -> bool {
+    match v {
+        PyJson::Null => false,
+        PyJson::Bool(b) => *b,
+        PyJson::Int(i) => *i != 0,
+        PyJson::BigInt(_) => true,
+        PyJson::Float(f) => *f != 0.0,
+        PyJson::Str(s) => !s.is_empty(),
+        PyJson::List(a) => !a.is_empty(),
+        PyJson::Dict(d) => !d.is_empty(),
+    }
+}
+
+/// An int from `json.load` (bool counts, as `isinstance(True, int)` does). `v` saturates
+/// at the `i64` bounds; `text` keeps the exact digits of a value past them.
+#[derive(Clone, Debug)]
 pub struct PyInt {
     pub v: i64,
     pub is_bool: bool,
+    pub text: Option<String>,
 }
 
 impl PyInt {
     pub fn int(v: i64) -> Self {
-        PyInt { v, is_bool: false }
+        PyInt {
+            v,
+            is_bool: false,
+            text: None,
+        }
     }
     /// `str(n)`
     pub fn str(&self) -> String {
         if self.is_bool {
             if self.v != 0 { "True" } else { "False" }.into()
+        } else if let Some(t) = &self.text {
+            t.clone()
         } else {
             self.v.to_string()
         }
     }
     /// `f"{n:,}"`
     pub fn commas(&self) -> String {
-        pycompat::fmt::format_int(",", self.v)
+        match &self.text {
+            Some(t) => {
+                let (sign, digits) = t.strip_prefix('-').map_or(("", t.as_str()), |d| ("-", d));
+                let mut out = String::new();
+                for (i, c) in digits.chars().enumerate() {
+                    if i > 0 && (digits.len() - i) % 3 == 0 {
+                        out.push(',');
+                    }
+                    out.push(c);
+                }
+                format!("{sign}{out}")
+            }
+            None => pycompat::fmt::format_int(",", self.v),
+        }
     }
 }
 
@@ -2384,30 +2476,43 @@ pub fn served_context(base: &str, model: &str) -> Option<PyInt> {
         return None;
     }
     let url = format!("{}/models", base.trim_end_matches('/'));
-    let data = urllib::urlopen(&url, None, None, Duration::from_secs(10))
+    let data = pycompat::urllib::urlopen(&url, 10.0)
+        .map_err(|e| e.msg)
         .and_then(|b| load_json(&b))
         .ok()?;
-    let Value::Object(o) = &data else { return None };
-    let entries: Vec<Value> = match o.get("data") {
+    let PyJson::Dict(_) = &data else { return None };
+    let entries: Vec<PyJson> = match data.get("data") {
         None => return None,
-        Some(Value::Array(a)) => a.clone(),
+        Some(PyJson::List(a)) => a.clone(),
         Some(_) => return None,
     };
     for entry in &entries {
-        let Value::Object(e) = entry else { return None };
-        let value = e.get("max_model_len");
-        if e.get("id").and_then(|v| v.as_str()) == Some(model) {
+        let PyJson::Dict(_) = entry else { return None };
+        let value = entry.get("max_model_len");
+        if matches!(entry.get("id"), Some(PyJson::Str(s)) if s == model) {
             match value {
-                Some(Value::Number(n)) if n.is_i64() => {
-                    let v = n.as_i64().unwrap_or(0);
-                    if v > 0 {
-                        return Some(PyInt::int(v));
-                    }
+                Some(PyJson::Int(i)) if *i > 0 => {
+                    return Some(match i64::try_from(*i) {
+                        Ok(v) => PyInt::int(v),
+                        Err(_) => PyInt {
+                            v: i64::MAX,
+                            is_bool: false,
+                            text: Some(i.to_string()),
+                        },
+                    });
                 }
-                Some(Value::Bool(true)) => {
+                Some(PyJson::BigInt(t)) if !t.starts_with('-') => {
+                    return Some(PyInt {
+                        v: i64::MAX,
+                        is_bool: false,
+                        text: Some(t.clone()),
+                    });
+                }
+                Some(PyJson::Bool(true)) => {
                     return Some(PyInt {
                         v: 1,
                         is_bool: true,
+                        text: None,
                     });
                 }
                 _ => {}
@@ -2972,11 +3077,17 @@ impl Io for CliIO {
             if s.is_empty() {
                 return Ok(preselect);
             }
-            if pyrt::isdigit(s)
-                && let Ok(n) = s.parse::<usize>()
-                && (1..=items.len()).contains(&n)
-            {
-                return Ok(n - 1);
+            if pyrt::isdigit(s) {
+                let n = pyrt::int_of_digits(s).map_err(|e| {
+                    e.frame(setup_frame(
+                        1650,
+                        "menu",
+                        "    if s.isdigit() and 1 <= int(s) <= len(items):\n                            ~~~^^^\n",
+                    ))
+                })?;
+                if let Some(n) = n.filter(|n| (1..=items.len() as u128).contains(n)) {
+                    return Ok(n as usize - 1);
+                }
             }
             print("  enter a number from the list");
         }
@@ -3226,7 +3337,13 @@ pub fn quick_serve_external(
             io.err(&e.text());
             return Ok(1);
         }
-        Err(e) => return Err(e),
+        Err(e) => {
+            return Err(e.frame(setup_frame(
+                2034,
+                "quick_serve_external",
+                "    names = _node_container_names(values, ssh_host)\n",
+            )));
+        }
     };
     if names.iter().any(|n| n.contains(stack.match_)) {
         io.ok(&format!(
@@ -3289,7 +3406,13 @@ pub fn _node_container_names(
         return Ok(Vec::new());
     }
     let argv = node_command(values, ssh_host, "docker ps --format '{{.Names}}'", worker);
-    let r = pyrt::run(&argv)?;
+    let r = pyrt::run(&argv).map_err(|e| {
+        e.frame(setup_frame(
+            2074,
+            "_node_container_names",
+            "    r = subprocess.run(argv, capture_output=True, text=True)\n",
+        ))
+    })?;
     if r.returncode != 0 {
         let at = worker
             .filter(|w| !w.is_empty())
@@ -3338,12 +3461,12 @@ pub fn configure_serve_clients(
 ) -> PyResult<()> {
     let host = urlparse_hostname(base).unwrap_or_else(|| "localhost".into());
     let context_length = served_context(base, model);
-    match install_provider(&host, Some(model), context_length, Some(base)) {
+    match install_provider(&host, Some(model), context_length.clone(), Some(base)) {
         Ok(m) => io.ok(&m),
         Err(e) if e.is_exception() => io.warn(&format!("omp client config skipped: {}", e.text())),
         Err(e) => return Err(e),
     }
-    match install_hermes(&host, model, context_length, Some(base)) {
+    match install_hermes(&host, model, context_length.clone(), Some(base)) {
         Ok(m) => io.ok(&m),
         Err(e) if e.is_exception() => {
             io.warn(&format!("hermes client config skipped: {}", e.text()))
@@ -3390,6 +3513,18 @@ pub fn configure_serve_clients(
     Ok(())
 }
 
+/// A traceback entry for a line of setup.py.
+fn setup_frame(line: u32, func: &str, text: &str) -> String {
+    format!(
+        "  File \"{}\", line {line}, in {func}\n{text}",
+        join(&g().here, "setup.py")
+    )
+}
+
+/// shlex.split's frames above `read_token` (CPython 3.14's stdlib, at the path
+/// the cases were recorded with).
+const SHLEX_SPLIT_FRAMES: &str = "  File \"/usr/lib/python3.14/shlex.py\", line 312, in split\n    return list(lex)\n  File \"/usr/lib/python3.14/shlex.py\", line 299, in __next__\n    token = self.get_token()\n  File \"/usr/lib/python3.14/shlex.py\", line 107, in get_token\n    raw = self.read_token()\n";
+
 fn frame_quick_serve(line: u32, text: &str) -> String {
     format!(
         "  File \"{}\", line {line}, in quick_serve\n{text}",
@@ -3415,8 +3550,15 @@ pub fn quick_serve(
         io.err("usage: setup.py serve <lane index or name substring>");
         return Ok(2);
     }
-    let values = read_lane_env()?;
-    let ssh_host = urlparse_hostname(&default_base()?)
+    let values = read_lane_env()
+        .map_err(|e| e.frame(frame_quick_serve(2176, "    values = read_lane_env()\n")))?;
+    let base0 = default_base().map_err(|e| {
+        e.frame(frame_quick_serve(
+            2177,
+            "    ssh_host = (urllib.parse.urlparse(default_base()).hostname\n                                      ~~~~~~~~~~~~^^\n",
+        ))
+    })?;
+    let ssh_host = urlparse_hostname(&base0)
         .filter(|h| !h.is_empty())
         .or_else(|| values.get("lan-ip").filter(|v| !v.is_empty()).cloned())
         .or_else(|| values.get("head-ip").filter(|v| !v.is_empty()).cloned());
@@ -3452,7 +3594,12 @@ pub fn quick_serve(
                 io.err("no ssh host for the head node — run the wizard once first");
                 return Ok(1);
             };
-            return quick_serve_external(io, stacks[0], &values, host, skip_wait);
+            return quick_serve_external(io, stacks[0], &values, host, skip_wait).map_err(|e| {
+                e.frame(frame_quick_serve(
+                    2199,
+                    "    return quick_serve_external(io, stacks[0], values, ssh_host, skip_wait)\n",
+                ))
+            });
         }
         io.err(&format!(
             "no lane matches {} — run without arguments to list",
@@ -3482,7 +3629,12 @@ pub fn quick_serve(
     }
     io.header(lane.name);
 
-    let env = lane_env(lane_idx, &values)?;
+    let env = lane_env(lane_idx, &values).map_err(|e| {
+        e.frame(frame_quick_serve(
+            2220,
+            "    env = lane_env(lane_idx, values)\n",
+        ))
+    })?;
     let Some(ssh_host) = ssh_host else {
         io.err("no ssh host for the head node — run the wizard once first");
         return Ok(1);
@@ -3522,7 +3674,12 @@ pub fn quick_serve(
                 io.err(&e.text());
                 return Ok(1);
             }
-            Err(e) => return Err(e),
+            Err(e) => {
+                return Err(e.frame(frame_quick_serve(
+                    2243,
+                    "    names_by_node = {w: _node_container_names(values, ssh_host, w) for w in nodes}\n                        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n",
+                )));
+            }
         }
     }
     let names_of = |w: &Option<String>| -> Vec<String> {
@@ -3636,7 +3793,8 @@ pub fn quick_serve(
     }
 
     if !skip_assets {
-        let token = hf_token();
+        let token =
+            hf_token().map_err(|e| e.frame(frame_quick_serve(2304, "    token = hf_token()\n")))?;
         let cmds = match asset_commands(lane_idx, &values, Some(ssh_host)) {
             Ok(c) => c,
             Err(e) if e.kind() == "ValueError" => {
@@ -4206,7 +4364,12 @@ pub fn tests_chain(
     let configure_omp = io.confirm("Configure omp (weightless provider)?", true)?;
     let configure_hermes = io.confirm("Configure hermes (~/.hermes/config.yaml)?", true)?;
     if configure_omp {
-        let m = install_provider(&head_host, Some(&model), Some(context_length), Some(&base))?;
+        let m = install_provider(
+            &head_host,
+            Some(&model),
+            Some(context_length.clone()),
+            Some(&base),
+        )?;
         io.ok(&m);
         omp_roles_chain(io, &model)?;
     }
@@ -4345,13 +4508,22 @@ pub fn run(io: &mut dyn Io) -> PyResult<Option<i32>> {
             ],
             animate,
             0,
-        )?;
+        )
+        .map_err(|e| {
+            e.frame(setup_frame(
+                2694,
+                "run",
+                "    choice = io.menu(\"What to do:\", idle=getattr(io, \"animate_logo\", None), items=[\n        \"Serve — a lane on the rig (env → assets → deploy → clients/tests)\",\n    ...<2 lines>...\n        \"Endpoint — layered diagnosis + remote container status\",\n    ])\n",
+            ))
+        })?;
         if choice == 0 {
             if let Some(idx) = pick_lane(io)? {
                 return lane_chain(io, idx);
             }
         } else if choice == 1 {
-            return dash_chain(io).map(Some);
+            return dash_chain(io)
+                .map(Some)
+                .map_err(|e| e.frame(setup_frame(2705, "run", "    return dash_chain(io)\n")));
         } else if choice == 2 {
             return tests_chain(io, None, None).map(Some);
         } else {
@@ -4383,7 +4555,15 @@ pub fn dash_chain(io: &mut dyn Io) -> PyResult<i32> {
             .arg(&base)
             .exec()
     };
-    Err(pyrt::os_error(&err, None))
+    // os.execvp's own frames, then this function's; `run` adds its call site.
+    Err(pyrt::os_error(&err, None)
+        .frame("  File \"<frozen os>\", line 627, in _execvpe\n")
+        .frame("  File \"<frozen os>\", line 604, in execvp\n")
+        .frame(setup_frame(
+            2724,
+            "dash_chain",
+            "    os.execvp(sys.executable, [sys.executable, script, base])\n",
+        )))
 }
 
 pub fn completion(io: &mut dyn Io, rc: Option<i32>) {
@@ -4449,7 +4629,7 @@ pub fn main(argv: &[String]) -> PyResult<Option<i32>> {
     io.info("");
     splash_cli(&mut io)?;
     io.info("");
-    let rc = run(&mut io)?;
+    let rc = run(&mut io).map_err(|e| e.frame(setup_frame(2796, "main", "    rc = run(io)\n")))?;
     completion(&mut io, rc);
     Ok(rc)
 }

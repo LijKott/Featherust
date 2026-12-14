@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3430[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m2968[0m, in [35mmain[0m
+    sys.exit([31m_file_cmd[0m[1;31m(sys.argv[1], sys.argv[2:])[0m)
+             [31m~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m2218[0m, in [35m_file_cmd[0m
+    print(json.dumps(rep, indent=2) if a.json else [31mformat_inspect[0m[1;31m(rep)[0m)
+                                                   [31m~~~~~~~~~~~~~~[0m[1;31m^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m1372[0m, in [35mformat_inspect[0m
+    line += f"   {[31me['alphas'][0m[1;31m[dj['j']][0m:+.3f}"
+                  [31m~~~~~~~~~~~[0m[1;31m^^^^^^^^^[0m
+[1;35mIndexError[0m: [35mlist index out of range[0m

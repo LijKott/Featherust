@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3430[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m2968[0m, in [35mmain[0m
+    sys.exit([31m_file_cmd[0m[1;31m(sys.argv[1], sys.argv[2:])[0m)
+             [31m~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m2217[0m, in [35m_file_cmd[0m
+    rep = inspect_gguf(a.file, topk=a.topk)
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m1280[0m, in [35minspect_gguf[0m
+    / (entry["dirs"][a]["norm"] * [31mentry["dirs"][0m[1;31m[b][0m["norm"] + 1e-12)]
+                                  [31m~~~~~~~~~~~~~[0m[1;31m^^^[0m
+[1;35mIndexError[0m: [35mcannot fit 'int' into an index-sized integer[0m

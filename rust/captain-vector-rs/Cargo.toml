@@ -16,6 +16,8 @@ serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "
 mimalloc = { version = "0.1", features = ["local_dynamic_tls"] }
 pycompat = { path = "../pycompat" }
 indexmap = "2"
+num-bigint = "0.4"
+num-traits = "0.2"
 sha2 = "0.10"
 unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
 

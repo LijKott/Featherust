@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/lane.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/lane.py", line 306, in main
+    return cmd_up(a.name, a.ref, a.vector or None, a.alpha, a.dry_run)
+  File "[REPO]/weightless/scripts/lane.py", line 225, in cmd_up
+    lane = load_lane(name)
+  File "[REPO]/weightless/scripts/lane.py", line 49, in load_lane
+    _merge(lane, json.load(open(local)))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/scripts/lane.py", line 37, in _merge
+    base[k] = v
+    ~~~~^^^
+TypeError: 'str' object does not support item assignment

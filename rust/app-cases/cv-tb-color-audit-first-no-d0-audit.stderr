@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3430[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m2968[0m, in [35mmain[0m
+    sys.exit([31m_file_cmd[0m[1;31m(sys.argv[1], sys.argv[2:])[0m)
+             [31m~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m2220[0m, in [35m_file_cmd[0m
+    rep = audit_gguf(a.file, expect_sha256=a.expect_sha256 or None)
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m1714[0m, in [35maudit_gguf[0m
+    if layer_ids and len([31mgrouped[layer_ids[0]][0m[1;31m[0][0m) >= 64:
+                         [31m~~~~~~~~~~~~~~~~~~~~~[0m[1;31m^^^[0m
+[1;35mKeyError[0m: [35m0[0m

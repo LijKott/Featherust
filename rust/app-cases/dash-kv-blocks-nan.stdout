@@ -1,0 +1,12 @@
+weightless dash — http://lane.test:8000/dash-kvnan · watching 0m · window 30s · [..]
+
+  prefill     0.0 tok/s  now    0.0  peak    0.0  ▁
+  decode      0.0 tok/s  now    0.0  peak    0.0  ▁
+
+  requests   running 1  waiting 0  decode 0.0 tok/s/req
+  engine     busy 100%
+  kv cache   — used    prefix hit —
+  ttft       p50 —  p90 —  mean —   lifetime — (incl. queue wait)
+
+  done 0  ()
+  tokens    prompt 0   gen 0   this dash: +0 prompt   +0 gen

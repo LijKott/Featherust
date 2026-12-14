@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3430[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m2968[0m, in [35mmain[0m
+    sys.exit([31m_file_cmd[0m[1;31m(sys.argv[1], sys.argv[2:])[0m)
+             [31m~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m2217[0m, in [35m_file_cmd[0m
+    rep = inspect_gguf(a.file, topk=a.topk)
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m1260[0m, in [35minspect_gguf[0m
+    alphas, rank = ([31mglp_alphas[0m[1;31m(meta, sorted(grouped))[0m if is_glp
+                    [31m~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m893[0m, in [35mglp_alphas[0m
+    scales = [float(x) for x in [1;31mraw.split[0m(",")] if raw else [1.0] * k
+                                [1;31m^^^^^^^^^[0m
+[1;35mAttributeError[0m: [35m'float' object has no attribute 'split'[0m

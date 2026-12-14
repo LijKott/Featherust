@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2803, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2773, in main
+    return quick_serve(io, " ".join(args.lane).strip(),
+                       skip_assets=args.skip_assets, skip_wait=args.skip_wait)
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 2304, in quick_serve
+    token = hf_token()
+  File "[CWD]/rust/app-fixtures/setup/root/setup.py", line 659, in hf_token
+    token = f.read().strip()
+            ~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 3: invalid start byte

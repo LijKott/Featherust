@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "[REPO]/weightless/scripts/dash.py", line 1222, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "[REPO]/weightless/scripts/dash.py", line 1203, in main
+    screen.draw(render(args.url, snapshot(), c, info=info, width=width,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       error=error, paused=paused, baseline=baseline))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REPO]/weightless/scripts/dash.py", line 1044, in draw
+    print(text, end="\n\n", flush=True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 97: surrogates not allowed

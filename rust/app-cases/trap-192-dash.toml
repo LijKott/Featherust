@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "日本語", "--bench"]
+status.code = 2
+fs.sandbox = true

@@ -1,0 +1,2 @@
+vllm:num_requests_running{engine="0"} 1e308
+vllm:num_requests_running{engine="1"} 1e308

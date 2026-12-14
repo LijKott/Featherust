@@ -1,0 +1,1 @@
+{"schema": "weightless/lane/1", "name": 5, "homepage": "https://x.test/r.git", "pin": {"ref": "main"}, "glp": {"placement": "env", "env": {"path": "GLP_PATH"}}, "commands": {"check": ["python3", "-c", "print('checked')"], "up": ["python3", "-c", "print('up ok')"]}}

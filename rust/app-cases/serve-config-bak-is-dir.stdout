@@ -1,0 +1,7 @@
+== weightless serve ==
+Qwen TP=1 serving — single DGX Spark
+lane 1 is already serving qwen38-nvfp4 on http://lane.test:8078/v1 — refreshing client configs
+configured provider 'weightless' in rust/app-fixtures/setup/home/bakdir/.omp/agent/models.yml (all local lanes)
+configured hermes (model qwen38-nvfp4) in rust/app-fixtures/setup/home/bakdir/.hermes/config.yaml
+hermes on lane.test set to qwen38-nvfp4 (131,072 ctx)
+lane watchdog armed on lane.test

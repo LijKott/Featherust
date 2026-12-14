@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/scripts/task.py"[0m, line [35m139[0m, in [35m<module>[0m
+    sys.exit([31mmain[0m[1;31m()[0m)
+             [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/scripts/task.py"[0m, line [35m124[0m, in [35mmain[0m
+    s = scan(path)
+  File [35m"[REPO]/weightless/scripts/task.py"[0m, line [35m62[0m, in [35mscan[0m
+    ts = parse_ts([1;31mrec.get[0m("timestamp", ""))
+                  [1;31m^^^^^^^[0m
+[1;35mAttributeError[0m: [35m'list' object has no attribute 'get'[0m

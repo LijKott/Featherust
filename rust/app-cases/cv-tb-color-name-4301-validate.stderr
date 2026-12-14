@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3430[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m3070[0m, in [35mmain[0m
+    sys.exit([31mvalidate_gguf[0m[1;31m(a.validate)[0m)
+             [31m~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^[0m
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m1120[0m, in [35mvalidate_gguf[0m
+    pj = _parse_direction_name(name)
+  File [35m"[REPO]/weightless/tools/captain-vector/captain_vector.py"[0m, line [35m875[0m, in [35m_parse_direction_name[0m
+    return [31mint[0m[1;31m(m.group(1))[0m, int(m.group(2) or 0)
+           [31m~~~[0m[1;31m^^^^^^^^^^^^[0m
+[1;35mValueError[0m: [35mExceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit[0m

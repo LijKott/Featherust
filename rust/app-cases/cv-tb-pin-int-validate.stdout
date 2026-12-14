@@ -1,0 +1,11 @@
+  [PASS] glp.mode = 'project'
+  [PASS] glp.spec_version = 2
+  [PASS] glp.hook_point = 'residual_stream_post_layer'
+  [PASS] glp.derived_at = 'residual_stream_post_layer'
+  [PASS] glp.alpha_default present
+  [PASS] glp.rank present
+  [PASS] glp.orthonormal present
+  [PASS] general.base_model.0.name = Model
+  [PASS] general.base_model.0.organization = org
+  [PASS] general.base_model.0.version = 7
+  [PASS] general.base_model.0.repo_url = https://huggingface.co/org/Model

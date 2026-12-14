@@ -1,0 +1,6 @@
+lane up: ../../rust/app-fixtures/lane/lanes/env-path-true-alpha-1 @ main [dry-run]
+  $ git clone --depth 50 https://x.test/r.git home/.cache/weightless-lanes/tl (or fetch + checkout main)
+  env: [True]
+  $ python3 -c 'print('"'"'checked'"'"')'
+  $ python3 -c 'print('"'"'up ok'"'"')'
+dry-run: nothing executed

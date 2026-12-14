@@ -1,0 +1,4 @@
+bin.name = "weightless"
+args = ["dash", "http://lane.test:8000/dash-posbig", "--json", "--interval", "-0.0"]
+status.code = 2
+fs.sandbox = true

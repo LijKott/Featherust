@@ -1,0 +1,4 @@
+http GET http://lane.test:8000/dash-posbig/metrics
+http GET http://lane.test:8000/dash-posbig/metrics
+http GET http://lane.test:8000/dash-posbig/v1/models
+http GET http://lane.test:8000/dash-posbig/version

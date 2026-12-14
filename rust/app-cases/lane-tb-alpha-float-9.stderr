@@ -1,0 +1,4 @@
+usage: weightless lane up [-h] [--ref REF] [--vector VECTOR] [--alpha ALPHA]
+                          [--dry-run]
+                          name
+weightless lane up: error: argument --alpha: invalid float value: '1_.5'

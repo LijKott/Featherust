@@ -1,0 +1,139 @@
+{
+  "file": "tb-big-index.gguf",
+  "path": "rust/app-fixtures/cv/tb-big-index.gguf",
+  "identity": {
+    "sha256": "59192ffe689095aeb8ac9bda017ecb15c55608b09b6cd2474aa4bb638d330faf",
+    "bytes": 1184,
+    "tensors": 2,
+    "direction_tensors": 2,
+    "metadata_keys": 18
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "check": "tensor payloads do not overlap",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "no trailing bytes",
+      "detail": "1184 bytes, all in the header, metadata and tensor payloads"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.1: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "direction.999999999999999999999999999999999999999999: dtype",
+      "detail": "F32"
+    },
+    {
+      "level": "PASS",
+      "check": "direction.999999999999999999999999999999999999999999: shape",
+      "detail": ""
+    },
+    {
+      "level": "PASS",
+      "check": "uniform width",
+      "detail": "all directions 4 wide"
+    },
+    {
+      "level": "PASS",
+      "check": "direction tensors",
+      "detail": "2 steered layers"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.mode",
+      "detail": "project: subtractive projection, the GLP contract"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.spec_version",
+      "detail": "2"
+    },
+    {
+      "level": "PASS",
+      "check": "glp.hook_point",
+      "detail": "residual_stream_post_layer"
+    },
+    {
+      "level": "PASS",
+      "check": "rank",
+      "detail": "1: one fixed direction per layer"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas finite",
+      "detail": "effective alpha range [+0.500, +1.000]"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas non-negative",
+      "detail": "effective alpha range [+0.500, +1.000]"
+    },
+    {
+      "level": "PASS",
+      "check": "alphas in the published band",
+      "detail": "max effective alpha +1.000 (published vectors stay within +/-4)"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.name",
+      "detail": "Model"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.organization",
+      "detail": "org"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.version",
+      "detail": "0123456789abcdef0123456789abcdef01234567"
+    },
+    {
+      "level": "PASS",
+      "check": "general.base_model.0.repo_url",
+      "detail": "https://huggingface.co/org/Model"
+    },
+    {
+      "level": "PASS",
+      "check": "base commit pin",
+      "detail": "0123456789ab\u2026 is a full sha"
+    },
+    {
+      "level": "PASS",
+      "check": "unit directions",
+      "detail": "norms in [1.0000, 1.0000]"
+    },
+    {
+      "level": "PASS",
+      "check": "adjacent-layer alignment",
+      "detail": "cos(direction.L, direction.L+1) in [+0.500, +0.500], median +0.500: smooth across depth, the signature of a measured feature"
+    }
+  ],
+  "stats": {
+    "norm_min": 1.0,
+    "norm_max": 1.0,
+    "cos_prev_min": 0.5,
+    "cos_prev_median": 0.5
+  },
+  "verdict": {
+    "ok": true,
+    "fails": 0,
+    "warns": 0,
+    "statements": [
+      "every byte is accounted for: 2 direction tensors and 18 metadata keys over 1184 bytes, nothing hidden -- this file IS the complete behavioural delta, and the base model stays stock (pin: 0123456789ab\u2026)",
+      "the mechanism is h <- h - alpha*(h.d)d per layer, applied unconditionally and identically to every token of every prompt: it cannot fire on a trigger phrase, a date, or a name -- an input-conditional backdoor does not fit in this format",
+      "what this audit cannot prove: (1) semantic intent -- WHICH behaviour the directions remove; answer that with a behavioural eval, or re-derive the vector against a hash-verified stock base. (2) the base model itself -- verify its weights against the vendor's published hashes separately"
+    ]
+  }
+}
