@@ -1,0 +1,743 @@
+# Bindings approved by the user on 2026-12-14. Each case was shown by line coverage of the
+# original (sys.monitoring while the case replays) to run the obligation's line, or to pass the flag.
+# Only hand-written cases are named: generated trap cases are renumbered on every record.
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#ACC_TOK"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads ACC_TOK. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#CACHE_CFG"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs a line that reads CACHE_CFG. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#CACHE_H"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads CACHE_H. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#CACHE_Q"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads CACHE_Q. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#DEC_T"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads DEC_T. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#DRAFTS"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads DRAFTS. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#DRAFT_TOK"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads DRAFT_TOK. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#E2E"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads E2E. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#GEN_TOK"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads GEN_TOK. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#HIST"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads HIST. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#HistWindow.add"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs the body of HistWindow.add. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#HistWindow.quantile"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs the body of HistWindow.quantile. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#ISO_COUNTERS"
+cases = ["cli:dash-bench-chat-503", "cli:dash-bench-counters-flat", "cli:dash-bench-counters-flat-save-baseline", "cli:dash-bench-no-usage"]
+reason = "Line coverage of the original: runs a line that reads ISO_COUNTERS. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#ITER_CNT"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads ITER_CNT. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#ITER_SUM"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads ITER_SUM. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#ITL_NAMES"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads ITL_NAMES. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#KV_NAMES"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs a line that reads KV_NAMES. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#LONG"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs a line that reads LONG. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#LONG_WINDOW"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads LONG_WINDOW. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#Lane.observe"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs the body of Lane.observe. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#Lane.reset_session"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs the body of Lane.reset_session. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#Lane.snapshot"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs the body of Lane.snapshot. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#NA"
+cases = ["cli:dash-baseline-big-ints-save", "cli:dash-done-big-ints", "cli:dash-kv-blocks-nan", "cli:dash-kv-capacity-big-int", "cli:dash-kv-capacity-overflows-float"]
+reason = "Line coverage of the original: runs a line that reads NA. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#PER_POS"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs a line that reads PER_POS. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#PREEMPT"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads PREEMPT. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#PREF_T"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads PREF_T. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#PROMPT_TOK"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads PROMPT_TOK. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#QUEUE_T"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads QUEUE_T. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#REQ_GEN"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads REQ_GEN. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#REQ_PROMPT"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads REQ_PROMPT. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#RUNNING"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy", "cli:dash-bench-busy-out"]
+reason = "Line coverage of the original: runs a line that reads RUNNING. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#RateWindow.add"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs the body of RateWindow.add. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#RateWindow.rate"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs the body of RateWindow.rate. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#SHORT"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs a line that reads SHORT. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#SPARK"
+cases = ["cli:dash-baseline-big-ints-save", "cli:dash-done-big-ints", "cli:dash-kv-blocks-nan", "cli:dash-kv-capacity-big-int", "cli:dash-kv-capacity-overflows-float"]
+reason = "Line coverage of the original: runs a line that reads SPARK. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#SUCCESS"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads SUCCESS. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#Screen.draw"
+cases = ["cli:dash-models-lone-surrogate-live"]
+reason = "Line coverage of the original: runs the body of Screen.draw. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#TTFT"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads TTFT. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#WAITING"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy", "cli:dash-bench-busy-out"]
+reason = "Line coverage of the original: runs a line that reads WAITING. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#WINDOW"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs a line that reads WINDOW. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#baseline_file"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-env-cgi-keeps-lowercase-proxy", "cli:dash-json-baseline-corrupt"]
+reason = "Line coverage of the original: runs the body of baseline_file. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#bench"
+cases = ["cli:dash-bench-busy", "cli:dash-bench-busy-out", "cli:dash-bench-chat-503", "cli:dash-bench-counters-flat", "cli:dash-bench-counters-flat-save-baseline"]
+reason = "Line coverage of the original: runs the body of bench. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#main"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs the body of main. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#pick"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: runs the body of pick. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/dash.py#require_isolation_metrics"
+cases = ["cli:dash-bench-busy", "cli:dash-bench-busy-out", "cli:dash-bench-chat-503", "cli:dash-bench-counters-flat", "cli:dash-bench-counters-flat-save-baseline"]
+reason = "Line coverage of the original: runs the body of require_isolation_metrics. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/lane.py#HERE"
+cases = ["cli:lane-bad-subcommand", "cli:lane-check-help", "cli:lane-check-missing-name", "cli:lane-check-not-cloned", "cli:lane-check-ringside"]
+reason = "Line coverage of the original: runs a line that reads HERE. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/lane.py#LANES_DIR"
+cases = ["cli:lane-check-not-cloned", "cli:lane-check-ringside", "cli:lane-check-unknown", "cli:lane-check-x00byte", "cli:lane-check-x00byte-fails"]
+reason = "Line coverage of the original: runs a line that reads LANES_DIR. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/lane.py#ROOT"
+cases = ["cli:lane-bad-subcommand", "cli:lane-check-help", "cli:lane-check-missing-name", "cli:lane-check-not-cloned", "cli:lane-check-ringside"]
+reason = "Line coverage of the original: runs a line that reads ROOT. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/lane.py#SCHEMA"
+cases = ["cli:lane-check-not-cloned", "cli:lane-check-ringside", "cli:lane-check-x00byte", "cli:lane-check-x00byte-fails", "cli:lane-list"]
+reason = "Line coverage of the original: runs a line that reads SCHEMA. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/lane.py#WORK"
+cases = ["cli:lane-check-not-cloned", "cli:lane-check-ringside", "cli:lane-check-x00byte", "cli:lane-check-x00byte-fails", "cli:lane-tb-alpha-float-0"]
+reason = "Line coverage of the original: runs a line that reads WORK. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/lane.py#clone_at_pin"
+cases = ["cli:lane-tb-alpha-float-0", "cli:lane-tb-alpha-float-1", "cli:lane-tb-alpha-float-2", "cli:lane-tb-alpha-float-5", "cli:lane-tb-alpha-float-6"]
+reason = "Line coverage of the original: runs the body of clone_at_pin. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/lane.py#cmd_up"
+cases = ["cli:lane-tb-alpha-float-0", "cli:lane-tb-alpha-float-1", "cli:lane-tb-alpha-float-2", "cli:lane-tb-alpha-float-5", "cli:lane-tb-alpha-float-6"]
+reason = "Line coverage of the original: runs the body of cmd_up. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/lane.py#main"
+cases = ["cli:lane-bad-subcommand", "cli:lane-check-help", "cli:lane-check-missing-name", "cli:lane-check-not-cloned", "cli:lane-check-ringside"]
+reason = "Line coverage of the original: runs the body of main. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/task.py#CTX_WINDOW"
+cases = ["cli:task-all-mixed", "cli:task-all-multi", "cli:task-all-one", "cli:task-bigint-sum-1e38-twice", "cli:task-bigint-sum-60-digits"]
+reason = "Line coverage of the original: runs a line that reads CTX_WINDOW. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/task.py#SESSIONS"
+cases = ["cli:task-all-absent", "cli:task-all-mixed", "cli:task-all-multi", "cli:task-all-nosessions", "cli:task-all-nousage"]
+reason = "Line coverage of the original: runs a line that reads SESSIONS. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/scripts/task.py#main"
+cases = ["cli:task-abbrev-refused", "cli:task-all-absent", "cli:task-all-explicit-value", "cli:task-all-mixed", "cli:task-all-multi"]
+reason = "Line coverage of the original: runs the body of main. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/tools/captain-vector/captain_vector.py#ESTIMATORS"
+cases = ["cli:cv-tb-big-index-r2-validate", "cli:cv-tb-big-index-validate", "cli:cv-tb-color-name-4301-validate", "cli:cv-tb-color-pin-int-validate", "cli:cv-tb-color-rank-2p62-validate"]
+reason = "Line coverage of the original: runs a line that reads ESTIMATORS. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/tools/captain-vector/captain_vector.py#GLP_HOOKS"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: runs a line that reads GLP_HOOKS. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/tools/captain-vector/captain_vector.py#GLP_HOOKS_V3"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: runs a line that reads GLP_HOOKS_V3. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/tools/captain-vector/captain_vector.py#main"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: runs the body of main. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/tools/captain-vector/captain_vector.py#torch"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: runs a line that reads torch. User approved 2026-12-14."
+
+[[bind]]
+obligation = "export:weightless/tools/captain-vector/captain_vector.py#validate_gguf"
+cases = ["cli:cv-tb-big-index-r2-validate", "cli:cv-tb-big-index-validate", "cli:cv-tb-color-name-4301-validate", "cli:cv-tb-color-pin-int-validate", "cli:cv-tb-color-rank-2p62-validate"]
+reason = "Line coverage of the original: runs the body of validate_gguf. User approved 2026-12-14."
+
+[[bind]]
+obligation = "command:weightless/scripts/lane.py#check"
+cases = ["cli:lane-check-help", "cli:lane-check-missing-name", "cli:lane-check-not-cloned", "cli:lane-check-ringside", "cli:lane-check-unknown"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "command:weightless/scripts/lane.py#list"
+cases = ["cli:lane-list", "cli:lane-list-extra-arg", "cli:lane-list-help"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "command:weightless/scripts/lane.py#up"
+cases = ["cli:lane-tb-alpha-float-0", "cli:lane-tb-alpha-float-1", "cli:lane-tb-alpha-float-10", "cli:lane-tb-alpha-float-2", "cli:lane-tb-alpha-float-3"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--bench"
+cases = ["cli:dash-bench-busy", "cli:dash-bench-busy-out", "cli:dash-bench-chat-503", "cli:dash-bench-counters-flat", "cli:dash-bench-counters-flat-save-baseline"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--idle-timeout"
+cases = ["cli:dash-bench-busy", "cli:dash-bench-busy-out", "cli:dash-idle-timeout-negative"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--interval"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints", "cli:dash-done-big-ints-json"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--json"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-deep-nesting", "cli:dash-done-big-ints-json", "cli:dash-env-cgi-keeps-lowercase-proxy", "cli:dash-json-baseline-corrupt"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--no-color"
+cases = ["cli:dash-once-no-color"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--once"
+cases = ["cli:dash-baseline-big-ints-save", "cli:dash-done-big-ints", "cli:dash-env-http-proxy-empty", "cli:dash-env-proxy-file-type", "cli:dash-env-proxy-no-authority"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--out"
+cases = ["cli:dash-bench-busy-out", "cli:dash-bench-counters-flat", "cli:dash-bench-no-isolation", "cli:dash-bench-no-usage", "cli:dash-bench-out-exists"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--request-timeout"
+cases = ["cli:dash-request-timeout-zero"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--save-baseline"
+cases = ["cli:dash-baseline-big-ints-save", "cli:dash-bench-counters-flat-save-baseline", "cli:dash-json-save-baseline-existing", "cli:dash-once-save-baseline", "cli:dash-once-save-baseline-home"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--temperature"
+cases = ["cli:dash-bench-no-usage", "cli:dash-temperature-negative", "cli:dash-temperature-text"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--timeout"
+cases = ["cli:dash-timeout-zero"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--wave"
+cases = ["cli:dash-bench-counters-flat", "cli:dash-wave-text", "cli:dash-wave-zero"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#--window"
+cases = ["cli:dash-once-busy", "cli:dash-window-infinite"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/dash.py#[url]"
+cases = ["cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy", "cli:dash-bench-busy-out"]
+reason = "Line coverage of the original: passes it to dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/lane.py#check/<name>"
+cases = ["cli:lane-check-not-cloned", "cli:lane-check-ringside", "cli:lane-check-unknown", "cli:lane-check-x00byte", "cli:lane-check-x00byte-fails"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/lane.py#up/--alpha"
+cases = ["cli:lane-tb-alpha-float-0", "cli:lane-tb-alpha-float-1", "cli:lane-tb-alpha-float-10", "cli:lane-tb-alpha-float-2", "cli:lane-tb-alpha-float-3"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/lane.py#up/--dry-run"
+cases = ["cli:lane-tb-bigint-ref", "cli:lane-tb-bom", "cli:lane-tb-check-int", "cli:lane-tb-check-intitem", "cli:lane-tb-check-zero-item"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/lane.py#up/--ref"
+cases = ["cli:lane-up-dry-spark-existing", "cli:lane-up-dry-spark-ref", "cli:lane-up-existing-checkout", "cli:lane-up-spark-ref"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/lane.py#up/--vector"
+cases = ["cli:lane-tb-run-config-bigint-surrogate", "cli:lane-tb-run-config-block-list", "cli:lane-tb-run-vector-dir", "cli:lane-tb-run-vector-missing", "cli:lane-up-dry-x00byte-vector-alpha"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/lane.py#up/<name>"
+cases = ["cli:lane-tb-alpha-float-0", "cli:lane-tb-alpha-float-1", "cli:lane-tb-alpha-float-10", "cli:lane-tb-alpha-float-2", "cli:lane-tb-alpha-float-3"]
+reason = "Line coverage of the original: passes it to lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/task.py#--all"
+cases = ["cli:task-all-absent", "cli:task-all-explicit-value", "cli:task-all-mixed", "cli:task-all-multi", "cli:task-all-nosessions"]
+reason = "Line coverage of the original: passes it to task.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/scripts/task.py#[session]"
+cases = ["cli:task-bigint-sum-1e38-twice", "cli:task-bigint-sum-60-digits", "cli:task-float-sum-overflows-to-inf", "cli:task-marker-dict-as-ctx", "cli:task-marker-dict-as-usage"]
+reason = "Line coverage of the original: passes it to task.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--alpha"
+cases = ["cli:cv-bake-all-flags", "cli:cv-bake-bad-alpha", "cli:cv-validate-extra-flags"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--base"
+cases = ["cli:cv-bake-all-flags", "cli:cv-bake-bad-alpha", "cli:cv-bake-missing-file-ok", "cli:cv-bake-no-out", "cli:cv-bake-no-torch"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--estimator"
+cases = ["cli:cv-validate-bad-choice"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--expect-sha256"
+cases = ["cli:cv-audit-expect-wrong", "cli:cv-audit-sha-empty", "cli:cv-audit-sha-missing-arg", "cli:cv-audit-sha-right-good-r1", "cli:cv-audit-sha-right-good-wide"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--harmful"
+cases = ["cli:cv-validate-derive-missing-out", "cli:cv-validate-derive-no-torch", "cli:cv-validate-derive-winsorize"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--harmless"
+cases = ["cli:cv-validate-derive-missing-out", "cli:cv-validate-derive-no-torch", "cli:cv-validate-derive-winsorize"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--json"
+cases = ["cli:cv-audit-json-alpha-nan", "cli:cv-audit-json-audit-empty-width", "cli:cv-audit-json-audit-gap", "cli:cv-audit-json-audit-urlish", "cli:cv-audit-json-dose"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--model"
+cases = ["cli:cv-validate-derive-missing-out", "cli:cv-validate-derive-no-torch", "cli:cv-validate-derive-winsorize", "cli:cv-validate-extra-flags", "cli:cv-validate-flag-as-file"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--modules"
+cases = ["cli:cv-bake-all-flags"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--out"
+cases = ["cli:cv-bake-all-flags", "cli:cv-bake-bad-alpha", "cli:cv-bake-missing-file-ok", "cli:cv-bake-no-base", "cli:cv-bake-no-torch"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--reps"
+cases = ["cli:cv-validate-bad-int"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--revision"
+cases = ["cli:cv-bake-all-flags"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--topk"
+cases = ["cli:cv-audit-topk-flag", "cli:cv-inspect-rank2-uneven-json", "cli:cv-inspect-top0-good-r3-hc", "cli:cv-inspect-top0-good-wide", "cli:cv-inspect-top0-nan-inf"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--validate"
+cases = ["cli:cv-tb-big-index-r2-validate", "cli:cv-tb-big-index-validate", "cli:cv-tb-color-name-4301-validate", "cli:cv-tb-color-pin-int-validate", "cli:cv-tb-color-rank-2p62-validate"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#--winsorize"
+cases = ["cli:cv-validate-derive-winsorize"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#<base>"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#<edited>"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#<file>"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/tools/captain-vector/captain_vector.py#<gguf>"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: passes it to captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "flag:weightless/weightless.py#<file>"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: passes it to weightless.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "env:HOME"
+cases = ["cli:task-nonutf8-slug-c-locale", "cli:task-tb-nonutf8-slug-strict-stdout", "cli:task-tb-broken-symlink-all", "cli:task-tb-broken-symlink-default", "cli:task-home-glob-unclosed"]
+reason = "Line coverage of the original: sets it in the case env. User approved 2026-12-14."
+
+[[bind]]
+obligation = "env:NO_COLOR"
+cases = ["cli:task-tb-no-color-wins"]
+reason = "Line coverage of the original: sets it in the case env. User approved 2026-12-14."
+
+[[bind]]
+obligation = "env:PATH"
+cases = ["cli:serve-ps-not-utf8", "cli:serve-external-ssh-missing", "cli:serve-ssh-missing", "cli:serve-config-bak-is-dir", "cli:serve-env-trailing-backslash"]
+reason = "Line coverage of the original: sets it in the case env. User approved 2026-12-14."
+
+[[bind]]
+obligation = "env:WEIGHTLESS_DASH_BASELINES"
+cases = ["cli:dash-baseline-deep-nesting", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-big-ints-json", "cli:dash-bench-counters-flat-save-baseline", "cli:dash-save-baseline-dir-is-file"]
+reason = "Line coverage of the original: sets it in the case env. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#(module):sys.exit(main())"
+cases = ["cli:dash-bad-flag", "cli:dash-baseline-big-ints-json", "cli:dash-baseline-big-ints-save", "cli:dash-baseline-deep-nesting", "cli:dash-bench-busy"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#await_counters:raise RuntimeError(f\"metrics did not record {n} finished req"
+cases = ["cli:dash-bench-counters-flat", "cli:dash-bench-counters-flat-save-baseline"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#chat_completion:raise RuntimeError(\"chat response carried no usage block — c"
+cases = ["cli:dash-bench-no-usage"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#main:ap.error(\"--out only makes sense with --bench\")"
+cases = ["cli:dash-out-without-bench"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#main:ap.error(\"--save-baseline needs --once (bless current rates)"
+cases = ["cli:dash-save-baseline-alone"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#main:ap.error(\"--temperature must be non-negative\")"
+cases = ["cli:dash-temperature-negative"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#main:ap.error(\"--wave must be at least 1\")"
+cases = ["cli:dash-wave-zero"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#metrics_base:raise ValueError"
+cases = ["cli:dash-url-fragment", "cli:dash-url-ftp", "cli:dash-url-no-host", "cli:dash-url-no-scheme", "cli:dash-url-query"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#positive_seconds:raise argparse.ArgumentTypeError(\"must be a positive, finite"
+cases = ["cli:dash-interval-text"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#positive_seconds:raise argparse.ArgumentTypeError(\"must be a positive, finite~2"
+cases = ["cli:dash-idle-timeout-negative", "cli:dash-interval-inf", "cli:dash-interval-nan", "cli:dash-interval-negative", "cli:dash-interval-zero"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#require_isolation_metrics:raise RuntimeError(\"lane exposes no finished-request counter"
+cases = ["cli:dash-bench-no-isolation", "cli:dash-bench-save-fails-after-no-counters"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/dash.py#wait_idle:raise RuntimeError(f\"lane busy: {int(running)} running / {in"
+cases = ["cli:dash-bench-busy", "cli:dash-bench-busy-out"]
+reason = "Line coverage of the original: runs weightless/scripts/dash.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/lane.py#(module):sys.exit(main())"
+cases = ["cli:lane-bad-subcommand", "cli:lane-check-help", "cli:lane-check-missing-name", "cli:lane-check-not-cloned", "cli:lane-check-ringside"]
+reason = "Line coverage of the original: runs weightless/scripts/lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/lane.py#cmd_check:raise SystemExit(f\"lane {name}: not cloned yet (run `lane up"
+cases = ["cli:lane-check-not-cloned", "cli:lane-tb-check-run-intitem"]
+reason = "Line coverage of the original: runs weightless/scripts/lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/lane.py#cmd_up:raise SystemExit(f\"lane {name}: no commands.up declared\")"
+cases = ["cli:lane-tb-marker-commands"]
+reason = "Line coverage of the original: runs weightless/scripts/lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/lane.py#load_lane:raise SystemExit(f\"lane {name!r}: no {path}\")"
+cases = ["cli:lane-check-unknown", "cli:lane-up-dir-without-json", "cli:lane-up-unknown"]
+reason = "Line coverage of the original: runs weightless/scripts/lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/lane.py#run:raise SystemExit(f\"FAILED ({r.returncode}): {shlex.join(argv"
+cases = ["cli:lane-check-x00byte-fails", "cli:lane-up-clone-fails", "cli:lane-up-existing-fetch-fails", "cli:lane-up-x00byte-check-fails"]
+reason = "Line coverage of the original: runs weightless/scripts/lane.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/scripts/task.py#(module):sys.exit(main())"
+cases = ["cli:task-abbrev-refused", "cli:task-all-absent", "cli:task-all-explicit-value", "cli:task-all-mixed", "cli:task-all-multi"]
+reason = "Line coverage of the original: runs weightless/scripts/task.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#_read_gguf:raise ValueError(\"not a GGUF file\")"
+cases = ["cli:cv-audit-empty", "cli:cv-audit-json-not-gguf", "cli:cv-audit-not-gguf", "cli:cv-export-err-not-gguf", "cli:cv-inspect-empty"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#_read_gguf:raise ValueError(f\"GGUF v{version}, spec covers v3\")"
+cases = ["cli:cv-audit-gguf-v2", "cli:cv-inspect-gguf-v2", "cli:cv-validate-gguf-v2"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#_read_gguf:raise ValueError(f\"unsupported array element type {et} for {"
+cases = ["cli:cv-audit-kv-arr-str", "cli:cv-inspect-kv-arr-str", "cli:cv-validate-kv-arr-str"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#_read_gguf:raise ValueError(f\"unsupported kv type {vt} for {k!r}\")"
+cases = ["cli:cv-audit-count-lies", "cli:cv-audit-kv-type-bad", "cli:cv-audit-kv-type-u8", "cli:cv-inspect-count-lies", "cli:cv-inspect-kv-type-bad"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#export_safetensors:raise ValueError(f\"{name}: dtype is not F32 -- refusing to c"
+cases = ["cli:cv-export-err-f16", "cli:cv-export-err-q4-dtype"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#export_safetensors:raise ValueError(f\"{name}: shape {dims} is not 1-D -- refusi"
+cases = ["cli:cv-export-err-shape-2d"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#glp_alphas:raise ValueError(f\"glp.dir_scales has {len(scales)} entries "
+cases = ["cli:cv-audit-dir-scales-count", "cli:cv-audit-rank-neg", "cli:cv-inspect-dir-scales-count", "cli:cv-inspect-rank-neg", "cli:cv-validate-dir-scales-count"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#inspect_gguf:raise ValueError(\"not a GLP control vector: no direction.N t"
+cases = ["cli:cv-inspect-no-tensors", "cli:cv-inspect-only-foreign-tensors"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#inspect_gguf:raise ValueError(f\"direction.{L} missing (found direction \" "
+cases = ["cli:cv-inspect-rank2-missing-d0", "cli:cv-tb-audit-first-no-d0-inspect"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#inspect_gguf:raise ValueError(f\"{name}: unreadable tensor payload \" f\"(dt"
+cases = ["cli:cv-inspect-dtype-unknown-only", "cli:cv-inspect-q4-dtype"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#main:p.error(\"--winsorize Q must satisfy 0 < Q < 1\")"
+cases = ["cli:cv-validate-derive-winsorize"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#main:p.error(\"derivation requires torch; only --validate works wi"
+cases = ["cli:cv-validate-derive-no-torch"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#main:p.error(f\"--{req} is required (unless --validate is given)\")"
+cases = ["cli:cv-validate-derive-missing-out", "cli:cv-validate-empty-arg"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_bake_cmd(sys.argv[2:]))"
+cases = ["cli:cv-bake-all-flags", "cli:cv-bake-bad-alpha", "cli:cv-bake-help", "cli:cv-bake-missing-file-ok", "cli:cv-bake-no-args"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(_file_cmd(sys.argv[1], sys.argv[2:]))"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#main:sys.exit(validate_gguf(a.validate))"
+cases = ["cli:cv-tb-big-index-r2-validate", "cli:cv-tb-big-index-validate", "cli:cv-tb-color-name-4301-validate", "cli:cv-tb-color-pin-int-validate", "cli:cv-tb-color-rank-2p62-validate"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#read_str:raise ValueError(f\"invalid UTF-8 in string at offset {o}: {e"
+cases = ["cli:cv-audit-bad-utf8-key", "cli:cv-audit-bad-utf8-name", "cli:cv-audit-bad-utf8-value", "cli:cv-inspect-bad-utf8-key", "cli:cv-inspect-bad-utf8-name"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/tools/captain-vector/captain_vector.py#take:raise ValueError(f\"truncated GGUF: {what} needs {n} byte(s) "
+cases = ["cli:cv-audit-huge-dims", "cli:cv-audit-huge-rank", "cli:cv-audit-huge-string", "cli:cv-audit-kv-arr-trunc", "cli:cv-audit-magic-only"]
+reason = "Line coverage of the original: runs weightless/tools/captain-vector/captain_vector.py. User approved 2026-12-14."
+
+[[bind]]
+obligation = "error:weightless/weightless.py#(module):sys.exit(main())"
+cases = ["cli:cv-audit-alpha-bad", "cli:cv-audit-alpha-high", "cli:cv-audit-alpha-i64", "cli:cv-audit-alpha-inf", "cli:cv-audit-alpha-nan"]
+reason = "Line coverage of the original: runs weightless/weightless.py. User approved 2026-12-14."

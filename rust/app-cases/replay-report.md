@@ -1,9 +1,9 @@
 # App replay
 
-Build: `rust/app/target/release/weightless`
+Build: `python3 weightless/weightless.py`
 
-Passed: 1269/1269
+Passed: 1/1
 
-Fallback rate: 0.0% (0/1269 cases answered by the original)
+Fallback rate: not reported by this build
 
 Every case matches.

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Fake Hugging Face CLI for the lane cases: `hf download REPO FILE --revision R --local-dir D`
+# writes a small stand-in vector to D/FILE. FAKE_HF_FAIL=1 makes the download fail.
+echo "[fake hf] $*"
+if [ -n "$FAKE_HF_FAIL" ]; then
+  echo "hf: 404 Client Error: Repository Not Found" >&2
+  exit 1
+fi
+file=$3
+dir=
+while [ $# -gt 0 ]; do
+  [ "$1" = "--local-dir" ] && dir=$2
+  shift
+done
+printf 'fake glp vector\n' > "$dir/$file"
