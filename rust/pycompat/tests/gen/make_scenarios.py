@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Writes scenarios.json (routes for the stub + the urlopen scenarios). Edit this file,
+"""Writes scenarios.json. `openssl_dependent=True` marks a scenario whose error text is
+chosen by OpenSSL itself (which error it queues for a non-TLS reply or a clean EOF in
+the handshake): the Rust test compares it exactly only when its OpenSSL major.minor equals
+the one the fixture was recorded with, and otherwise checks the exception classes and the
+shape of the message.
+
+ (routes for the stub + the urlopen scenarios). Edit this file,
 run it, then run gen.py to re-record the fixtures."""
 import json
 import os
@@ -210,10 +216,10 @@ sc("https-ip-mismatch", "https://127.0.0.1:{TLSPORT}/ok/metrics", CA)
 sc("https-name-mismatch", "https://other.test/ok/metrics", dict(CA, https_proxy=P))
 sc("https-plain-server", "https://127.0.0.1:{PORT}/ok/metrics", CA, nolog=True)
 sc("https-hang", "https://127.0.0.1:{HANGPORT}/ok/metrics", CA, timeout=0.4)
-sc("https-garbage", "https://127.0.0.1:{GARBAGEPORT}/ok/metrics", CA)
+sc("https-garbage", "https://127.0.0.1:{GARBAGEPORT}/ok/metrics", CA, openssl_dependent=True)
 sc("https-eof", "https://127.0.0.1:{EOFPORT}/ok/metrics", CA)
 sc("http-eof", "http://127.0.0.1:{EOFPORT}/ok/metrics")
-sc("https-readeof", "https://127.0.0.1:{READEOFPORT}/ok/metrics", CA)
+sc("https-readeof", "https://127.0.0.1:{READEOFPORT}/ok/metrics", CA, openssl_dependent=True)
 sc("http-readeof", "http://127.0.0.1:{READEOFPORT}/ok/metrics")
 sc("https-hangbody", "https://localhost:{TLSPORT}/hangbody/metrics", CA, timeout=0.4)
 sc("https-hangstatus", "https://localhost:{TLSPORT}/hang/metrics", CA, timeout=0.4)

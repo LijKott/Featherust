@@ -1343,7 +1343,8 @@
    "url": "https://127.0.0.1:{GARBAGEPORT}/ok/metrics",
    "env": {
     "SSL_CERT_FILE": "{CERTS}/ca.pem"
-   }
+   },
+   "openssl_dependent": true
   },
   {
    "name": "https-eof",
@@ -1362,7 +1363,8 @@
    "url": "https://127.0.0.1:{READEOFPORT}/ok/metrics",
    "env": {
     "SSL_CERT_FILE": "{CERTS}/ca.pem"
-   }
+   },
+   "openssl_dependent": true
   },
   {
    "name": "http-readeof",

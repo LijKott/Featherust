@@ -9,7 +9,8 @@ Each scenario runs in a fresh interpreter (urllib reads the proxy environment on
 process): `urlopen(url, timeout=t).read()`, or for "data" a POST of that body with
 `headers={"Content-Type": "application/json"}` (what dash.py and setup.py send). The
 recorded result is the body (latin-1 text) or the exception's class, str() and repr(),
-plus every request the stub received. Port numbers are stored as {PORT}-style holes.
+plus every request the stub received. The OpenSSL version CPython used is stored too
+(see `openssl_dependent` in make_scenarios.py). Port numbers are stored as {PORT}-style holes.
 """
 import json
 import os
@@ -81,8 +82,13 @@ def main():
         print(sc["name"], json.dumps(res)[:160])
     dest = os.path.join(HERE, "..", "fixtures", "urllib.json")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
+    import ssl
+    doc = {"python": sys.version.split()[0],
+           "openssl": ssl.OPENSSL_VERSION,
+           "openssl_major_minor": "%d.%d" % ssl.OPENSSL_VERSION_INFO[:2],
+           "scenarios": out}
     with open(dest, "w") as f:
-        json.dump(out, f, indent=1, ensure_ascii=True)
+        json.dump(doc, f, indent=1, ensure_ascii=True)
         f.write("\n")
 
 

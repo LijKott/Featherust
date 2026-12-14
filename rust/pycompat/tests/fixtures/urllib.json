@@ -1,1655 +1,1660 @@
-[
- {
-  "name": "ok",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "bsl",
-  "result": {
-   "class": "http.client.BadStatusLine",
-   "str": "garbage\r\n",
-   "repr": "BadStatusLine('garbage\\r\\n')"
-  },
-  "requests": [
-   "GET /bsl/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "empty",
-  "result": {
-   "class": "http.client.RemoteDisconnected",
-   "str": "Remote end closed connection without response",
-   "repr": "RemoteDisconnected('Remote end closed connection without response')"
-  },
-  "requests": [
-   "GET /empty/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "reason",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 500: Oops",
-   "repr": "<HTTPError 500: 'Oops'>"
-  },
-  "requests": [
-   "GET /reason/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "dspace",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 500: Oops",
-   "repr": "<HTTPError 500: 'Oops'>"
-  },
-  "requests": [
-   "GET /dspace/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "latin",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 500: Fehl\u00e4r",
-   "repr": "<HTTPError 500: 'Fehl\u00e4r'>"
-  },
-  "requests": [
-   "GET /latin/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "utf8reason",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 500: Fehl\u00c3\u00a4r",
-   "repr": "<HTTPError 500: 'Fehl\u00c3\u00a4r'>"
-  },
-  "requests": [
-   "GET /utf8reason/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "noreason",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 503: ",
-   "repr": "<HTTPError 503: ''>"
-  },
-  "requests": [
-   "GET /noreason/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "status0",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 500: Weird",
-   "repr": "<HTTPError 500: 'Weird'>"
-  },
-  "requests": [
-   "GET /status0/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "status99",
-  "result": {
-   "class": "http.client.BadStatusLine",
-   "str": "HTTP/1.1 99 Low\r\n",
-   "repr": "BadStatusLine('HTTP/1.1 99 Low\\r\\n')"
-  },
-  "requests": [
-   "GET /status99/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "status1000",
-  "result": {
-   "class": "http.client.BadStatusLine",
-   "str": "HTTP/1.1 1000 High\r\n",
-   "repr": "BadStatusLine('HTTP/1.1 1000 High\\r\\n')"
-  },
-  "requests": [
-   "GET /status1000/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "status_ws",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 404: Gone",
-   "repr": "<HTTPError 404: 'Gone'>"
-  },
-  "requests": [
-   "GET /status_ws/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "http2",
-  "result": {
-   "class": "http.client.UnknownProtocol",
-   "str": "HTTP/2",
-   "repr": "UnknownProtocol('HTTP/2')"
-  },
-  "requests": [
-   "GET /http2/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "http10",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /http10/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "icy",
-  "result": {
-   "class": "http.client.BadStatusLine",
-   "str": "ICY 200 OK\r\n",
-   "repr": "BadStatusLine('ICY 200 OK\\r\\n')"
-  },
-  "requests": [
-   "GET /icy/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "onlyversion",
-  "result": {
-   "class": "http.client.BadStatusLine",
-   "str": "HTTP/1.1\r\n",
-   "repr": "BadStatusLine('HTTP/1.1\\r\\n')"
-  },
-  "requests": [
-   "GET /onlyversion/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "cont",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /cont/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "cont2",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /cont2/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "contmany",
-  "result": {
-   "class": "http.client.HTTPException",
-   "str": "got more than 100 interim responses",
-   "repr": "HTTPException('got more than 100 interim responses')"
-  },
-  "requests": [
-   "GET /contmany/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "longstatus",
-  "result": {
-   "class": "http.client.LineTooLong",
-   "str": "got more than 65536 bytes when reading status line",
-   "repr": "LineTooLong('got more than 65536 bytes when reading status line')"
-  },
-  "requests": [
-   "GET /longstatus/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "longheader",
-  "result": {
-   "class": "http.client.LineTooLong",
-   "str": "got more than 65536 bytes when reading header line",
-   "repr": "LineTooLong('got more than 65536 bytes when reading header line')"
-  },
-  "requests": [
-   "GET /longheader/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "manyheaders",
-  "result": {
-   "class": "http.client.HTTPException",
-   "str": "got more than 100 headers",
-   "repr": "HTTPException('got more than 100 headers')"
-  },
-  "requests": [
-   "GET /manyheaders/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "headers100",
-  "result": {
-   "class": "http.client.HTTPException",
-   "str": "got more than 100 headers",
-   "repr": "HTTPException('got more than 100 headers')"
-  },
-  "requests": [
-   "GET /headers100/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "fold",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /fold/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "dupcl",
-  "result": {
-   "ok": "vll"
-  },
-  "requests": [
-   "GET /dupcl/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "clspace",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /clspace/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "clplus",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /clplus/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "clneg",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /clneg/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "clbad",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /clbad/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "clunderscore",
-  "result": {
-   "ok": "vll"
-  },
-  "requests": [
-   "GET /clunderscore/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "clhuge",
-  "result": {
-   "class": "http.client.IncompleteRead",
-   "str": "IncompleteRead(9 bytes read, 99999999999999999999999999999999999999991 more expected)",
-   "repr": "IncompleteRead(9 bytes read, 99999999999999999999999999999999999999991 more expected)"
-  },
-  "requests": [
-   "GET /clhuge/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "short",
-  "result": {
-   "class": "http.client.IncompleteRead",
-   "str": "IncompleteRead(4 bytes read, 96 more expected)",
-   "repr": "IncompleteRead(4 bytes read, 96 more expected)"
-  },
-  "requests": [
-   "GET /short/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "badheaderline",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /badheaderline/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "colonfirst",
-  "result": {
-   "ok": "vll"
-  },
-  "requests": [
-   "GET /colonfirst/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "crheader",
-  "result": {
-   "ok": "vll"
-  },
-  "requests": [
-   "GET /crheader/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "lfonly",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /lfonly/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "tespace",
-  "result": {
-   "ok": "9\r\nvllm:x 1\n\r\n0\r\n\r\n"
-  },
-  "requests": [
-   "GET /tespace/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "teupper",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /teupper/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "tegzip",
-  "result": {
-   "ok": "9\r\nvllm:x 1\n\r\n0\r\n\r\n"
-  },
-  "requests": [
-   "GET /tegzip/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunk",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunk/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunktrunc",
-  "result": {
-   "class": "http.client.IncompleteRead",
-   "str": "IncompleteRead(5 bytes read)",
-   "repr": "IncompleteRead(5 bytes read)"
-  },
-  "requests": [
-   "GET /chunktrunc/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunkbadsize",
-  "result": {
-   "class": "http.client.IncompleteRead",
-   "str": "IncompleteRead(4 bytes read)",
-   "repr": "IncompleteRead(4 bytes read)"
-  },
-  "requests": [
-   "GET /chunkbadsize/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunkeof",
-  "result": {
-   "class": "http.client.IncompleteRead",
-   "str": "IncompleteRead(4 bytes read)",
-   "repr": "IncompleteRead(4 bytes read)"
-  },
-  "requests": [
-   "GET /chunkeof/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunknocrlf",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunknocrlf/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunk0x",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunk0x/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunkws",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunkws/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunkext",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunkext/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunkunderscore",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunkunderscore/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunktrailers",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunktrailers/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunkmanytrailers",
-  "result": {
-   "class": "http.client.HTTPException",
-   "str": "got more than 100 trailers",
-   "repr": "HTTPException('got more than 100 trailers')"
-  },
-  "requests": [
-   "GET /chunkmanytrailers/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunknotrailer",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunknotrailer/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "chunkneg",
-  "result": {
-   "class": "http.client.IncompleteRead",
-   "str": "IncompleteRead(5 bytes read)",
-   "repr": "IncompleteRead(5 bytes read)"
-  },
-  "requests": [
-   "GET /chunkneg/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "eofbody",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /eofbody/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "e404chunkbad",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 404: Not Found",
-   "repr": "<HTTPError 404: 'Not Found'>"
-  },
-  "requests": [
-   "GET /e404chunkbad/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "e500",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 500: Internal Server Error",
-   "repr": "<HTTPError 500: 'Internal Server Error'>"
-  },
-  "requests": [
-   "GET /e500/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "rel",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /rel/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirspace",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /redirspace/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/a%20b HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirlatin",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /redirlatin/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/%C3%A9%FF HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirftp",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error ftp error: [Errno 111] Connection refused>",
-   "repr": "URLError('ftp error: [Errno 111] Connection refused')"
-  },
-  "requests": [
-   "GET /redirftp/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirftphost",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno -2] Name or service not known>",
-   "repr": "URLError(gaierror(-2, 'Name or service not known'))"
-  },
-  "requests": [
-   "GET /redirftphost/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirftpnohost",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error ftp error: no host given>",
-   "repr": "URLError('ftp error: no host given')"
-  },
-  "requests": [
-   "GET /redirftpnohost/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirfile",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 302: Found - Redirection to url 'file:///etc/passwd' is not allowed",
-   "repr": "<HTTPError 302: \"Found - Redirection to url 'file:///etc/passwd' is not allowed\">"
-  },
-  "requests": [
-   "GET /redirfile/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirdata",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 301: Moved - Redirection to url 'data:,hi' is not allowed",
-   "repr": "<HTTPError 301: \"Moved - Redirection to url 'data:,hi' is not allowed\">"
-  },
-  "requests": [
-   "GET /redirdata/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirnohost",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 404: Not Found",
-   "repr": "<HTTPError 404: 'Not Found'>"
-  },
-  "requests": [
-   "GET /redirnohost/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET / HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirquery",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-   "repr": "<HTTPError 302: 'The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nFound'>"
-  },
-  "requests": [
-   "GET /redirquery/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /redirquery/metrics?q=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /redirquery/metrics?q=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /redirquery/metrics?q=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /redirquery/metrics?q=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirfrag",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /redirfrag/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/z HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirparams",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /redirparams/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/p;a=b?c HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "rediruri",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /rediruri/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/u HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirnone",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 302: Found",
-   "repr": "<HTTPError 302: 'Found'>"
-  },
-  "requests": [
-   "GET /redirnone/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redir307",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /redir307/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/t HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redir303",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /redir303/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/s HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirhttps",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)>",
-   "repr": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)'))"
-  },
-  "requests": [
-   "GET /redirhttps/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirdots",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /redirdots/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/ HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirbadipv6",
-  "result": {
-   "class": "ValueError",
-   "str": "Invalid IPv6 URL",
-   "repr": "ValueError('Invalid IPv6 URL')"
-  },
-  "requests": [
-   "GET /redirbadipv6/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "redirtrunc",
-  "result": {
-   "class": "http.client.IncompleteRead",
-   "str": "IncompleteRead(2 bytes read, 48 more expected)",
-   "repr": "IncompleteRead(2 bytes read, 48 more expected)"
-  },
-  "requests": [
-   "GET /redirtrunc/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "cyc0",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-   "repr": "<HTTPError 302: 'The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nFound'>"
-  },
-  "requests": [
-   "GET /cyc0/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc0/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc0/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc0/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /cyc0/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "self",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved",
-   "repr": "<HTTPError 301: 'The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nMoved'>"
-  },
-  "requests": [
-   "GET /self/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /self/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /self/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /self/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /self/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "many0",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
-   "repr": "<HTTPError 302: 'The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nFound'>"
-  },
-  "requests": [
-   "GET /many0/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many3/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many4/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many5/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many6/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many7/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many8/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many9/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /many10/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "hang",
-  "result": {
-   "class": "TimeoutError",
-   "str": "timed out",
-   "repr": "TimeoutError('timed out')"
-  },
-  "requests": [
-   "GET /hang/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "hangbody",
-  "result": {
-   "class": "TimeoutError",
-   "str": "timed out",
-   "repr": "TimeoutError('timed out')"
-  },
-  "requests": [
-   "GET /hangbody/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "hangchunk",
-  "result": {
-   "class": "TimeoutError",
-   "str": "timed out",
-   "repr": "TimeoutError('timed out')"
-  },
-  "requests": [
-   "GET /hangchunk/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "refused",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno 111] Connection refused>",
-   "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
-  },
-  "requests": []
- },
- {
-  "name": "post-ok",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "POST /ok/v1/chat/completions HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}"
-  ]
- },
- {
-  "name": "post-redir302",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "POST /rel/x HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}",
-   "GET /ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "post-redir307",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 307: Temporary Redirect",
-   "repr": "<HTTPError 307: 'Temporary Redirect'>"
-  },
-  "requests": [
-   "POST /redir307/x HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}"
-  ]
- },
- {
-  "name": "post-redir303",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "POST /redir303/x HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}",
-   "GET /ok/s HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "post-e500",
-  "result": {
-   "class": "urllib.error.HTTPError",
-   "str": "HTTP Error 500: Internal Server Error",
-   "repr": "<HTTPError 500: 'Internal Server Error'>"
-  },
-  "requests": [
-   "POST /e500/x HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}"
-  ]
- },
- {
-  "name": "plus-port",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:+{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "empty-port",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno 111] Connection refused>",
-   "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
-  },
-  "requests": []
- },
- {
-  "name": "nonnumeric-port",
-  "result": {
-   "class": "http.client.InvalidURL",
-   "str": "nonnumeric port: '8a'",
-   "repr": "InvalidURL(\"nonnumeric port: '8a'\")"
-  },
-  "requests": []
- },
- {
-  "name": "big-port",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno 111] Connection refused>",
-   "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
-  },
-  "requests": []
- },
- {
-  "name": "neg-port",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno -8] Servname not supported for ai_socktype>",
-   "repr": "URLError(gaierror(-8, 'Servname not supported for ai_socktype'))"
-  },
-  "requests": []
- },
- {
-  "name": "arabic-port",
-  "result": {
-   "class": "UnicodeEncodeError",
-   "str": "'latin-1' codec can't encode character '\\u0663' in position 10: ordinal not in range(256)",
-   "repr": "UnicodeEncodeError('latin-1', '127.0.0.1:\u0663', 10, 11, 'ordinal not in range(256)')"
-  },
-  "requests": []
- },
- {
-  "name": "nonascii-path",
-  "result": {
-   "class": "UnicodeEncodeError",
-   "str": "'ascii' codec can't encode character '\\xe9' in position 8: ordinal not in range(128)",
-   "repr": "UnicodeEncodeError('ascii', 'GET /ok/\u00e9 HTTP/1.1', 8, 9, 'ordinal not in range(128)')"
-  },
-  "requests": []
- },
- {
-  "name": "space-path",
-  "result": {
-   "class": "http.client.InvalidURL",
-   "str": "URL can't contain control characters. '/ok/a b' (found at least ' ')",
-   "repr": "InvalidURL(\"URL can't contain control characters. '/ok/a b' (found at least ' ')\")"
-  },
-  "requests": []
- },
- {
-  "name": "ctl-path",
-  "result": {
-   "class": "http.client.InvalidURL",
-   "str": "URL can't contain control characters. '/ok/a\\x01b' (found at least '\\x01')",
-   "repr": "InvalidURL(\"URL can't contain control characters. '/ok/a\\\\x01b' (found at least '\\\\x01')\")"
-  },
-  "requests": []
- },
- {
-  "name": "nohost",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error no host given>",
-   "repr": "URLError('no host given')"
-  },
-  "requests": []
- },
- {
-  "name": "userinfo",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno -2] Name or service not known>",
-   "repr": "URLError(gaierror(-2, 'Name or service not known'))"
-  },
-  "requests": []
- },
- {
-  "name": "quoted-host",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "ipv6-refused",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno 111] Connection refused>",
-   "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
-  },
-  "requests": []
- },
- {
-  "name": "frag",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "query",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/x?a=b HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "unknown-host",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno -2] Name or service not known>",
-   "repr": "URLError(gaierror(-2, 'Name or service not known'))"
-  },
-  "requests": []
- },
- {
-  "name": "latin1-host-direct",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno -2] Name or service not known>",
-   "repr": "URLError(gaierror(-2, 'Name or service not known'))"
-  },
-  "requests": []
- },
- {
-  "name": "nonlatin1-host-direct",
-  "result": {
-   "class": "UnicodeEncodeError",
-   "str": "'latin-1' codec can't encode character '\\uff48' in position 0: ordinal not in range(256)",
-   "repr": "UnicodeEncodeError('latin-1', '\uff48.invalid', 0, 1, 'ordinal not in range(256)')"
-  },
-  "requests": []
- },
- {
-  "name": "trailing-dot-host",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno -2] Name or service not known>",
-   "repr": "URLError(gaierror(-2, 'Name or service not known'))"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-ok",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-upper",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-both",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-empty-lower",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno -2] Name or service not known>",
-   "repr": "URLError(gaierror(-2, 'Name or service not known'))"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-auth",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nProxy-Authorization: Basic dXNAcjpwOnc=\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-auth-nopass",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-auth-utf8",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nProxy-Authorization: Basic w7w6w6k=\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-noscheme",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-path",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-noauthority",
-  "result": {
-   "class": "ValueError",
-   "str": "proxy URL with no authority: 'http:/x'",
-   "repr": "ValueError(\"proxy URL with no authority: 'http:/x'\")"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-socks",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error unknown url type: socks5>",
-   "repr": "URLError('unknown url type: socks5')"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-ftp-type",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error ftp error: [Errno 111] Connection refused>",
-   "repr": "URLError('ftp error: [Errno 111] Connection refused')"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-file-type",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error URL is missing a 'file:' scheme>",
-   "repr": "URLError(\"URL is missing a 'file:' scheme\")"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-https-type",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-refused",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno 111] Connection refused>",
-   "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-noproxy-star",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-noproxy-match",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-noproxy-port",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-noproxy-nomatch",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno -2] Name or service not known>",
-   "repr": "URLError(gaierror(-2, 'Name or service not known'))"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-cgi",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-nonascii-path",
-  "result": {
-   "class": "UnicodeEncodeError",
-   "str": "'ascii' codec can't encode character '\\xe9' in position 29: ordinal not in range(128)",
-   "repr": "UnicodeEncodeError('ascii', 'GET http://lane.test:8000/ok/\u00e9 HTTP/1.1', 29, 30, 'ordinal not in range(128)')"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-latin1-host",
-  "result": {
-   "class": "UnicodeEncodeError",
-   "str": "'ascii' codec can't encode character '\\xe4' in position 12: ordinal not in range(128)",
-   "repr": "UnicodeEncodeError('ascii', 'GET http://l\u00e4ne.test:8000/ok/x HTTP/1.1', 12, 13, 'ordinal not in range(128)')"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-nonlatin1-host",
-  "result": {
-   "class": "UnicodeEncodeError",
-   "str": "'ascii' codec can't encode character '\\uff48' in position 11: ordinal not in range(128)",
-   "repr": "UnicodeEncodeError('ascii', 'GET http://\uff48.test:8000/ok/x HTTP/1.1', 11, 12, 'ordinal not in range(128)')"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-quoted-host",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane%2Etest:8000/ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-ipv6-host",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://[fe80::1%25eth0]:8000/ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: [fe80::1%eth0]:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-ctl-host",
-  "result": {
-   "class": "http.client.InvalidURL",
-   "str": "URL can't contain control characters. 'http://lane\\x7f.test:8000/ok/x' (found at least '\\x7f')",
-   "repr": "InvalidURL(\"URL can't contain control characters. 'http://lane\\\\x7f.test:8000/ok/x' (found at least '\\\\x7f')\")"
-  },
-  "requests": []
- },
- {
-  "name": "proxy-redirect",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/rel/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET http://lane.test:8000/ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-redirect-auth",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/rel/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nProxy-Authorization: Basic dTpw\r\nConnection: close\r\n\r\n",
-   "GET http://lane.test:8000/ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nProxy-Authorization: Basic dTpw\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "proxy-post",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "POST http://lane.test:8000/ok/v1/chat/completions HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 10\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"m\": \"x\"}"
-  ]
- },
- {
-  "name": "proxy-post-auth",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "POST http://lane.test:8000/ok/v1/chat/completions HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 10\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nProxy-Authorization: Basic dTpw\r\nConnection: close\r\n\r\n{\"m\": \"x\"}"
-  ]
- },
- {
-  "name": "proxy-unknown-scheme-env",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET http://lane.test:8000/ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-ok",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-untrusted",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1085)>",
-   "repr": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1085)'))"
-  },
-  "requests": []
- },
- {
-  "name": "https-selfsigned",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)>",
-   "repr": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)'))"
-  },
-  "requests": []
- },
- {
-  "name": "https-ip-mismatch",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '127.0.0.1'. (_ssl.c:1085)>",
-   "repr": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '127.0.0.1'. (_ssl.c:1085)\"))"
-  },
-  "requests": []
- },
- {
-  "name": "https-name-mismatch",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'other.test'. (_ssl.c:1085)>",
-   "repr": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'other.test'. (_ssl.c:1085)\"))"
-  },
-  "requests": [
-   "CONNECT other.test:443 HTTP/1.1\r\nHost: other.test:443\r\n\r\n"
-  ]
- },
- {
-  "name": "https-plain-server",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error _ssl.c:1067: The handshake operation timed out>",
-   "repr": "URLError(TimeoutError('_ssl.c:1067: The handshake operation timed out'))"
-  },
-  "requests": []
- },
- {
-  "name": "https-hang",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error _ssl.c:1067: The handshake operation timed out>",
-   "repr": "URLError(TimeoutError('_ssl.c:1067: The handshake operation timed out'))"
-  },
-  "requests": []
- },
- {
-  "name": "https-garbage",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1085)>",
-   "repr": "URLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1085)'))"
-  },
-  "requests": []
- },
- {
-  "name": "https-eof",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno 104] Connection reset by peer>",
-   "repr": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
-  },
-  "requests": []
- },
- {
-  "name": "http-eof",
-  "result": {
-   "class": "ConnectionResetError",
-   "str": "[Errno 104] Connection reset by peer",
-   "repr": "ConnectionResetError(104, 'Connection reset by peer')"
-  },
-  "requests": []
- },
- {
-  "name": "https-readeof",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1085)>",
-   "repr": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1085)'))"
-  },
-  "requests": []
- },
- {
-  "name": "http-readeof",
-  "result": {
-   "class": "http.client.RemoteDisconnected",
-   "str": "Remote end closed connection without response",
-   "repr": "RemoteDisconnected('Remote end closed connection without response')"
-  },
-  "requests": []
- },
- {
-  "name": "https-hangbody",
-  "result": {
-   "class": "TimeoutError",
-   "str": "The read operation timed out",
-   "repr": "TimeoutError('The read operation timed out')"
-  },
-  "requests": [
-   "GET /hangbody/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-hangstatus",
-  "result": {
-   "class": "TimeoutError",
-   "str": "The read operation timed out",
-   "repr": "TimeoutError('The read operation timed out')"
-  },
-  "requests": [
-   "GET /hang/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-short",
-  "result": {
-   "class": "http.client.IncompleteRead",
-   "str": "IncompleteRead(4 bytes read, 96 more expected)",
-   "repr": "IncompleteRead(4 bytes read, 96 more expected)"
-  },
-  "requests": [
-   "GET /short/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-refused",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno 111] Connection refused>",
-   "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
-  },
-  "requests": []
- },
- {
-  "name": "https-chunk",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /chunk/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-redirect",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /rel/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
-   "GET /ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-post",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "POST /ok/v1/chat/completions HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}"
-  ]
- },
- {
-  "name": "https-connect",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "CONNECT localhost:8443 HTTP/1.1\r\nHost: localhost:8443\r\n\r\n",
-   "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:8443\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-connect-auth",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "CONNECT localhost:8443 HTTP/1.1\r\nProxy-Authorization: Basic dTpw\r\nHost: localhost:8443\r\n\r\n",
-   "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:8443\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-connect-ipv6",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error Tunnel connection failed: 403 Forbidden>",
-   "repr": "URLError(OSError('Tunnel connection failed: 403 Forbidden'))"
-  },
-  "requests": [
-   "CONNECT [::1]:8443 HTTP/1.1\r\nHost: ::1:8443\r\n\r\n"
-  ]
- },
- {
-  "name": "https-connect-default-port",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "CONNECT localhost:443 HTTP/1.1\r\nHost: localhost:443\r\n\r\n",
-   "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-connect-refused",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [Errno 111] Connection refused>",
-   "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
-  },
-  "requests": []
- },
- {
-  "name": "https-connect-https-proxy",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "CONNECT localhost:8443 HTTP/1.1\r\nHost: localhost:8443\r\n\r\n",
-   "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:8443\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-only-http-proxy",
-  "result": {
-   "ok": "vllm:x 1\n"
-  },
-  "requests": [
-   "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
-  ]
- },
- {
-  "name": "https-connect-407",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error Tunnel connection failed: 407 Proxy Authentication Required>",
-   "repr": "URLError(OSError('Tunnel connection failed: 407 Proxy Authentication Required'))"
-  },
-  "requests": [
-   "CONNECT deny.test:443 HTTP/1.1\r\nHost: deny.test:443\r\n\r\n"
-  ]
- },
- {
-  "name": "https-connect-bsl",
-  "result": {
-   "class": "http.client.BadStatusLine",
-   "str": "nonsense\r\n",
-   "repr": "BadStatusLine('nonsense\\r\\n')"
-  },
-  "requests": [
-   "CONNECT bsl.test:443 HTTP/1.1\r\nHost: bsl.test:443\r\n\r\n"
-  ]
- },
- {
-  "name": "https-connect-selfsigned",
-  "result": {
-   "class": "urllib.error.URLError",
-   "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)>",
-   "repr": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)'))"
-  },
-  "requests": [
-   "CONNECT selfsigned.test:443 HTTP/1.1\r\nHost: selfsigned.test:443\r\n\r\n"
-  ]
- }
-]
+{
+ "python": "3.14.10",
+ "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+ "openssl_major_minor": "3.5",
+ "scenarios": [
+  {
+   "name": "ok",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "bsl",
+   "result": {
+    "class": "http.client.BadStatusLine",
+    "str": "garbage\r\n",
+    "repr": "BadStatusLine('garbage\\r\\n')"
+   },
+   "requests": [
+    "GET /bsl/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "empty",
+   "result": {
+    "class": "http.client.RemoteDisconnected",
+    "str": "Remote end closed connection without response",
+    "repr": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   "requests": [
+    "GET /empty/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "reason",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 500: Oops",
+    "repr": "<HTTPError 500: 'Oops'>"
+   },
+   "requests": [
+    "GET /reason/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "dspace",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 500: Oops",
+    "repr": "<HTTPError 500: 'Oops'>"
+   },
+   "requests": [
+    "GET /dspace/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "latin",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 500: Fehl\u00e4r",
+    "repr": "<HTTPError 500: 'Fehl\u00e4r'>"
+   },
+   "requests": [
+    "GET /latin/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "utf8reason",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 500: Fehl\u00c3\u00a4r",
+    "repr": "<HTTPError 500: 'Fehl\u00c3\u00a4r'>"
+   },
+   "requests": [
+    "GET /utf8reason/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "noreason",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 503: ",
+    "repr": "<HTTPError 503: ''>"
+   },
+   "requests": [
+    "GET /noreason/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "status0",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 500: Weird",
+    "repr": "<HTTPError 500: 'Weird'>"
+   },
+   "requests": [
+    "GET /status0/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "status99",
+   "result": {
+    "class": "http.client.BadStatusLine",
+    "str": "HTTP/1.1 99 Low\r\n",
+    "repr": "BadStatusLine('HTTP/1.1 99 Low\\r\\n')"
+   },
+   "requests": [
+    "GET /status99/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "status1000",
+   "result": {
+    "class": "http.client.BadStatusLine",
+    "str": "HTTP/1.1 1000 High\r\n",
+    "repr": "BadStatusLine('HTTP/1.1 1000 High\\r\\n')"
+   },
+   "requests": [
+    "GET /status1000/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "status_ws",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 404: Gone",
+    "repr": "<HTTPError 404: 'Gone'>"
+   },
+   "requests": [
+    "GET /status_ws/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "http2",
+   "result": {
+    "class": "http.client.UnknownProtocol",
+    "str": "HTTP/2",
+    "repr": "UnknownProtocol('HTTP/2')"
+   },
+   "requests": [
+    "GET /http2/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "http10",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /http10/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "icy",
+   "result": {
+    "class": "http.client.BadStatusLine",
+    "str": "ICY 200 OK\r\n",
+    "repr": "BadStatusLine('ICY 200 OK\\r\\n')"
+   },
+   "requests": [
+    "GET /icy/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "onlyversion",
+   "result": {
+    "class": "http.client.BadStatusLine",
+    "str": "HTTP/1.1\r\n",
+    "repr": "BadStatusLine('HTTP/1.1\\r\\n')"
+   },
+   "requests": [
+    "GET /onlyversion/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "cont",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /cont/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "cont2",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /cont2/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "contmany",
+   "result": {
+    "class": "http.client.HTTPException",
+    "str": "got more than 100 interim responses",
+    "repr": "HTTPException('got more than 100 interim responses')"
+   },
+   "requests": [
+    "GET /contmany/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "longstatus",
+   "result": {
+    "class": "http.client.LineTooLong",
+    "str": "got more than 65536 bytes when reading status line",
+    "repr": "LineTooLong('got more than 65536 bytes when reading status line')"
+   },
+   "requests": [
+    "GET /longstatus/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "longheader",
+   "result": {
+    "class": "http.client.LineTooLong",
+    "str": "got more than 65536 bytes when reading header line",
+    "repr": "LineTooLong('got more than 65536 bytes when reading header line')"
+   },
+   "requests": [
+    "GET /longheader/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "manyheaders",
+   "result": {
+    "class": "http.client.HTTPException",
+    "str": "got more than 100 headers",
+    "repr": "HTTPException('got more than 100 headers')"
+   },
+   "requests": [
+    "GET /manyheaders/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "headers100",
+   "result": {
+    "class": "http.client.HTTPException",
+    "str": "got more than 100 headers",
+    "repr": "HTTPException('got more than 100 headers')"
+   },
+   "requests": [
+    "GET /headers100/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "fold",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /fold/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "dupcl",
+   "result": {
+    "ok": "vll"
+   },
+   "requests": [
+    "GET /dupcl/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "clspace",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /clspace/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "clplus",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /clplus/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "clneg",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /clneg/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "clbad",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /clbad/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "clunderscore",
+   "result": {
+    "ok": "vll"
+   },
+   "requests": [
+    "GET /clunderscore/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "clhuge",
+   "result": {
+    "class": "http.client.IncompleteRead",
+    "str": "IncompleteRead(9 bytes read, 99999999999999999999999999999999999999991 more expected)",
+    "repr": "IncompleteRead(9 bytes read, 99999999999999999999999999999999999999991 more expected)"
+   },
+   "requests": [
+    "GET /clhuge/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "short",
+   "result": {
+    "class": "http.client.IncompleteRead",
+    "str": "IncompleteRead(4 bytes read, 96 more expected)",
+    "repr": "IncompleteRead(4 bytes read, 96 more expected)"
+   },
+   "requests": [
+    "GET /short/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "badheaderline",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /badheaderline/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "colonfirst",
+   "result": {
+    "ok": "vll"
+   },
+   "requests": [
+    "GET /colonfirst/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "crheader",
+   "result": {
+    "ok": "vll"
+   },
+   "requests": [
+    "GET /crheader/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "lfonly",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /lfonly/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "tespace",
+   "result": {
+    "ok": "9\r\nvllm:x 1\n\r\n0\r\n\r\n"
+   },
+   "requests": [
+    "GET /tespace/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "teupper",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /teupper/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "tegzip",
+   "result": {
+    "ok": "9\r\nvllm:x 1\n\r\n0\r\n\r\n"
+   },
+   "requests": [
+    "GET /tegzip/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunk",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunk/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunktrunc",
+   "result": {
+    "class": "http.client.IncompleteRead",
+    "str": "IncompleteRead(5 bytes read)",
+    "repr": "IncompleteRead(5 bytes read)"
+   },
+   "requests": [
+    "GET /chunktrunc/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunkbadsize",
+   "result": {
+    "class": "http.client.IncompleteRead",
+    "str": "IncompleteRead(4 bytes read)",
+    "repr": "IncompleteRead(4 bytes read)"
+   },
+   "requests": [
+    "GET /chunkbadsize/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunkeof",
+   "result": {
+    "class": "http.client.IncompleteRead",
+    "str": "IncompleteRead(4 bytes read)",
+    "repr": "IncompleteRead(4 bytes read)"
+   },
+   "requests": [
+    "GET /chunkeof/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunknocrlf",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunknocrlf/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunk0x",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunk0x/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunkws",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunkws/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunkext",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunkext/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunkunderscore",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunkunderscore/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunktrailers",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunktrailers/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunkmanytrailers",
+   "result": {
+    "class": "http.client.HTTPException",
+    "str": "got more than 100 trailers",
+    "repr": "HTTPException('got more than 100 trailers')"
+   },
+   "requests": [
+    "GET /chunkmanytrailers/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunknotrailer",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunknotrailer/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "chunkneg",
+   "result": {
+    "class": "http.client.IncompleteRead",
+    "str": "IncompleteRead(5 bytes read)",
+    "repr": "IncompleteRead(5 bytes read)"
+   },
+   "requests": [
+    "GET /chunkneg/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "eofbody",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /eofbody/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "e404chunkbad",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 404: Not Found",
+    "repr": "<HTTPError 404: 'Not Found'>"
+   },
+   "requests": [
+    "GET /e404chunkbad/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "e500",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 500: Internal Server Error",
+    "repr": "<HTTPError 500: 'Internal Server Error'>"
+   },
+   "requests": [
+    "GET /e500/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "rel",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /rel/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirspace",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /redirspace/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/a%20b HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirlatin",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /redirlatin/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/%C3%A9%FF HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirftp",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error ftp error: [Errno 111] Connection refused>",
+    "repr": "URLError('ftp error: [Errno 111] Connection refused')"
+   },
+   "requests": [
+    "GET /redirftp/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirftphost",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno -2] Name or service not known>",
+    "repr": "URLError(gaierror(-2, 'Name or service not known'))"
+   },
+   "requests": [
+    "GET /redirftphost/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirftpnohost",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error ftp error: no host given>",
+    "repr": "URLError('ftp error: no host given')"
+   },
+   "requests": [
+    "GET /redirftpnohost/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirfile",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 302: Found - Redirection to url 'file:///etc/passwd' is not allowed",
+    "repr": "<HTTPError 302: \"Found - Redirection to url 'file:///etc/passwd' is not allowed\">"
+   },
+   "requests": [
+    "GET /redirfile/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirdata",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 301: Moved - Redirection to url 'data:,hi' is not allowed",
+    "repr": "<HTTPError 301: \"Moved - Redirection to url 'data:,hi' is not allowed\">"
+   },
+   "requests": [
+    "GET /redirdata/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirnohost",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 404: Not Found",
+    "repr": "<HTTPError 404: 'Not Found'>"
+   },
+   "requests": [
+    "GET /redirnohost/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET / HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirquery",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+    "repr": "<HTTPError 302: 'The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nFound'>"
+   },
+   "requests": [
+    "GET /redirquery/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /redirquery/metrics?q=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /redirquery/metrics?q=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /redirquery/metrics?q=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /redirquery/metrics?q=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirfrag",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /redirfrag/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/z HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirparams",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /redirparams/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/p;a=b?c HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "rediruri",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /rediruri/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/u HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirnone",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 302: Found",
+    "repr": "<HTTPError 302: 'Found'>"
+   },
+   "requests": [
+    "GET /redirnone/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redir307",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /redir307/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/t HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redir303",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /redir303/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/s HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirhttps",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)>",
+    "repr": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)'))"
+   },
+   "requests": [
+    "GET /redirhttps/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirdots",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /redirdots/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/ HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirbadipv6",
+   "result": {
+    "class": "ValueError",
+    "str": "Invalid IPv6 URL",
+    "repr": "ValueError('Invalid IPv6 URL')"
+   },
+   "requests": [
+    "GET /redirbadipv6/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "redirtrunc",
+   "result": {
+    "class": "http.client.IncompleteRead",
+    "str": "IncompleteRead(2 bytes read, 48 more expected)",
+    "repr": "IncompleteRead(2 bytes read, 48 more expected)"
+   },
+   "requests": [
+    "GET /redirtrunc/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "cyc0",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+    "repr": "<HTTPError 302: 'The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nFound'>"
+   },
+   "requests": [
+    "GET /cyc0/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc0/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc0/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc0/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /cyc0/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "self",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved",
+    "repr": "<HTTPError 301: 'The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nMoved'>"
+   },
+   "requests": [
+    "GET /self/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /self/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /self/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /self/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /self/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "many0",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+    "repr": "<HTTPError 302: 'The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nFound'>"
+   },
+   "requests": [
+    "GET /many0/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many1/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many2/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many3/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many4/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many5/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many6/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many7/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many8/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many9/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /many10/m HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "hang",
+   "result": {
+    "class": "TimeoutError",
+    "str": "timed out",
+    "repr": "TimeoutError('timed out')"
+   },
+   "requests": [
+    "GET /hang/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "hangbody",
+   "result": {
+    "class": "TimeoutError",
+    "str": "timed out",
+    "repr": "TimeoutError('timed out')"
+   },
+   "requests": [
+    "GET /hangbody/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "hangchunk",
+   "result": {
+    "class": "TimeoutError",
+    "str": "timed out",
+    "repr": "TimeoutError('timed out')"
+   },
+   "requests": [
+    "GET /hangchunk/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "refused",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno 111] Connection refused>",
+    "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "post-ok",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "POST /ok/v1/chat/completions HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}"
+   ]
+  },
+  {
+   "name": "post-redir302",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "POST /rel/x HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}",
+    "GET /ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "post-redir307",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 307: Temporary Redirect",
+    "repr": "<HTTPError 307: 'Temporary Redirect'>"
+   },
+   "requests": [
+    "POST /redir307/x HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}"
+   ]
+  },
+  {
+   "name": "post-redir303",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "POST /redir303/x HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}",
+    "GET /ok/s HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "post-e500",
+   "result": {
+    "class": "urllib.error.HTTPError",
+    "str": "HTTP Error 500: Internal Server Error",
+    "repr": "<HTTPError 500: 'Internal Server Error'>"
+   },
+   "requests": [
+    "POST /e500/x HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}"
+   ]
+  },
+  {
+   "name": "plus-port",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:+{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "empty-port",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno 111] Connection refused>",
+    "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "nonnumeric-port",
+   "result": {
+    "class": "http.client.InvalidURL",
+    "str": "nonnumeric port: '8a'",
+    "repr": "InvalidURL(\"nonnumeric port: '8a'\")"
+   },
+   "requests": []
+  },
+  {
+   "name": "big-port",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno 111] Connection refused>",
+    "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "neg-port",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno -8] Servname not supported for ai_socktype>",
+    "repr": "URLError(gaierror(-8, 'Servname not supported for ai_socktype'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "arabic-port",
+   "result": {
+    "class": "UnicodeEncodeError",
+    "str": "'latin-1' codec can't encode character '\\u0663' in position 10: ordinal not in range(256)",
+    "repr": "UnicodeEncodeError('latin-1', '127.0.0.1:\u0663', 10, 11, 'ordinal not in range(256)')"
+   },
+   "requests": []
+  },
+  {
+   "name": "nonascii-path",
+   "result": {
+    "class": "UnicodeEncodeError",
+    "str": "'ascii' codec can't encode character '\\xe9' in position 8: ordinal not in range(128)",
+    "repr": "UnicodeEncodeError('ascii', 'GET /ok/\u00e9 HTTP/1.1', 8, 9, 'ordinal not in range(128)')"
+   },
+   "requests": []
+  },
+  {
+   "name": "space-path",
+   "result": {
+    "class": "http.client.InvalidURL",
+    "str": "URL can't contain control characters. '/ok/a b' (found at least ' ')",
+    "repr": "InvalidURL(\"URL can't contain control characters. '/ok/a b' (found at least ' ')\")"
+   },
+   "requests": []
+  },
+  {
+   "name": "ctl-path",
+   "result": {
+    "class": "http.client.InvalidURL",
+    "str": "URL can't contain control characters. '/ok/a\\x01b' (found at least '\\x01')",
+    "repr": "InvalidURL(\"URL can't contain control characters. '/ok/a\\\\x01b' (found at least '\\\\x01')\")"
+   },
+   "requests": []
+  },
+  {
+   "name": "nohost",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error no host given>",
+    "repr": "URLError('no host given')"
+   },
+   "requests": []
+  },
+  {
+   "name": "userinfo",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno -2] Name or service not known>",
+    "repr": "URLError(gaierror(-2, 'Name or service not known'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "quoted-host",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "ipv6-refused",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno 111] Connection refused>",
+    "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "frag",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "query",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/x?a=b HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "unknown-host",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno -2] Name or service not known>",
+    "repr": "URLError(gaierror(-2, 'Name or service not known'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "latin1-host-direct",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno -2] Name or service not known>",
+    "repr": "URLError(gaierror(-2, 'Name or service not known'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "nonlatin1-host-direct",
+   "result": {
+    "class": "UnicodeEncodeError",
+    "str": "'latin-1' codec can't encode character '\\uff48' in position 0: ordinal not in range(256)",
+    "repr": "UnicodeEncodeError('latin-1', '\uff48.invalid', 0, 1, 'ordinal not in range(256)')"
+   },
+   "requests": []
+  },
+  {
+   "name": "trailing-dot-host",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno -2] Name or service not known>",
+    "repr": "URLError(gaierror(-2, 'Name or service not known'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-ok",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-upper",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-both",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-empty-lower",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno -2] Name or service not known>",
+    "repr": "URLError(gaierror(-2, 'Name or service not known'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-auth",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nProxy-Authorization: Basic dXNAcjpwOnc=\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-auth-nopass",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-auth-utf8",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nProxy-Authorization: Basic w7w6w6k=\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-noscheme",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-path",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-noauthority",
+   "result": {
+    "class": "ValueError",
+    "str": "proxy URL with no authority: 'http:/x'",
+    "repr": "ValueError(\"proxy URL with no authority: 'http:/x'\")"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-socks",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error unknown url type: socks5>",
+    "repr": "URLError('unknown url type: socks5')"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-ftp-type",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error ftp error: [Errno 111] Connection refused>",
+    "repr": "URLError('ftp error: [Errno 111] Connection refused')"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-file-type",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error URL is missing a 'file:' scheme>",
+    "repr": "URLError(\"URL is missing a 'file:' scheme\")"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-https-type",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-refused",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno 111] Connection refused>",
+    "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-noproxy-star",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-noproxy-match",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-noproxy-port",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-noproxy-nomatch",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno -2] Name or service not known>",
+    "repr": "URLError(gaierror(-2, 'Name or service not known'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-cgi",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: 127.0.0.1:{PORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-nonascii-path",
+   "result": {
+    "class": "UnicodeEncodeError",
+    "str": "'ascii' codec can't encode character '\\xe9' in position 29: ordinal not in range(128)",
+    "repr": "UnicodeEncodeError('ascii', 'GET http://lane.test:8000/ok/\u00e9 HTTP/1.1', 29, 30, 'ordinal not in range(128)')"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-latin1-host",
+   "result": {
+    "class": "UnicodeEncodeError",
+    "str": "'ascii' codec can't encode character '\\xe4' in position 12: ordinal not in range(128)",
+    "repr": "UnicodeEncodeError('ascii', 'GET http://l\u00e4ne.test:8000/ok/x HTTP/1.1', 12, 13, 'ordinal not in range(128)')"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-nonlatin1-host",
+   "result": {
+    "class": "UnicodeEncodeError",
+    "str": "'ascii' codec can't encode character '\\uff48' in position 11: ordinal not in range(128)",
+    "repr": "UnicodeEncodeError('ascii', 'GET http://\uff48.test:8000/ok/x HTTP/1.1', 11, 12, 'ordinal not in range(128)')"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-quoted-host",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane%2Etest:8000/ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-ipv6-host",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://[fe80::1%25eth0]:8000/ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: [fe80::1%eth0]:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-ctl-host",
+   "result": {
+    "class": "http.client.InvalidURL",
+    "str": "URL can't contain control characters. 'http://lane\\x7f.test:8000/ok/x' (found at least '\\x7f')",
+    "repr": "InvalidURL(\"URL can't contain control characters. 'http://lane\\\\x7f.test:8000/ok/x' (found at least '\\\\x7f')\")"
+   },
+   "requests": []
+  },
+  {
+   "name": "proxy-redirect",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/rel/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET http://lane.test:8000/ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-redirect-auth",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/rel/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nProxy-Authorization: Basic dTpw\r\nConnection: close\r\n\r\n",
+    "GET http://lane.test:8000/ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nProxy-Authorization: Basic dTpw\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "proxy-post",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "POST http://lane.test:8000/ok/v1/chat/completions HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 10\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"m\": \"x\"}"
+   ]
+  },
+  {
+   "name": "proxy-post-auth",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "POST http://lane.test:8000/ok/v1/chat/completions HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 10\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nProxy-Authorization: Basic dTpw\r\nConnection: close\r\n\r\n{\"m\": \"x\"}"
+   ]
+  },
+  {
+   "name": "proxy-unknown-scheme-env",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET http://lane.test:8000/ok/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: lane.test:8000\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-ok",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-untrusted",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1085)>",
+    "repr": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1085)'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-selfsigned",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)>",
+    "repr": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-ip-mismatch",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '127.0.0.1'. (_ssl.c:1085)>",
+    "repr": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '127.0.0.1'. (_ssl.c:1085)\"))"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-name-mismatch",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'other.test'. (_ssl.c:1085)>",
+    "repr": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'other.test'. (_ssl.c:1085)\"))"
+   },
+   "requests": [
+    "CONNECT other.test:443 HTTP/1.1\r\nHost: other.test:443\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-plain-server",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error _ssl.c:1067: The handshake operation timed out>",
+    "repr": "URLError(TimeoutError('_ssl.c:1067: The handshake operation timed out'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-hang",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error _ssl.c:1067: The handshake operation timed out>",
+    "repr": "URLError(TimeoutError('_ssl.c:1067: The handshake operation timed out'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-garbage",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1085)>",
+    "repr": "URLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1085)'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-eof",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno 104] Connection reset by peer>",
+    "repr": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "http-eof",
+   "result": {
+    "class": "ConnectionResetError",
+    "str": "[Errno 104] Connection reset by peer",
+    "repr": "ConnectionResetError(104, 'Connection reset by peer')"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-readeof",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1085)>",
+    "repr": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1085)'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "http-readeof",
+   "result": {
+    "class": "http.client.RemoteDisconnected",
+    "str": "Remote end closed connection without response",
+    "repr": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-hangbody",
+   "result": {
+    "class": "TimeoutError",
+    "str": "The read operation timed out",
+    "repr": "TimeoutError('The read operation timed out')"
+   },
+   "requests": [
+    "GET /hangbody/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-hangstatus",
+   "result": {
+    "class": "TimeoutError",
+    "str": "The read operation timed out",
+    "repr": "TimeoutError('The read operation timed out')"
+   },
+   "requests": [
+    "GET /hang/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-short",
+   "result": {
+    "class": "http.client.IncompleteRead",
+    "str": "IncompleteRead(4 bytes read, 96 more expected)",
+    "repr": "IncompleteRead(4 bytes read, 96 more expected)"
+   },
+   "requests": [
+    "GET /short/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-refused",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno 111] Connection refused>",
+    "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-chunk",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /chunk/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-redirect",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /rel/x HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n",
+    "GET /ok/x?y=1 HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-post",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "POST /ok/v1/chat/completions HTTP/1.1\r\nAccept-Encoding: identity\r\nContent-Length: 8\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{\"a\": 1}"
+   ]
+  },
+  {
+   "name": "https-connect",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "CONNECT localhost:8443 HTTP/1.1\r\nHost: localhost:8443\r\n\r\n",
+    "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:8443\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-connect-auth",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "CONNECT localhost:8443 HTTP/1.1\r\nProxy-Authorization: Basic dTpw\r\nHost: localhost:8443\r\n\r\n",
+    "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:8443\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-connect-ipv6",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "repr": "URLError(OSError('Tunnel connection failed: 403 Forbidden'))"
+   },
+   "requests": [
+    "CONNECT [::1]:8443 HTTP/1.1\r\nHost: ::1:8443\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-connect-default-port",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "CONNECT localhost:443 HTTP/1.1\r\nHost: localhost:443\r\n\r\n",
+    "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-connect-refused",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [Errno 111] Connection refused>",
+    "repr": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   "requests": []
+  },
+  {
+   "name": "https-connect-https-proxy",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "CONNECT localhost:8443 HTTP/1.1\r\nHost: localhost:8443\r\n\r\n",
+    "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:8443\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-only-http-proxy",
+   "result": {
+    "ok": "vllm:x 1\n"
+   },
+   "requests": [
+    "GET /ok/metrics HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: localhost:{TLSPORT}\r\nUser-Agent: Python-urllib/3.14\r\nConnection: close\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-connect-407",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error Tunnel connection failed: 407 Proxy Authentication Required>",
+    "repr": "URLError(OSError('Tunnel connection failed: 407 Proxy Authentication Required'))"
+   },
+   "requests": [
+    "CONNECT deny.test:443 HTTP/1.1\r\nHost: deny.test:443\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-connect-bsl",
+   "result": {
+    "class": "http.client.BadStatusLine",
+    "str": "nonsense\r\n",
+    "repr": "BadStatusLine('nonsense\\r\\n')"
+   },
+   "requests": [
+    "CONNECT bsl.test:443 HTTP/1.1\r\nHost: bsl.test:443\r\n\r\n"
+   ]
+  },
+  {
+   "name": "https-connect-selfsigned",
+   "result": {
+    "class": "urllib.error.URLError",
+    "str": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)>",
+    "repr": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1085)'))"
+   },
+   "requests": [
+    "CONNECT selfsigned.test:443 HTTP/1.1\r\nHost: selfsigned.test:443\r\n\r\n"
+   ]
+  }
+ ]
+}

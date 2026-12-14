@@ -13,6 +13,8 @@
 //! texts below are mapped to CPython's wording where the cause is recognisable.
 
 use super::exc::PyErr;
+#[cfg(not(target_vendor = "apple"))]
+use super::ssl_data;
 
 /// `_ssl.c` line of `do_handshake`'s error report in the recording CPython build.
 const HANDSHAKE_LINE: u32 = 1085;
@@ -111,87 +113,114 @@ mod imp {
         CTX.get_or_init(context).clone()
     }
 
-    /// Python's `fill_and_set_sslerror` for the last queued OpenSSL error.
-    fn from_stack(
-        stack: Option<&openssl::error::ErrorStack>,
-        verify: Option<(i32, &str)>,
-        server_hostname: &str,
-        line: u32,
-    ) -> PyErr {
-        let last = stack.and_then(|s| s.errors().last());
-        let Some(err) = last else {
-            return ssl_exc(
-                "ssl.SSLEOFError",
-                8,
-                &format!("EOF occurred in violation of protocol (_ssl.c:{line})"),
-            );
-        };
-        let lib = match err.library() {
-            Some("SSL routines") => "SSL".to_string(),
-            Some("x509 certificate routines") => "X509".to_string(),
-            Some("system library") => "SYS".to_string(),
-            Some(other) => other.split(' ').next().unwrap_or("").to_uppercase(),
-            None => String::new(),
-        };
-        let reason_str = err.reason().unwrap_or("").to_string();
-        let mnemonic = reason_str.to_uppercase().replace(' ', "_");
-        if mnemonic == "CERTIFICATE_VERIFY_FAILED" {
-            let verify_str = match verify {
-                Some((62, _)) => format!(
-                    "Hostname mismatch, certificate is not valid for {}.",
-                    crate::str_repr(server_hostname)
-                ),
-                Some((64, _)) => format!(
-                    "IP address mismatch, certificate is not valid for {}.",
-                    crate::str_repr(server_hostname)
-                ),
-                Some((_, s)) => s.to_string(),
-                None => String::new(),
-            };
-            return ssl_exc(
-                "ssl.SSLCertVerificationError",
-                1,
-                &format!("[{lib}: {mnemonic}] {reason_str}: {verify_str} (_ssl.c:{line})"),
-            );
-        }
-        if mnemonic == "UNEXPECTED_EOF_WHILE_READING" {
-            return ssl_exc(
-                "ssl.SSLEOFError",
-                8,
-                &format!(
-                    "[{lib}: {mnemonic}] EOF occurred in violation of protocol (_ssl.c:{line})"
-                ),
-            );
-        }
-        ssl_exc(
-            "ssl.SSLError",
-            1,
-            &format!("[{lib}: {mnemonic}] {reason_str} (_ssl.c:{line})"),
-        )
-    }
-
+    /// `PySSL_SetError` + `fill_and_set_sslerror` (CPython 3.14 `_ssl.c`): the exception
+    /// type and errno from the SSL error code and the last queued OpenSSL error, the
+    /// message `[LIB: REASON] errstr[: verify] (_ssl.c:LINE)` with LIB / REASON looked up
+    /// by OpenSSL's (library, reason) codes in CPython's tables ([`super::super::ssl_data`]).
     fn from_ssl_error(
         e: &openssl::ssl::Error,
         verify: Option<(i32, &str)>,
         host: &str,
         line: u32,
     ) -> PyErr {
-        if let Some(io) = e.io_error() {
-            return PyErr::from_io(io);
+        const SSL: i32 = 20;
+        const SYS: i32 = 2;
+        const VERIFY_FAILED: i32 = 134;
+        const UNEXPECTED_EOF: i32 = 294;
+        let last = e.ssl_error().and_then(|s| s.errors().last());
+        let lib_reason = last.map(|x| (x.library_code(), x.reason_code()));
+        let mut class = "ssl.SSLError";
+        let mut errstr: Option<String> = None;
+        let mut errno: i32;
+        if lib_reason.is_some_and(|(l, _)| l == SYS)
+            && matches!(e.code(), ErrorCode::SYSCALL | ErrorCode::SSL)
+        {
+            // A system error is being reported; reason is set to errno
+            let code = lib_reason.map_or(0, |(_, r)| r);
+            return PyErr::from_io(&std::io::Error::from_raw_os_error(code));
         }
         match e.code() {
-            ErrorCode::ZERO_RETURN => ssl_exc(
-                "ssl.SSLZeroReturnError",
-                6,
-                &format!("TLS/SSL connection has been closed (EOF) (_ssl.c:{line})"),
-            ),
-            ErrorCode::SYSCALL if e.ssl_error().is_none() => ssl_exc(
-                "ssl.SSLEOFError",
-                8,
-                &format!("EOF occurred in violation of protocol (_ssl.c:{line})"),
-            ),
-            _ => from_stack(e.ssl_error(), verify, host, line),
+            ErrorCode::ZERO_RETURN => {
+                errstr = Some("TLS/SSL connection has been closed (EOF)".into());
+                class = "ssl.SSLZeroReturnError";
+                errno = 6;
+            }
+            ErrorCode::SYSCALL => {
+                if last.is_none() {
+                    if let Some(io) = e.io_error() {
+                        return PyErr::from_io(io);
+                    }
+                    errno = 8;
+                    class = "ssl.SSLEOFError";
+                    errstr = Some("EOF occurred in violation of protocol".into());
+                } else {
+                    if lib_reason == Some((SSL, VERIFY_FAILED)) {
+                        class = "ssl.SSLCertVerificationError";
+                    }
+                    errno = 5;
+                }
+            }
+            ErrorCode::SSL => {
+                errno = 1;
+                if last.is_none() {
+                    errstr = Some("A failure in the SSL library occurred".into());
+                }
+                if lib_reason == Some((SSL, VERIFY_FAILED)) {
+                    class = "ssl.SSLCertVerificationError";
+                }
+                if lib_reason == Some((SSL, UNEXPECTED_EOF)) {
+                    errno = 8;
+                    class = "ssl.SSLEOFError";
+                    errstr = Some("EOF occurred in violation of protocol".into());
+                }
+            }
+            _ => {
+                if let Some(io) = e.io_error() {
+                    return PyErr::from_io(io);
+                }
+                errno = 9;
+                errstr = Some("Invalid error code".into());
+            }
         }
+        // fill_and_set_sslerror
+        let mut msg = String::new();
+        if let Some((lib, reason)) = lib_reason
+            && let Some((_, name)) = ssl_data::LIBS.iter().find(|(n, _)| *n == lib)
+        {
+            msg.push('[');
+            msg.push_str(name);
+            let table = ssl_data::errors(openssl::version::number() as u64);
+            if let Ok(i) = table.binary_search_by(|(l, r, _)| (*l, *r).cmp(&(lib, reason))) {
+                msg.push_str(": ");
+                msg.push_str(table[i].2);
+            }
+            msg.push_str("] ");
+        }
+        match errstr.or_else(|| last.and_then(|x| x.reason().map(str::to_string))) {
+            Some(t) => msg.push_str(&t),
+            None => msg.push_str(&format!(
+                "unknown error (0x{:x})",
+                last.map_or(0, |x| x.code())
+            )),
+        }
+        if class == "ssl.SSLCertVerificationError" {
+            let v = match verify {
+                Some((62, _)) => format!(
+                    "Hostname mismatch, certificate is not valid for {}.",
+                    crate::str_repr(host)
+                ),
+                Some((64, _)) => format!(
+                    "IP address mismatch, certificate is not valid for {}.",
+                    crate::str_repr(host)
+                ),
+                Some((_, s)) => s.to_string(),
+                None => "None".to_string(),
+            };
+            msg.push_str(": ");
+            msg.push_str(&v);
+        }
+        msg.push_str(&format!(" (_ssl.c:{line})"));
+        ssl_exc(class, errno, &msg)
     }
 
     pub fn wrap(tcp: TcpStream, server_hostname: &str, _timeout: f64) -> Result<TlsStream, PyErr> {

@@ -13,6 +13,7 @@ pub mod client;
 pub mod env;
 pub mod exc;
 pub mod parse;
+pub mod ssl_data;
 pub mod tls;
 
 pub use exc::PyErr;
@@ -652,5 +653,34 @@ mod tests {
         assert_eq!(base64(b"us@r:p:w"), "dXNAcjpwOnc=");
         assert_eq!(title("proxy-authorization"), "Proxy-Authorization");
         assert_eq!(capitalize("Content-Type"), "Content-type");
+    }
+}
+
+#[cfg(test)]
+mod ssl_table_tests {
+    use super::ssl_data::{LIBS, errors};
+
+    fn name(v: u64, lib: i32, reason: i32) -> Option<&'static str> {
+        let t = errors(v);
+        t.binary_search_by(|(l, r, _)| (*l, *r).cmp(&(lib, reason)))
+            .ok()
+            .map(|i| t[i].2)
+    }
+
+    #[test]
+    fn mnemonics_by_openssl_version() {
+        assert!(LIBS.contains(&(20, "SSL")) && LIBS.contains(&(11, "X509")));
+        // OpenSSL 3.5 (CPython's _ssl_data_35.h) and 3.0 (_ssl_data_300.h)
+        assert_eq!(name(0x3050_0090, 20, 267), Some("WRONG_VERSION_NUMBER"));
+        assert_eq!(
+            name(0x3050_0090, 20, 294),
+            Some("UNEXPECTED_EOF_WHILE_READING")
+        );
+        assert_eq!(name(0x3050_0090, 20, 313), Some("RECORD_LAYER_FAILURE"));
+        assert_eq!(
+            name(0x3000_00d0, 20, 134),
+            Some("CERTIFICATE_VERIFY_FAILED")
+        );
+        assert_eq!(name(0x3000_00d0, 20, 313), None);
     }
 }

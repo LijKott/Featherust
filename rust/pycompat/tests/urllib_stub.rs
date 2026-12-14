@@ -303,7 +303,21 @@ fn urllib_matches_cpython() {
     };
     let exe = std::env::current_exe().unwrap_or_default();
     let certs = gen_dir().join("certs");
-    let want: BTreeMap<String, Value> = fixtures
+    // The OpenSSL the fixture was recorded with, and the one this test links.
+    let recorded_ssl = fixtures["openssl_major_minor"]
+        .as_str()
+        .unwrap_or("")
+        .to_string();
+    let n = openssl::version::number();
+    let runtime_ssl = format!("{}.{}", (n >> 28) & 0xf, (n >> 20) & 0xff);
+    let same_ssl = recorded_ssl == runtime_ssl;
+    if !same_ssl {
+        println!(
+            "OpenSSL {runtime_ssl} here, fixture recorded with {recorded_ssl}: \
+             openssl_dependent scenarios are checked for class and message shape only"
+        );
+    }
+    let want: BTreeMap<String, Value> = fixtures["scenarios"]
         .as_array()
         .into_iter()
         .flatten()
@@ -376,7 +390,12 @@ fn urllib_matches_cpython() {
             failures.push(format!("{name}: no fixture"));
             continue;
         };
-        if Value::Object(got.clone()) != w["result"] {
+        let result_ok = if sc.get("openssl_dependent").is_some() && !same_ssl {
+            same_ssl_shape(&w["result"], &Value::Object(got.clone()))
+        } else {
+            Value::Object(got.clone()) == w["result"]
+        };
+        if !result_ok {
             failures.push(format!(
                 "{name}: result\n  python: {}\n  rust:   {}",
                 w["result"],
@@ -402,4 +421,47 @@ fn urllib_matches_cpython() {
         failures.len(),
         failures.join("\n")
     );
+}
+
+/// For a scenario whose text OpenSSL chooses, recorded with another OpenSSL: the same
+/// exception classes (outer and wrapped) and a message of the same shape,
+/// `<urlopen error [LIB: REASON] text (_ssl.c:LINE)>` with the optional bracket part.
+fn same_ssl_shape(want: &Value, got: &Value) -> bool {
+    let s = |v: &Value, k: &str| v[k].as_str().unwrap_or("").to_string();
+    if s(want, "class") != s(got, "class") || s(want, "class").is_empty() {
+        return false;
+    }
+    let inner = |r: &str| -> String {
+        let r = r.strip_prefix("URLError(").unwrap_or(r);
+        r.split('(').next().unwrap_or("").to_string()
+    };
+    if inner(&s(want, "repr")) != inner(&s(got, "repr")) {
+        return false;
+    }
+    let (ws, gs) = (s(want, "str"), s(got, "str"));
+    let Some(cut) = ws.rfind(" (_ssl.c:") else {
+        return ws == gs;
+    };
+    let (prefix, suffix) = ("<urlopen error ", &ws[cut..]);
+    let Some(mid) = gs.strip_prefix(prefix).and_then(|m| m.strip_suffix(suffix)) else {
+        return false;
+    };
+    let text = match mid.strip_prefix('[') {
+        Some(rest) => match rest.split_once("] ") {
+            Some((tag, text)) => {
+                let ok = tag.split(": ").all(|p| {
+                    !p.is_empty()
+                        && p.bytes()
+                            .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
+                });
+                if !ok {
+                    return false;
+                }
+                text
+            }
+            None => return false,
+        },
+        None => mid,
+    };
+    !text.is_empty() && !text.contains('\n')
 }
